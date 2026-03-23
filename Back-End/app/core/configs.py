@@ -8,7 +8,7 @@ load_dotenv()
 
 class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
-    DATABASE_URL = "mysql+aiomysql://usuario:senha@localhost/meubanco"
+    DATABASE_URL = os.getenv("DATABASE_URL")
     DBBaseModel: ClassVar  = declarative_base()
     
     JWT_SECRET: str = os.getenv("JWT") # JSON Web Tokens (JWTs).
@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
     
     class Config:
-        case_sensitive = True # O case sensitive serve para distinguir entre letras maiúsculas e minúsculas, tratando-as como caracteres diferentes
+        case_sensitive = True
         
 
 settings : Settings = Settings()
