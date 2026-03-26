@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     
     JWT_SECRET: str = os.getenv("JWT") # JSON Web Tokens (JWTs).
     ALGORITHM: str = 'HS256'
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 8
     
     class Config:
         case_sensitive = True
