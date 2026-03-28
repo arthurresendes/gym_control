@@ -26,7 +26,7 @@ async def autenticar(nome: str , senha: str, db: AsyncSession) -> Optional[Funci
             return None
         
         return funcionario
-    
+
 def _criar_token(tipo_token: str, tempo_vida: timedelta, sub: str) -> str:
     # https://datatracker.ietf.org/doc/html/rfc7519#section-4.1.3
     payload = {}
@@ -35,7 +35,7 @@ def _criar_token(tipo_token: str, tempo_vida: timedelta, sub: str) -> str:
     payload["type"] = tipo_token
     payload["exp"] = expira
     payload['iat'] = datetime.now(tz=sp)
-    payload["sub"] = str(sub)
+    payload["sub"] = str(sub) # Ver sobre esse sub
     return jwt.encode(payload,settings.JWT_SECRET, algorithm=settings.ALGORITHM)
 
 def criar_token_acesso(sub:str) -> str:

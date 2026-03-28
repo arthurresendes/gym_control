@@ -21,6 +21,7 @@ async def get_session() -> AsyncGenerator[AsyncSession, None]:
         await session.close()
 
 async def get_current_user(db: AsyncSession = Depends(get_session) , token: str = Depends(oauth2_schema)) -> FuncionarioModel:
+    
     credential_exception: HTTPException = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Não foi possivel autenticar a credencial",
     headers= {"WWW-Authenticate": "Bearer"},
     )
