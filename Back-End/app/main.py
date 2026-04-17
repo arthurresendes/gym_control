@@ -1,7 +1,7 @@
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
-from routers.api.endpoint.get.allGets import router
+from routers.api.endpoint.routes import router
 
 
 app = FastAPI()
