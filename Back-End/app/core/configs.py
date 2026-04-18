@@ -8,7 +8,7 @@ load_dotenv()
 
 class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
-    DATABASE_URL = os.getenv("DATABASE_URL")
+    DATABASE_URL: str = "sqlite+aiosqlite:///./gym_control.db"
     DBBaseModel: ClassVar  = declarative_base() # Entender mais sobre
     
     JWT_SECRET: str = os.getenv("JWT") # JSON Web Tokens (JWTs).

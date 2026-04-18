@@ -1,0 +1,24 @@
+function Login() {
+  return (
+    <div className="login-container">
+      <header className="header">
+        <h1>GymSystem</h1>
+        <p>Sistema de Gerenciamento de Academia</p>
+      </header>
+
+      <main className="login-card">
+        <h2>Login</h2>
+        
+        <label>e-mail</label>
+        <input type="email" placeholder="seu email" />
+
+        <label className="direção">Senha</label>
+        <input type="password" placeholder="...." />
+
+        <button>Entrar</button>
+      </main>
+    </div>
+  );
+}
+
+export default Login;

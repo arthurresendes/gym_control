@@ -9,3 +9,4 @@ class FuncionarioModel(settings.DBBaseModel):
     id:int = Column(Integer , primary_key=True, autoincrement=True)
     nome: str = Column(String(256), nullable=False)
     senha: str = Column(String(256), nullable=False)
+    tipo_visualizacao: str = Column(String(256), nullable=False)

@@ -1,9 +1,11 @@
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
+from routers.api.endpoint.routes import router
 
 
 app = FastAPI()
+app.include_router(router)
 
 origins = [
     "http://localhost:5173",
