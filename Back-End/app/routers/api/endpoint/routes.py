@@ -20,7 +20,7 @@ async def base_project():
 @router.post("/login")
 async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_session)):
     funcionario = await autenticar(
-        nome=form_data.username, 
+        email=form_data.username, 
         senha=form_data.password, 
         db=db
     )

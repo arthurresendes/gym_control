@@ -13,9 +13,9 @@ oauth2_schema = OAuth2PasswordBearer(
     tokenUrl=f"{settings.API_V1_STR}/funcionario/login"
 )
 
-async def autenticar(nome: str , senha: str, db: AsyncSession) -> Optional[FuncionarioModel]:
+async def autenticar(email: str , senha: str, db: AsyncSession) -> Optional[FuncionarioModel]:
     async with db as session:
-        query = select(FuncionarioModel).filter(FuncionarioModel.nome == nome)
+        query = select(FuncionarioModel).filter(FuncionarioModel.email == email)
         result = await session.execute(query)
         funcionario: FuncionarioModel = result.scalars().unique().one_or_none()
         

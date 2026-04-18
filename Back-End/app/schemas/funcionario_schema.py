@@ -1,8 +1,8 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from typing import Optional
 
 class FuncionarioSchemaBase(BaseModel):
     id: Optional[int] = None
-    nome: str
+    email: EmailStr
     senha: str
     tipo_visualizacao: str
