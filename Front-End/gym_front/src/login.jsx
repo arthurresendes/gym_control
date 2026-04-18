@@ -10,10 +10,10 @@ function Login() {
         <h2>Login</h2>
         
         <label>e-mail</label>
-        <input type="email" placeholder="seu email" />
+        <input type="email" placeholder="Seu email" />
 
         <label className="direção">Senha</label>
-        <input type="password" placeholder="...." />
+        <input type="password" placeholder="Sua senha" />
 
         <button>Entrar</button>
       </main>
