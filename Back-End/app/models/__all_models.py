@@ -1,1 +1,1 @@
-from models.funcionario_model import FuncionarioModel
+from models.funcionario_model import FuncionarioModelc
