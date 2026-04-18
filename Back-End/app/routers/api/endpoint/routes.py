@@ -1,10 +1,7 @@
 from core.configs import settings
 from fastapi import APIRouter, status, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from core.deps import get_session, get_current_user
-from models.funcionario_model import FuncionarioModel
-from schemas.funcionario_schema import FuncionarioSchemaBase
-from sqlalchemy.future import select
+from core.deps import get_session
 from core.auth import autenticar, criar_token_acesso
 from fastapi.security import OAuth2PasswordRequestForm
 

@@ -2,7 +2,7 @@ function Login() {
   return (
     <div className="login-container">
       <header className="header">
-        <h1>GymSystem</h1>
+        <h1>Gym Control</h1>
         <p>Sistema de Gerenciamento de Academia</p>
       </header>
 
