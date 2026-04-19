@@ -5,3 +5,4 @@ class AlunoSchemaBasePost(BaseModel):
     email: EmailStr
     cpf: str
     idade: int
+    ja_treinou: bool
