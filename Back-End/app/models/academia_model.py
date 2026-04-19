@@ -22,3 +22,5 @@ class EnderecoAcademiaModel(settings.DBBaseModel):
     cep: str = Column(String(10))
     cidade: str = Column(String(100))
     estado: str = Column(String(2))
+    
+    academia = relationship("AcademiaModel", back_populates="endereco", uselist=False)
