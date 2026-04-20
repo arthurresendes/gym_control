@@ -5,10 +5,13 @@ from core.deps import get_session
 from core.auth import autenticar, criar_token_acesso
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload, joinedload, load_only
 from models.funcionario_model import FuncionarioModel
 from models.mensalidade_model import MensalidadeModel
 from models.plano_model import PlanosModel
 from models.aluno_model import AlunoModel
+from datetime import date
+from dateutil.relativedelta import relativedelta
 from typing import List
 
 from schemas.aluno_schema import AlunoSchemaBasePost
@@ -22,7 +25,7 @@ async def base_project():
 
 @router.get("/see_all_students", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver todos alunos")
 async def ver_todos_funcionarios(db: AsyncSession = Depends(get_session)):
-    query = select(AlunoModel)
+    query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_ven),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
     result = await db.execute(query)
     alunos = result.scalars().all()
     return alunos
@@ -51,8 +54,13 @@ async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSessi
 
 @router.post("/register_student", response_model=AlunoSchemaBasePost,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar novo aluno")
 async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends(get_session)):
-    novo_aluno = AlunoModel(**aluno.model_dump()) # Transforma o pydantic em objeto dict
+    dados_aluno = aluno.model_dump()
+    id_plano_escolhido = dados_aluno.pop('id_plano', None) 
+    novo_aluno = AlunoModel(**dados_aluno)
     db.add(novo_aluno)
+    await db.flush() 
+    nova_mensalidade = MensalidadeModel(id_aluno=novo_aluno.id,id_plano=id_plano_escolhido,data_pag=date.today(),data_ven = date.today() + relativedelta(months=1))
+    db.add(nova_mensalidade)
     await db.commit()
     await db.refresh(novo_aluno)
     return novo_aluno
