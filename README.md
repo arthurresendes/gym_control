@@ -19,20 +19,16 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 ## 🏗️ Arquitetura do Sistema
 
 ### **Back-end**
-<img src="https://skillicons.dev/icons?i=py" alt="Python" height="48">
-<img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" height="48">
+<img src="https://skillicons.dev/icons?i=py" alt="Python" height="48"> <img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" height="48">
 
 ### **Front-end**
-<img src="https://skillicons.dev/icons?i=react" alt="React" height="48">
-<img src="https://skillicons.dev/icons?i=js" alt="JavaScript" height="48">
+<img src="https://skillicons.dev/icons?i=react" alt="React" height="48"> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" height="48">
 
 ### **Banco de dados(relacional)**
 <img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" height="48">
 
 ### **Ferramentas/Plataformas**
-<img src="https://skillicons.dev/icons?i=git" alt="Git" height="48">
-<img src="https://skillicons.dev/icons?i=github" alt="Github" height="48">
-<img src="https://skillicons.dev/icons?i=vscode" alt="VSCode" height="48">
+<img src="https://skillicons.dev/icons?i=git" alt="Git" height="48"> <img src="https://skillicons.dev/icons?i=github" alt="Github" height="48"> <img src="https://skillicons.dev/icons?i=vscode" alt="VSCode" height="48">
 
 ---
 
