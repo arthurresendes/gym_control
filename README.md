@@ -72,6 +72,6 @@ npm run dev
 http://localhost:5173
 ```
 
---
+--------------------------------------------------------------------------------------------------------------------------
 
-GymControl não é apenas um sistema — é uma solução completa para elevar a gestão de academias a outro nível.
+### GymControl não é apenas um sistema — é uma solução completa para elevar a gestão de academias a outro nível.
