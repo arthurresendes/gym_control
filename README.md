@@ -24,7 +24,7 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 ### **Front-end**
 <img src="https://skillicons.dev/icons?i=react" alt="React" height="48"> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" height="48">
 
-### **Banco de dados(relacional)**
+### **Banco de dados (relacional)**
 <img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" height="48">
 
 ### **Ferramentas/Plataformas**
@@ -37,7 +37,6 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 Para rodar o ambiente completo, você precisará de dois terminais abertos simultaneamente.
 
 ### 1️⃣ Configuração do Back-end
-Navegue até a pasta do back-end e execute os comandos:
 ```bash
 # Entrar no diretório
 cd Back-end
@@ -57,5 +56,13 @@ cd app
 # Execute o projeto
 python main.py
 
-# Iniciar o servidor uvicorn
-uvicorn main:app --reload
+### 2️⃣ Configuração do Front-end
+```bash
+# Entrar no diretório
+cd Front-end/gym_front
+
+# Instalar dependências
+npm install
+
+# Execute o projeto
+npm run dev
