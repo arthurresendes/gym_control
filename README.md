@@ -19,16 +19,40 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 ## 🏗️ Arquitetura do Sistema
 
 ### **Back-end**
-<img src="https://skillicons.dev/icons?i=py" alt="Python" height="48"> <img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" height="48">
+<a href="https://www.python.org/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=py" alt="Python" height="48">
+</a>
+
+<a href="https://fastapi.tiangolo.com/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=fastapi" alt="FastAPI" height="48">
+</a>
 
 ### **Front-end**
-<img src="https://skillicons.dev/icons?i=react" alt="React" height="48"> <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" height="48">
+<a href="https://react.dev/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=react" alt="React" height="48">
+</a>
+
+<a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" target="_blank">
+  <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" height="48">
+</a>
 
 ### **Banco de dados (relacional)**
-<img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" height="48">
+<a href="https://www.sqlite.org/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" height="48">
+</a>
 
 ### **Ferramentas/Plataformas**
-<img src="https://skillicons.dev/icons?i=git" alt="Git" height="48"> <img src="https://skillicons.dev/icons?i=github" alt="Github" height="48"> <img src="https://skillicons.dev/icons?i=vscode" alt="VSCode" height="48">
+<a href="https://git-scm.com/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=git" alt="Git" height="48">
+</a>
+
+<a href="https://github.com/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=github" alt="Github" height="48">
+</a>
+
+<a href="https://code.visualstudio.com/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=vscode" alt="VSCode" height="48">
+</a>
 
 ---
 
