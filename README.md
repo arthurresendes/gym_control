@@ -55,14 +55,26 @@ cd app
 
 # Execute o projeto
 python main.py
+```
 
 ### 2️⃣ Configuração do Front-end
 ```bash
-# Entrar no diretório
+# Entrar no diretório do front-end
 cd Front-end/gym_front
 
-# Instalar dependências
+# Instalar as dependências
 npm install
+
+# Executar o servidor de desenvolvimento
+npm run dev
+
+# Acesse no navegador:
+http://localhost:5173
+```
+
+--
+
+GymControl não é apenas um sistema — é uma solução completa para elevar a gestão de academias a outro nível.
 
 # Execute o projeto
 npm run dev
