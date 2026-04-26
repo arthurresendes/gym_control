@@ -38,7 +38,7 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session)):
 
 
 # POST
-@router.post("/register_student", response_model=AlunoSchemaBasePost,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar novo aluno")
+@router.post("/register_client", response_model=AlunoSchemaBasePost,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar novo aluno")
 async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user.tipo_visualizacao != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem acesso para cadastrar")
