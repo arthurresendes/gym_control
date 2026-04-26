@@ -1,0 +1,21 @@
+from core.configs import settings
+from fastapi import APIRouter, status, Depends, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+from core.deps import get_session
+from core.auth import autenticar, criar_token_acesso
+from fastapi.security import OAuth2PasswordRequestForm
+
+router_login = APIRouter(prefix=f"{settings.API_V1_STR}/funcionario")
+
+@router_login.post("/login",status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Logar gerando token")
+async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_session)):
+    funcionario = await autenticar(
+        email=form_data.username, 
+        senha=form_data.password, 
+        db=db
+    )
+
+    if not funcionario:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Nome ou senha incorretos")
+
+    return {"access_token": criar_token_acesso(sub=str(funcionario.id)),"token_type": "bearer"}

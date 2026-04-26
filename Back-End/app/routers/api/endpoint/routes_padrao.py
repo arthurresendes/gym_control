@@ -1,9 +1,7 @@
 from core.configs import settings
 from fastapi import APIRouter, status, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from core.deps import get_session
-from core.auth import autenticar, criar_token_acesso
-from fastapi.security import OAuth2PasswordRequestForm
+from core.deps import get_session,get_current_user
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload, joinedload, load_only
 from models.funcionario_model import FuncionarioModel
@@ -12,7 +10,8 @@ from models.plano_model import PlanosModel
 from models.aluno_model import AlunoModel
 from datetime import date
 from dateutil.relativedelta import relativedelta
-from typing import List
+from core.security import CRIPTO
+from schemas.funcionario_schema import FuncionarioSchemaBase
 
 from schemas.aluno_schema import AlunoSchemaBasePost
 
@@ -23,8 +22,8 @@ router = APIRouter(prefix=settings.API_V1_STR)
 async def base_project():
     return {"Name": "Gym-Control"}
 
-@router.get("/see_all_students", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver todos alunos")
-async def ver_todos_funcionarios(db: AsyncSession = Depends(get_session)):
+@router.get("/see_all_clients", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver todos alunos")
+async def ver_todos_alunos(db: AsyncSession = Depends(get_session)):
     query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_ven),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
     result = await db.execute(query)
     alunos = result.scalars().all()
@@ -39,21 +38,10 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session)):
 
 
 # POST
-@router.post("/login",status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Logar gerando token")
-async def login(form_data: OAuth2PasswordRequestForm = Depends(), db: AsyncSession = Depends(get_session)):
-    funcionario = await autenticar(
-        email=form_data.username, 
-        senha=form_data.password, 
-        db=db
-    )
-
-    if not funcionario:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Nome ou senha incorretos")
-
-    return {"access_token": criar_token_acesso(sub=str(funcionario.id)),"token_type": "bearer"}
-
 @router.post("/register_student", response_model=AlunoSchemaBasePost,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar novo aluno")
-async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends(get_session)):
+async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    if user.tipo_visualizacao != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem acesso para cadastrar")
     dados_aluno = aluno.model_dump()
     id_plano_escolhido = dados_aluno.pop('id_plano', None) 
     novo_aluno = AlunoModel(**dados_aluno)
@@ -65,6 +53,19 @@ async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends
     await db.refresh(novo_aluno)
     return novo_aluno
 
+@router.post("/register_fun",response_model=FuncionarioSchemaBase,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar funcionarios novos(apenas admin)")
+async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    if user.tipo_visualizacao != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem acesso para cadastrar")
+    novo_funcionario = FuncionarioModel(
+        email=funcionario_novo.email,
+        tipo_visualizacao=funcionario_novo.tipo_visualizacao,
+        senha=CRIPTO.hash(funcionario_novo.senha)
+    )
+    db.add(novo_funcionario)
+    await db.commit()
+    await db.refresh(novo_funcionario)
+    return novo_funcionario
 
 # PUT
 
