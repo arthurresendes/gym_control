@@ -16,7 +16,7 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 
 ---
 
-## 🎲 Modelagem de dados
+## 🎲 Modelagem de dados - DER(Diagrama Entidade Relacionamento)
 
 <img width="4453" height="6563" alt="Academia Management-2026-04-27-194841" src="https://github.com/user-attachments/assets/3d2cf7a7-a4e5-41f8-bf5a-365e103e9e18" />
 
