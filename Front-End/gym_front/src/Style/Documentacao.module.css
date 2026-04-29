@@ -1,0 +1,146 @@
+.titulo {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 120px;
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+/* CONTAINER */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGO */
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #2563eb;
+  letter-spacing: 0.5px;
+}
+
+/* LINKS */
+.navLinks {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+/* ITEM */
+.navLinks li {
+  position: relative;
+}
+
+/* LINK */
+.navLinks a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 500;
+  padding: 6px 4px;
+  transition: 0.3s;
+}
+
+/* HOVER COM LINHA */
+.navLinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #2563eb;
+  transition: 0.3s ease;
+}
+
+.navLinks a:hover {
+  color: #2563eb;
+}
+
+.navLinks a:hover::after {
+  width: 100%;
+}
+
+/* BOTÃO MOBILE */
+.menuBtn {
+  display: none;
+  background: #2563eb;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menuBtn:hover {
+  background: #1d4ed8;
+}
+
+.linkLogo{
+    text-decoration: none;
+    color: #2563eb;
+}
+
+/* MOBILE MENU */
+@media (max-width: 768px) {
+  .menuBtn {
+    display: block;
+  }
+
+  .navLinks {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: white;
+
+    flex-direction: column;
+    align-items: center;
+
+    max-height: 0;
+    overflow: hidden;
+
+    transition: max-height 0.35s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+
+  .active {
+    max-height: 250px;
+  }
+
+  .navLinks li {
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+  }
+
+  .navLinks a {
+    font-size: 1.1rem;
+  }
+}
