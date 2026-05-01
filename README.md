@@ -23,7 +23,7 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 
 ---
 
-## ↔️ Ligações APIS
+## ↔️ Ligações entre telas <-> API Rest
 
 <img width="1249" height="800" alt="Ligações gym_control" src="https://github.com/user-attachments/assets/fc3aeb59-10a6-4e15-9516-1240acc5646a" />
 
