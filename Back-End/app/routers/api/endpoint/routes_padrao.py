@@ -12,7 +12,7 @@ from datetime import date
 from dateutil.relativedelta import relativedelta
 from core.security import CRIPTO
 from schemas.funcionario_schema import FuncionarioSchemaBase
-
+from validate_docbr import CPF
 from schemas.aluno_schema import AlunoSchemaBasePost
 
 router = APIRouter(prefix=settings.API_V1_STR)
@@ -45,13 +45,18 @@ async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends
     dados_aluno = aluno.model_dump()
     id_plano_escolhido = dados_aluno.pop('id_plano', None) 
     novo_aluno = AlunoModel(**dados_aluno)
-    db.add(novo_aluno)
-    await db.flush() 
-    nova_mensalidade = MensalidadeModel(id_aluno=novo_aluno.id,id_plano=id_plano_escolhido,data_pag=date.today(),data_ven = date.today() + relativedelta(months=1))
-    db.add(nova_mensalidade)
-    await db.commit()
-    await db.refresh(novo_aluno)
-    return novo_aluno
+    
+    cpf_validator = CPF()
+    result_cpf = cpf_validator(novo_aluno.cpf)
+    if result_cpf:
+        db.add(novo_aluno)
+        await db.flush() 
+        nova_mensalidade = MensalidadeModel(id_aluno=novo_aluno.id,id_plano=id_plano_escolhido,data_pag=date.today(),data_ven = date.today() + relativedelta(months=1))
+        db.add(nova_mensalidade)
+        await db.commit()
+        await db.refresh(novo_aluno)
+        return novo_aluno
+    raise HTTPException(status_code=status.HTTP_406_NOT_ACCEPTABLE, detail="CPF invalido")
 
 @router.post("/register_fun",response_model=FuncionarioSchemaBase,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar funcionarios novos(apenas admin)")
 async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
