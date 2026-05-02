@@ -10,7 +10,7 @@ from models.plano_model import PlanosModel
 from models.aluno_model import AlunoModel
 from datetime import date
 from dateutil.relativedelta import relativedelta
-from core.security import CRIPTO
+from core.security import gerar_senha_hash
 from schemas.funcionario_schema import FuncionarioSchemaBase
 from validate_docbr import CPF
 from schemas.aluno_schema import AlunoSchemaBasePost
@@ -65,7 +65,7 @@ async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: Asyn
     novo_funcionario = FuncionarioModel(
         email=funcionario_novo.email,
         tipo_visualizacao=funcionario_novo.tipo_visualizacao,
-        senha=CRIPTO.hash(funcionario_novo.senha)
+        senha=gerar_senha_hash(funcionario_novo.senha)
     )
     db.add(novo_funcionario)
     await db.commit()
