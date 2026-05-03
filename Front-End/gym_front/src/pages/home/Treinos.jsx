@@ -53,7 +53,7 @@ function Treinos() {
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
-            <h1>GymSystem</h1>
+            <h1>Gym Control</h1>
             <p>Gerenciamento de Academia</p>
           </div>
           <nav className={styles.navLinks}>
@@ -69,7 +69,7 @@ function Treinos() {
             </NavLink>
             <NavLink to="/treinos" className={styles.navLink}>
               <Dumbbell size={20} />
-              Treinos
+              Cadastrar
             </NavLink>
             <NavLink to="/manutencao" className={styles.navLink}>
               <Wrench size={20} />
@@ -92,7 +92,7 @@ function Treinos() {
 
       <main className={styles.mainContent}>      
         <header className={styles.header}>
-          <h1>Treinos</h1>
+          <h1>Cadastrar</h1>
           <div className={styles.dateDisplay}>
             <CalendarDays size={18} />
             {formatarData()}

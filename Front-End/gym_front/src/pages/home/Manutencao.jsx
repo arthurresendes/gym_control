@@ -52,7 +52,7 @@ function Manutencao() {
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
-            <h1>GymSystem</h1>
+            <h1>Gym Control</h1>
             <p>Gerenciamento de Academia</p>
           </div>
           <nav className={styles.navLinks}>
@@ -68,7 +68,7 @@ function Manutencao() {
             </NavLink>
             <NavLink to="/treinos" className={styles.navLink}>
               <Dumbbell size={20} />
-              Treinos
+              Cadastrar
             </NavLink>
             <NavLink to="/manutencao" className={styles.navLink}>
               <Wrench size={20} />

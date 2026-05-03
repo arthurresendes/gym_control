@@ -51,10 +51,10 @@ function Home() {
 
   
   const stats = [
-    { title: "Total de Alunos", value: 125, icon: <Users size={24} color="#3b82f6"/> },
-    { title: "Alunos Ativos", value: 110, icon: <Dumbbell size={24} color="#10b981"/> },
-    { title: "Fichas de Treino", value: 320, icon: <FilePlus2 size={24} color="#a855f7"/> },
-    { title: "Manutenções Pendentes", value: 3, icon: <Wrench size={24} color="#f97316"/> },
+    { title: "Total de Alunos", value: "?", icon: <Users size={24} color="#3b82f6"/> },
+    { title: "Alunos Ativos", value: "?", icon: <Dumbbell size={24} color="#10b981"/> },
+    { title: "Alunos Cadastrados esse mês", value: "?", icon: <FilePlus2 size={24} color="#a855f7"/> },
+    { title: "Manutenções Pendentes", value: "?", icon: <Wrench size={24} color="#f97316"/> },
   ];
 
   return (
@@ -63,7 +63,7 @@ function Home() {
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
-            <h1>GymSystem</h1>
+            <h1>Gym Control</h1>
             <p>Gerenciamento de Academia</p>
           </div>
 
@@ -80,7 +80,7 @@ function Home() {
             </NavLink>
             <NavLink to="/treinos" className={styles.navLink}>
               <Dumbbell size={20} />
-              Treinos
+              Cadastrar
             </NavLink>
             <NavLink to="/manutencao" className={styles.navLink}>
               <Wrench size={20} />
@@ -125,10 +125,10 @@ function Home() {
 
        
         <section className={styles.welcomeBanner}>
-          <h2>Bem-vindo ao GymSystem!</h2>
+          <h2>Bem-vindo ao Gym Control!</h2>
           <p>
             O seu sistema completo de gerenciamento de academias. 
-            Controle alunos, treinos e manutenção de equipamentos em um só lugar.
+            Controle/Cadastro de alunos e manutenção de equipamentos em um só lugar.
           </p>
         </section>
 

@@ -14,7 +14,7 @@ function Login() {
     formData.append('password', senha);
 
     try {
-      const response = await fetch("http://0.0.0.0:8000/api/v1/funcionario/login", {
+      const response = await fetch("http://localhost:8000/api/v1/funcionario/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
