@@ -6,18 +6,14 @@ from routers.api.endpoint.routes_auth import router_login
 
 app = FastAPI()
 
-# Incluindo os routers com o prefixo que o Frontend espera
-# Isso resolve o erro 404 (Not Found)
-app.include_router(router, prefix="/api/v1")
-app.include_router(router_login, prefix="/api/v1")
+app.include_router(router)
+app.include_router(router_login)
 
-# Configuração de CORS atualizada
 app.add_middleware(
     CORSMiddleware,
-    # Adicionamos as portas padrão do Vite (5173) e do Live Server se necessário
     allow_origins=[
-        "http://localhost:5173", 
-        "http://127.0.0.1:5173",
+        "http://localhost:5174", 
+        "http://127.0.0.1:5174",
         "http://localhost:3000"
     ],
     allow_credentials=True,
@@ -26,5 +22,4 @@ app.add_middleware(
 )
 
 if __name__ == "__main__":
-    # Rodando o servidor na porta 8000
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
