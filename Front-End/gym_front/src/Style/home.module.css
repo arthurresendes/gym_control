@@ -1,0 +1,220 @@
+
+.container {
+  display: flex;
+  min-height: 100vh; 
+  font-family: 'Poppins', sans-serif; 
+  background-color: #f7f9fc;
+  color: #333;
+}
+
+
+.sidebar {
+  width: 260px; 
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  padding: 2rem 1.5rem;
+  border-right: 1px solid #eaecef;
+}
+
+.brand {
+  margin-bottom: 3rem;
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+}
+
+.brand p {
+  font-size: 0.8rem;
+  color: #888;
+  margin: 0;
+}
+
+.navLinks {
+  flex-grow: 1; 
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  text-decoration: none;
+  color: #555;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  font-weight: 500;
+}
+
+.navLink:hover {
+  background-color: #f0f4ff;
+  color: #3b82f6; 
+}
+.activeLink {
+  background-color: #3b82f6 !important;
+  color: #fff !important;
+}
+
+.sidebarFooter {
+  border-top: 1px solid #eaecef;
+  padding-top: 1.5rem;
+}
+
+.profileInfo {
+  margin-bottom: 1rem;
+}
+
+.profileName {
+  font-weight: 600;
+  color: #000;
+}
+
+.profileEmail {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.logoutBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  background: none;
+  border: 1px solid #ea4335; 
+  color: #ea4335;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.logoutBtn:hover {
+  background-color: #ea4335;
+  color: #fff;
+}
+
+
+.mainContent {
+  flex-grow: 1; 
+  padding: 2rem 3rem;
+  overflow-y: auto; 
+}
+
+.header {
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 0.5rem 0;
+}
+
+.dateDisplay {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.statCard {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #eaecef;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.statTitle {
+  font-size: 0.9rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #000;
+}
+
+
+.quickActionsHeader {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.quickActionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1rem;
+}
+
+.actionButton {
+  background-color: #fff;
+  border: 1px solid #eaecef;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: left;
+}
+
+.actionButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-color: #d0d7de;
+}
+
+.actionTitle {
+  font-weight: 600;
+  color: #000;
+  display: block;
+}
+
+.actionDesc {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.welcomeBanner {
+  background-color: #3b82f6;
+  color: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.welcomeBanner h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.welcomeBanner p {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.9;
+}
