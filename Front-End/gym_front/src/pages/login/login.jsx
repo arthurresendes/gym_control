@@ -1,47 +1,33 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { loginUsuario } from "../../api/authService";
 import styles from "../../Style/Login.module.css";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState("");
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
-    e.preventDefault(); 
-    const formData = new URLSearchParams();
-    formData.append('username', email);
-    formData.append('password', senha);
+    e.preventDefault();
+    setLoading(true);
+    setErro("");
 
     try {
-      const response = await fetch("http://localhost:8000/api/v1/funcionario/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: formData,
-      });
-
-      if (response.ok) {
-    const data = await response.json();
-    
-    
-    const agora = new Date().getTime();
-    const oitoHorasEmMs = 8 * 60 * 60 * 1000; 
-    
-    const sessao = {
-        token: data.access_token || data.token,
-        expiraEm: agora + oitoHorasEmMs
-    };
-
-    localStorage.setItem("user_session", JSON.stringify(sessao));
-    navigate("/home");
-  }     else {
-        alert("E-mail ou senha inválidos");
-      }
+      await loginUsuario(email, senha);
+      navigate("/home");
     } catch (error) {
-      console.error("Erro ao fazer login:", error);
-      alert("Ocorreu um erro ao conectar com o servidor.");
+      console.error("Erro no login:", error.message);
+      
+      if (error.message === "Falha na autenticação") {
+        setErro("E-mail ou senha incorretos.");
+      } else {
+        setErro("Erro ao conectar verifique o email e senha.");
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -56,7 +42,7 @@ function Login() {
         <main className={styles['login-card']}>
           <h2>Login</h2>
           
-          <form onSubmit={handleLogin}> {}
+          <form onSubmit={handleLogin}>
             <label className={styles.label}>e-mail</label>
             <input 
               className={styles.input} 
@@ -64,6 +50,7 @@ function Login() {
               placeholder="Seu email" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              disabled={loading}
               required
             />
 
@@ -74,10 +61,20 @@ function Login() {
               placeholder="Sua senha" 
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
+              disabled={loading}
               required
             />
 
-            <button type="submit" className={styles.button}>Entrar</button>
+            <br />
+            {erro && <div className={styles.errorMessage}>{erro}</div>}
+
+            <button 
+              type="submit" 
+              className={styles.button} 
+              disabled={loading}
+            >
+              {loading ? "Carregando..." : "Entrar"}
+            </button>
           </form>
         </main>
       </div>
