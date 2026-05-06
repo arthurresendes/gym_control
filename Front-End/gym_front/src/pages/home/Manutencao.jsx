@@ -1,51 +1,11 @@
-import { useState, useEffect } from "react";
-import { useNavigate, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import styles from "../../Style/home.module.css";
-
-
+import { useAuth } from "../../hooks/useAuth";
+import { formatarDataPorExtenso } from "../../utils/dateUtils";
 import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, UserPlus, FilePlus2, HelpCircle } from "lucide-react";
 
 function Manutencao() {
-  const navigate = useNavigate();
-  const [userName, setUserName] = useState("Carregando..."); 
-  const [userEmail, setUserEmail] = useState(""); 
-
-  useEffect(() => {
-  const buscarPerfil = async () => {
-    try {
-      const sessao = JSON.parse(localStorage.getItem("user_session"));
-      const response = await fetch("http://127.0.0.1:8000/api/v1/funcionario/me", {
-        headers: {
-          "Authorization": `Bearer ${sessao?.token}`
-        }
-      });
-
-      if (response.ok) {
-        const usuario = await response.json();
-        setUserName(usuario.nome); 
-        setUserEmail(usuario.email);
-      }
-    } catch (error) {
-      console.error("Erro ao carregar perfil:", error);
-    }
-  };
-
-  buscarPerfil();
-}, []);
-
-  
-  const handleLogout = () => {
-        localStorage.removeItem("user_session");
-    
-    navigate("/");
-  };
-
-
-  const formatarData = () => {
-    const data = new Date();
-    const opcoes = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-    return data.toLocaleDateString('pt-BR', opcoes);
-  };
+  const { user, logout } = useAuth();
 
   return (
     <div className={styles.container}>
@@ -56,9 +16,9 @@ function Manutencao() {
             <p>Gerenciamento de Academia</p>
           </div>
           <nav className={styles.navLinks}>
-            <NavLink 
-              to="/home" 
-              className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}>
+            <NavLink
+              to="/home"
+              className={styles.navLink}>
               <LayoutDashboard size={20} />
               Dashboard
             </NavLink>
@@ -66,11 +26,11 @@ function Manutencao() {
               <Users size={20} />
               Alunos
             </NavLink>
-            <NavLink to="/treinos" className={styles.navLink}>
-              <Dumbbell size={20} />
+            <NavLink to="/cadastro" className={styles.navLink}>
+              <UserPlus size={20} />
               Cadastrar
             </NavLink>
-            <NavLink to="/manutencao" className={styles.navLink}>
+            <NavLink to="/manutencao" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}>
               <Wrench size={20} />
               Manutenção
             </NavLink>
@@ -79,22 +39,22 @@ function Manutencao() {
 
         <div className={styles.sidebarFooter}>
           <div className={styles.profileInfo}>
-            <div className={styles.profileName}>{userName}</div>
-            <div className={styles.profileEmail}>{userEmail}</div>
+            <div className={styles.profileName}>Olá</div>
+            <div className={styles.profileEmail}>{user?.email}</div>
           </div>
-          <button onClick={handleLogout} className={styles.logoutBtn}>
+          <button onClick={logout} className={styles.logoutBtn}>
             <LogOut size={18} />
             Sair
           </button>
         </div>
       </aside>
 
-      <main className={styles.mainContent}>      
+      <main className={styles.mainContent}>
         <header className={styles.header}>
           <h1>Manutenção</h1>
           <div className={styles.dateDisplay}>
             <CalendarDays size={18} />
-            {formatarData()}
+            {formatarDataPorExtenso()}
           </div>
         </header>
 

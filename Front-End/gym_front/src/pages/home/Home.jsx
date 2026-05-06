@@ -1,37 +1,16 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate, NavLink } from "react-router-dom";
+import React from "react";
+import { NavLink } from "react-router-dom";
 import styles from "../../Style/home.module.css";
-
-import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, TextAlignCenter } from "lucide-react";
+import { LayoutDashboard, Users,UserPlus, Dumbbell, Wrench, LogOut, CalendarDays } from "lucide-react";
+import { useAuth } from "../../hooks/useAuth";
+import { formatarDataPorExtenso } from "../../utils/dateUtils";
 
 function Home() {
-  const navigate = useNavigate();
-  const [userEmail, setEmail] = useState('');
-
-  useEffect(() => {
-    const sessao = localStorage.getItem('user_session');
-    if (sessao) {
-      const dados = JSON.parse(sessao);
-      setEmail(dados.email);
-    } else {
-      navigate("/");
-    }
-  }, [navigate]);
-
-  const handleLogout = () => {
-    localStorage.removeItem("user_session");
-    navigate("/");
-  };
-
-  const formatarData = () => {
-    const data = new Date();
-    const opcoes = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-    return data.toLocaleDateString('pt-BR', opcoes);
-  };
+  const { user, logout } = useAuth();
 
   return (
     <div className={styles.container}>
-      {/* Sidebar - Mantida conforme original */}
+      {/* Sidebar */}
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
@@ -50,8 +29,8 @@ function Home() {
               <Users size={20} />
               Alunos
             </NavLink>
-            <NavLink to="/treinos" className={styles.navLink}>
-              <Dumbbell size={20} />
+            <NavLink to="/cadastro" className={styles.navLink}>
+              <UserPlus size={20} />
               Cadastrar
             </NavLink>
             <NavLink to="/manutencao" className={styles.navLink}>
@@ -64,9 +43,11 @@ function Home() {
         <div className={styles.sidebarFooter}>
           <div className={styles.profileInfo}>
             <div className={styles.profileName}>Olá</div>
-            <div className={styles.profileEmail}>{userEmail}</div>
+            {/* Usamos o user?.email que vem do Hook */}
+            <div className={styles.profileEmail}>{user?.email}</div>
           </div>
-          <button onClick={handleLogout} className={styles.logoutBtn}>
+          {/* Usamos a função logout que vem do Hook */}
+          <button onClick={logout} className={styles.logoutBtn}>
             <LogOut size={18} />
             Sair
           </button>
@@ -76,10 +57,11 @@ function Home() {
       {/* Conteúdo Principal */}
       <main className={styles.mainContent}>
         <header className={styles.header}>
-          <h1 style={{marginTop: 2,}}>Dashboard</h1>
+          <h1 style={{ marginTop: 2 }}>Dashboard</h1>
           <div className={styles.dateDisplay}>
             <CalendarDays size={18} />
-            {formatarData()}
+            {/* Usamos a função importada diretamente */}
+            {formatarDataPorExtenso()}
           </div>
         </header>
 

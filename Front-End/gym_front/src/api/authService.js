@@ -1,5 +1,3 @@
-// src/services/authService.js
-
 const API_URL = "http://localhost:8000/api/v1/funcionario/login";
 
 export const loginUsuario = async (email, senha) => {
@@ -15,22 +13,19 @@ export const loginUsuario = async (email, senha) => {
         body: formData,
     });
 
-    // Se a resposta não for ok (401, 404, 500...), lançamos um erro
-    if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.detail || "Falha na autenticação");
-    }
-
     const data = await response.json();
 
-    // Criamos o objeto da sessão
+    if (!response.ok) {
+        throw new Error(data.detail || "Falha na autenticação");
+    }
+
     const sessao = {
         token: data.access_token || data.token,
-        email: email
+        email: email,
+        visualizacao: data.tipo_visualizacao 
     };
 
-    // Salvamos no storage
     localStorage.setItem("user_session", JSON.stringify(sessao));
 
-    return sessao; // Retornamos os dados caso o componente precise de algo mais
+    return sessao;
 };

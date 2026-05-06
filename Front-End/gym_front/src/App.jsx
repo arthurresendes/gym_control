@@ -2,7 +2,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Login from './pages/login/Login';
 import Home from "./pages/home/Home"; 
 import Alunos from "./pages/home/Alunos"; 
-import Treinos from "./pages/home/Treinos";
+import Treinos from "./pages/home/Cadastros";
 import Manutencao from "./pages/home/Manutencao";
 import Documentacao from './pages/documentacao/docs';
 import Front from './pages/documentacao/front';
@@ -39,7 +39,7 @@ const router = createBrowserRouter([
     element: <Alunos />,
   },
   {
-    path: "/treinos",
+    path: "/cadastro",
     element: <Treinos />,
   },
   {
