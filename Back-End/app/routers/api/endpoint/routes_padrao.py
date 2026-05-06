@@ -23,18 +23,20 @@ async def base_project():
     return {"Name": "Gym-Control"}
 
 @router.get("/see_all_clients", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver todos alunos")
-async def ver_todos_alunos(db: AsyncSession = Depends(get_session)):
-    query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_ven),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
-    result = await db.execute(query)
-    alunos = result.scalars().all()
-    return alunos
+async def ver_todos_alunos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    if user:
+        query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_ven),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
+        result = await db.execute(query)
+        alunos = result.scalars().all()
+        return alunos
 
 @router.get("/see_employe_specific/{id}",status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver funcionarios especificos")
-async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session)):
-    query = select(FuncionarioModel).filter(FuncionarioModel.id == id)
-    result = await db.execute(query)
-    funcionario = result.scalars().first()
-    return funcionario
+async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
+    if user:
+        query = select(FuncionarioModel).filter(FuncionarioModel.id == id)
+        result = await db.execute(query)
+        funcionario = result.scalars().first()
+        return funcionario
 
 
 # POST
