@@ -2,12 +2,14 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUsuario } from "../../api/authService";
 import styles from "../../Style/Login.module.css";
+import { Eye, EyeOff } from 'lucide-react';
 
 function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState("");
+  const [showSenha, setShowSenha] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -20,7 +22,7 @@ function Login() {
       navigate("/home");
     } catch (error) {
       console.error("Erro no login:", error.message);
-      
+
       if (error.message === "Falha na autenticação") {
         setErro("E-mail ou senha incorretos.");
       } else {
@@ -41,13 +43,13 @@ function Login() {
 
         <main className={styles['login-card']}>
           <h2>Login</h2>
-          
+
           <form onSubmit={handleLogin}>
             <label className={styles.label}>e-mail</label>
-            <input 
-              className={styles.input} 
-              type="email" 
-              placeholder="Seu email" 
+            <input
+              className={styles.input}
+              type="email"
+              placeholder="Seu email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={loading}
@@ -55,23 +57,45 @@ function Login() {
             />
 
             <label className={styles.label}>Senha</label>
-            <input 
-              className={styles.input} 
-              type="password" 
-              placeholder="Sua senha" 
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              disabled={loading}
-              required
-            />
+            <div style={{ position: 'relative', width: '100%' }}>
+              <input
+                className={styles.input}
+                type={showSenha ? 'text' : 'password'}
+                placeholder="Sua senha"
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+                disabled={loading}
+                style={{ width: '100%', paddingRight: '40px', margin: 0 }}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowSenha(!showSenha)}
+                style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  color: '#666',
+                  height: '100%'
+                }}
+              >
+                {showSenha ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
 
-            <br />
             {erro && <div className={styles.errorMessage}>{erro}</div>}
 
-            <button 
-              type="submit" 
-              className={styles.button} 
+            <button
+              type="submit"
+              className={styles.button}
               disabled={loading}
+              style={{ marginTop: '20px' }}
             >
               {loading ? "Carregando..." : "Entrar"}
             </button>
