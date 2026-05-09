@@ -73,7 +73,7 @@ const router = createBrowserRouter([
   {
     path: "/docs/back",
     element: (
-      <PrivateRoute>
+      <PrivateRoute> 
         <Back />
       </PrivateRoute>
     ),
