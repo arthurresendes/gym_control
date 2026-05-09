@@ -1,52 +1,92 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import Login from './pages/login/Login';
-import Home from "./pages/home/Home"; 
-import Alunos from "./pages/home/Alunos"; 
+import Home from "./pages/home/Home";
+import Alunos from "./pages/home/Alunos";
 import Treinos from "./pages/home/Cadastros";
 import Manutencao from "./pages/home/Manutencao";
 import Documentacao from './pages/documentacao/docs';
 import Front from './pages/documentacao/front';
 import Back from './pages/documentacao/back';
 import Database from './pages/documentacao/database';
+import PrivateRoute from "./components/validacao";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Login />,
   },
+
   {
-    path: "/home", 
-    element: <Home />,
-  },
-  {
-    path: "/docs",
-    element: <Documentacao />,
-  },
-  {
-    path: "/docs/front",
-    element: <Front />,
-  },
-  {
-    path: "/docs/back",
-    element: <Back />,
-  },
-  {
-    path: "/docs/database",
-    element: <Database />,
-  },
-  {
-    path: "/alunos",
-    element: <Alunos />,
-  },
-  {
-    path: "/cadastro",
-    element: <Treinos />,
-  },
-  {
-    path: "/manutencao",
-    element: <Manutencao />,
+    path: "/home",
+    element: (
+      <PrivateRoute>
+        <Home />
+      </PrivateRoute>
+    ),
   },
 
+  {
+    path: "/alunos",
+    element: (
+      <PrivateRoute>
+        <Alunos />
+      </PrivateRoute>
+    ),
+  },
+
+  {
+    path: "/cadastro",
+    element: (
+      <PrivateRoute>
+        <Treinos />
+      </PrivateRoute>
+    ),
+  },
+
+  {
+    path: "/manutencao",
+    element: (
+      <PrivateRoute>
+        <Manutencao />
+      </PrivateRoute>
+    ),
+  },
+
+  {
+    path: "/docs",
+    element: (
+      <PrivateRoute>
+        <Documentacao />
+      </PrivateRoute>
+    ),
+  },
+
+  {
+    path: "/docs/front",
+    element: (
+      <PrivateRoute>
+        <Front />
+      </PrivateRoute>
+    ),
+  },
+
+  {
+    path: "/docs/back",
+    element: (
+      <PrivateRoute>
+        <Back />
+      </PrivateRoute>
+    ),
+  },
+
+  {
+    path: "/docs/database",
+    element: (
+      <PrivateRoute>
+        <Database />
+      </PrivateRoute>
+    ),
+  },
 ]);
 
 function App() {
