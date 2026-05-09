@@ -1,85 +1,74 @@
+/* ── Variáveis ────────────────────────────────────────── */
+:root {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --border: #e8edf3;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-hover: 0 8px 28px rgba(0,0,0,0.1);
+  --blue: #3b82f6;
+  --blue-soft: #eff6ff;
+  --red: #ef4444;
+  --red-soft: #fef2f2;
+  --green: #10b981;
+  --green-soft: #f0fdf4;
+  --amber: #f59e0b;
+  --amber-soft: #fffbeb;
+  --text: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #94a3b8;
+  --font: 'Poppins', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 .container {
   display: flex;
   height: 100vh;
   width: 100%;
-  font-family: 'Poppins', sans-serif; 
-  background-color: #f7f9fc;
-  color: #333;
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
   overflow: hidden;
 }
 
-
 .sidebar {
-  width: 260px; 
-  background-color: #fff;
+  width: 240px;
+  background-color: var(--surface);
   display: flex;
   flex-direction: column;
-  justify-content: space-between; 
-  padding: 2rem 1.5rem;
-  border-right: 1px solid #eaecef;
+  justify-content: space-between;
+  padding: 1.75rem 1.25rem;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
-.brand {
-  margin-bottom: 3rem;
-}
+.brand { margin-bottom: 2rem; padding-left: 0.25rem; }
+.brand h1 { font-size: 1.25rem; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+.brand p  { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
 
-.brand h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #000;
-  margin: 0;
-}
-
-.brand p {
-  font-size: 0.8rem;
-  color: #888;
-  margin: 0;
-}
-
-.navLinks {
-  flex-grow: 1; 
-}
+.navLinks { display: flex; flex-direction: column; gap: 2px; }
 
 .navLink {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.8rem 1rem;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
   text-decoration: none;
-  color: #555;
+  color: var(--text-sub);
   border-radius: 8px;
-  transition: background-color 0.2s;
+  font-size: 0.875rem;
   font-weight: 500;
+  transition: background 0.15s, color 0.15s;
 }
 
-.navLink:hover {
-  background-color: #f0f4ff;
-  color: #3b82f6; 
-}
-.activeLink {
-  background-color: #3b82f6 !important;
-  color: #fff !important;
-}
+.navLink:hover { background-color: var(--blue-soft); color: var(--blue); }
+.activeLink    { background-color: var(--blue) !important; color: #fff !important; }
 
-.sidebarFooter {
-  border-top: 1px solid #eaecef;
-  padding-top: 1.5rem;
-}
+.sidebarFooter { border-top: 1px solid var(--border); padding-top: 1.25rem; }
 
-.profileInfo {
-  margin-bottom: 1rem;
-}
-
-.profileName {
-  font-weight: 600;
-  color: #000;
-}
-
-.profileEmail {
-  font-size: 0.8rem;
-  color: #888;
-}
+.profileInfo   { margin-bottom: 0.85rem; padding-left: 0.25rem; }
+.profileName   { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.profileEmail  { font-size: 0.8rem; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .logoutBtn {
   width: 100%;
@@ -87,178 +76,76 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.7rem;
+  padding: 0.6rem;
   background: none;
-  border: 1px solid #ea4335; 
-  color: #ea4335;
+  border: 1px solid rgba(239,68,68,0.4);
+  color: var(--red);
   border-radius: 8px;
   cursor: pointer;
+  font-size: 0.82rem;
   font-weight: 600;
+  font-family: var(--font);
   transition: all 0.2s;
 }
-
-.logoutBtn:hover {
-  background-color: #ea4335;
-  color: #fff;
-}
-
+.logoutBtn:hover { background-color: var(--red-soft); border-color: var(--red); }
 
 .mainContent {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  background-color: #f8fafc;
+  padding: 2.25rem 2.5rem;
+  overflow-y: auto;
+  background-color: var(--bg);
+}
+
+.header { margin-bottom: 2rem; }
+.header h1 { font-size: 1.85rem; font-weight: 700; color: var(--text); letter-spacing: -0.5px; margin: 0 0 0.3rem; }
+
+.dateDisplay { display: flex; align-items: center; gap: 0.4rem; color: var(--text-muted); font-size: 0.82rem; }
+
+.dashboardGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.dashCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.75rem;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
   overflow: hidden;
 }
 
-.header {
-  margin-bottom: 2.5rem;
+.dashCard:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+.dashCard:nth-child(1) { border-top: 3px solid var(--blue); }
+.dashCard:nth-child(2) { border-top: 3px solid var(--red); }
+.dashCard:nth-child(3) { border-top: 3px solid var(--green); }
+.dashCard:nth-child(4) { border-top: 3px solid var(--amber); }
+
+.dashCard::after {
+  content: '';
+  position: absolute;
+  bottom: -24px; right: -24px;
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  opacity: 0.07;
+  pointer-events: none;
 }
+.dashCard:nth-child(1)::after { background: var(--blue); }
+.dashCard:nth-child(2)::after { background: var(--red); }
+.dashCard:nth-child(3)::after { background: var(--green); }
+.dashCard:nth-child(4)::after { background: var(--amber); }
 
-.header h1 {
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: #000;
-  margin: 0 0 0.5rem 0;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
-.dateDisplay {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #888;
-  font-size: 0.9rem;
-}
-
-
-.statGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.statCard {
-  background-color: #fff;
-  padding: 2rem;
-  border-radius: 12px;
-  border: 1px solid #eaecef;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.statTitle {
-  font-size: 0.9rem;
-  color: #888;
-  font-weight: 500;
-}
-
-.statValue {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #000;
-}
-
-
-.quickActionsHeader {
-  margin-bottom: 1.5rem;
-  font-weight: 600;
-  font-size: 1.1rem;
-}
-
-.quickActionGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 1rem;
-}
-
-.actionButton {
-  background-color: #fff;
-  border: 1px solid #eaecef;
-  border-radius: 10px;
-  padding: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  text-align: left;
-}
-
-.actionButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  border-color: #d0d7de;
-}
-
-.actionTitle {
-  font-weight: 600;
-  color: #000;
-  display: block;
-}
-
-.actionDesc {
-  font-size: 0.8rem;
-  color: #888;
-}
-
-.welcomeBanner {
-  background-color: #3b82f6;
-  color: #fff;
-  padding: 2rem;
-  border-radius: 12px;
-  margin-bottom: 2.5rem;
-}
-
-.welcomeBanner h2 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin: 0 0 0.5rem 0;
-}
-
-.welcomeBanner p {
-  margin: 0;
-  font-size: 1rem;
-  opacity: 0.9;
-}
-
-.mainContent {
-  padding: 20px;
-  width: 100%;
-  overflow-y: auto;
-}
-
-.dashboardGrid {
-  display: grid;
-  /* Força exatamente 2 colunas de tamanhos iguais */
-  grid-template-columns: 1fr 1fr; 
-  gap: 20px;
-  margin-top: 20px;
-}
-
-.dashCard {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 20px;
-  
-  /* Ajuste a altura mínima para que as divs fiquem "maiores" */
-  min-height: 300px; 
-  
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #94a3b8;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transition: transform 0.2s;
-}
-
-.dashCard:hover {
-  transform: translateY(-5px);
-  border-color: #3b82f6;
-}
+.dashCard:nth-child(1) { animation: fadeUp 0.35s ease both 0.05s; }
+.dashCard:nth-child(2) { animation: fadeUp 0.35s ease both 0.1s;  }
+.dashCard:nth-child(3) { animation: fadeUp 0.35s ease both 0.15s; }
+.dashCard:nth-child(4) { animation: fadeUp 0.35s ease both 0.2s;  }
