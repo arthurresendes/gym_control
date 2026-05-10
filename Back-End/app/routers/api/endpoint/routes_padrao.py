@@ -2,12 +2,13 @@ from core.configs import settings
 from fastapi import APIRouter, status, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from core.deps import get_session,get_current_user
-from sqlalchemy import select
+from sqlalchemy import select, func, distinct
 from sqlalchemy.orm import selectinload, joinedload, load_only
 from models.funcionario_model import FuncionarioModel
 from models.mensalidade_model import MensalidadeModel
 from models.plano_model import PlanosModel
 from models.aluno_model import AlunoModel
+from models.equipamentos_manutencao_model import EquipamentoModel, ManutencaoModel
 from datetime import date
 from dateutil.relativedelta import relativedelta
 from core.security import gerar_senha_hash
@@ -37,6 +38,40 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),us
         result = await db.execute(query)
         funcionario = result.scalars().first()
         return funcionario
+
+@router.get("/dashboard_summary", status_code=status.HTTP_200_OK, tags=['GET'], summary="Resumo geral do dashboard")
+async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depends(get_current_user)):
+    if user:
+        result_alunos = await db.execute(
+            select(func.count(distinct(AlunoModel.id)))
+            .select_from(AlunoModel)
+            .join(MensalidadeModel, AlunoModel.id == MensalidadeModel.id_aluno)
+            .where(MensalidadeModel.data_ven >= date.today())
+        )
+        total_alunos = result_alunos.scalar()
+
+        query_planos = select(MensalidadeModel.id_plano, func.count(MensalidadeModel.id_plano)).group_by(MensalidadeModel.id_plano)
+        result_planos = await db.execute(query_planos)
+        counts_raw = result_planos.all()
+        nomes_planos = {1: "Gold", 2: "Basic", 3: "Platina"}
+        contagem_planos = {nomes_planos.get(row[0], "Outro"): row[1] for row in counts_raw}
+
+        result_equipamentos = await db.execute(select(func.count()).select_from(EquipamentoModel))
+        total_equipamentos = result_equipamentos.scalar()
+
+        result_manutencao = await db.execute(
+            select(func.count())
+            .select_from(ManutencaoModel)
+            .where(ManutencaoModel.status.in_(["Manutenção", "Quebrado"]))
+        )
+        total_manutencao = result_manutencao.scalar()
+
+        return {
+            "total_alunos": total_alunos,
+            "plano_mais_utilizado": contagem_planos,
+            "total_equipamentos": total_equipamentos,
+            "equipamentos_problema": total_manutencao,
+        }
 
 
 # POST

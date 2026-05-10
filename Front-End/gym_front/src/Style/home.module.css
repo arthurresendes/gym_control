@@ -123,9 +123,14 @@
 .dashCard:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 
 .dashCard:nth-child(1) { border-top: 3px solid var(--blue); }
-.dashCard:nth-child(2) { border-top: 3px solid var(--red); }
+.dashCard:nth-child(2) { border-top: 3px solid var(--amber); }
 .dashCard:nth-child(3) { border-top: 3px solid var(--green); }
-.dashCard:nth-child(4) { border-top: 3px solid var(--amber); }
+.dashCard:nth-child(4) { border-top: 3px solid var(--red); } 
+
+.dashCard:nth-child(1)::after { background: var(--blue); }
+.dashCard:nth-child(2)::after { background: var(--amber); }
+.dashCard:nth-child(3)::after { background: var(--green); }
+.dashCard:nth-child(4)::after { background: var(--red); }
 
 .dashCard::after {
   content: '';
@@ -136,10 +141,6 @@
   opacity: 0.07;
   pointer-events: none;
 }
-.dashCard:nth-child(1)::after { background: var(--blue); }
-.dashCard:nth-child(2)::after { background: var(--red); }
-.dashCard:nth-child(3)::after { background: var(--green); }
-.dashCard:nth-child(4)::after { background: var(--amber); }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); }

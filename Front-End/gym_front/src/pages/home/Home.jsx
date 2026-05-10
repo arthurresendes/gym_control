@@ -3,13 +3,13 @@ import { NavLink } from "react-router-dom";
 import styles from "../../Style/home.module.css";
 import {
   LayoutDashboard, Users, UserPlus, Wrench,
-  LogOut, CalendarDays, AlertCircle, Dumbbell, TriangleAlert
+  LogOut, CalendarDays, AlertCircle, Dumbbell, TriangleAlert, BadgeDollarSign
 } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
 import { formatarDataPorExtenso } from "../../utils/dateUtils";
 import { getDashboardSummary } from "../../api/dashboardService";
 
-const CARD_COLORS = ["#4f8ef7", "#f7564f", "#34d399", "#fbbf24"];
+const CARD_COLORS = ["var(--blue)","var(--amber)","var(--green)","var(--red)"];
 
 function Home() {
   const { user, logout } = useAuth();
@@ -31,34 +31,44 @@ function Home() {
     fetchSummary();
   }, []);
 
+  const getVencedor = () => {
+    if (!summary?.plano_mais_utilizado) return null;
+    const planos = summary.plano_mais_utilizado;
+    const vencedor = Object.entries(planos).reduce((prev, current) => 
+      (current[1] > prev[1]) ? current : prev
+    );
+
+    return vencedor[0];
+  };
+
   const cards = [
     {
-      label: "Total de Alunos",
+      label: "Total de Alunos ativos",
       value: summary?.total_alunos,
       icon: <Users size={32} strokeWidth={1.5} />,
       color: CARD_COLORS[0],
-      sub: "alunos cadastrados",
+      sub: "Alunos ativos",
     },
     {
-      label: "Alunos com Mátricula expirada",
-      value: summary?.alunos_inadimplentes,
-      icon: <AlertCircle size={32} strokeWidth={1.5} />,
+      label: "Plano mais utilizado",
+      value: loading ? null : getVencedor(),
+      icon: <BadgeDollarSign size={32} strokeWidth={1.5} />,
       color: CARD_COLORS[1],
-      sub: "mensalidades vencidas",
+      sub: "Gold,Basic,Platina",
     },
     {
       label: "Equipamentos",
       value: summary?.total_equipamentos,
       icon: <Dumbbell size={32} strokeWidth={1.5} />,
       color: CARD_COLORS[2],
-      sub: "no total",
+      sub: "Total equipamentos",
     },
     {
       label: "Em Manutenção",
       value: summary?.equipamentos_problema,
       icon: <TriangleAlert size={32} strokeWidth={1.5} />,
       color: CARD_COLORS[3],
-      sub: "com problema",
+      sub: "Equipamentos com problema",
     },
   ];
 
@@ -143,7 +153,7 @@ function Home() {
                   fontFamily: "'Poppins', sans-serif",
                   fontSize: "2.75rem",
                   fontWeight: 700,
-                  color: loading ? "var(--text-muted)" : card.color,
+                  color: (loading || card.value == null) ? "var(--text-muted)" : card.color,
                   lineHeight: 1,
                   letterSpacing: "-1px",
                   transition: "color 0.4s"
