@@ -15,6 +15,7 @@ from core.security import gerar_senha_hash
 from schemas.funcionario_schema import FuncionarioSchemaBase
 from validate_docbr import CPF
 from schemas.aluno_schema import AlunoSchemaBasePost
+from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
 
 router = APIRouter(prefix=settings.API_V1_STR)
 
@@ -23,10 +24,10 @@ router = APIRouter(prefix=settings.API_V1_STR)
 async def base_project():
     return {"Name": "Gym-Control"}
 
-@router.get("/see_all_clients", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver todos alunos")
+@router.get("/see_all_clients", status_code=status.HTTP_200_OK, tags=['GET'],response_model=list[AlunoListagem], summary="Ver todos alunos")
 async def ver_todos_alunos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user:
-        query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_pag,MensalidadeModel.data_ven,MensalidadeModel.status),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
+        query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_pag,MensalidadeModel.data_ven,MensalidadeModel.status),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano))))
         result = await db.execute(query)
         alunos = result.scalars().all()
         return alunos
