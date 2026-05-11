@@ -2,16 +2,28 @@ import { NavLink } from "react-router-dom";
 import styles from "../../Style/home.module.css";
 import { useAuth } from "../../hooks/useAuth";
 import { formatarDataPorExtenso } from "../../utils/dateUtils";
-//import { listarAlunos } from "../../api/listagemAluno"
+import { listarAlunos } from "../../api/listagemAluno"
 import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, UserPlus, FilePlus2, HelpCircle } from "lucide-react";
-//import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import menuStyles from "../../Style/Menu.module.css";
 
 function Alunos() {
   const { user, logout } = useAuth();
-  /*
-  const [alunos, setAlunos] = useState([]); 
+  const [alunos, setAlunos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
+  const [openMenuId, setOpenMenuId] = useState(null);
+
+  useEffect(() => {
+    const handleClickOutside = () => {
+      setOpenMenuId(null);
+    };
+
+    document.addEventListener("click", handleClickOutside);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     const carregarAlunos = async () => {
@@ -30,7 +42,6 @@ function Alunos() {
     carregarAlunos();
   }, []);
 
-  */
   return (
     <div className={styles.container}>
       <aside className={styles.sidebar}>
@@ -82,6 +93,76 @@ function Alunos() {
           </div>
         </header>
 
+        <section className={styles.contentSection}>
+          {loading && <p>Carregando alunos</p>}
+          {erro && <p className={styles.errorMessage}>{erro}</p>}
+
+          {!loading && !erro && (
+            <div className={styles.tableContainer}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>CPF</th>
+                    <th>Data pagamento</th>
+                    <th>Data vencimento</th>
+                    <th>Plano</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {alunos.length > 0 ? (
+                    alunos.map((aluno) => {
+                      const mensalidade = aluno.mensalidades?.[0];
+
+                      return (
+                        <tr key={aluno.id}>
+                          <td>{aluno.nome}</td>
+                          <td>{aluno.email}</td>
+                          <td>{aluno.cpf}</td>
+
+                          <td>{mensalidade?.data_pag ?? "—"}</td>
+                          <td>{mensalidade?.data_ven ?? "—"}</td>
+                          <td>{mensalidade?.plano?.nome_plano ?? "—"}</td>
+                          <td style={{ textTransform: "capitalize" }}>{mensalidade?.status ?? "—"}</td>
+
+                          <td>
+                            <div className={menuStyles["menu-container"]}>
+                              <button
+                                className={menuStyles["three-dots-button"]}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setOpenMenuId(openMenuId === aluno.id ? null : aluno.id);
+                                }}
+                              >
+                                &#8942;
+                              </button>
+
+                              {openMenuId === aluno.id && (
+                                <div className={menuStyles["options-dropdown"]}>
+                                  <ul>
+                                    <li onClick={() => { console.log("Renovação de pagamento"); setOpenMenuId(null); }}>Editar</li>
+                                    <li onClick={() => { console.log("Excluir"); setOpenMenuId(null); }}>Excluir</li>
+                                  </ul>
+                                </div>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  ) : (
+                    <tr>
+                      <td colSpan="8">Nenhum aluno encontrado.</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </main>
     </div>
   );
