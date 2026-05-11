@@ -26,7 +26,7 @@ async def base_project():
 @router.get("/see_all_clients", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver todos alunos")
 async def ver_todos_alunos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user:
-        query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_ven),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
+        query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_pag,MensalidadeModel.data_ven,MensalidadeModel.status),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
         result = await db.execute(query)
         alunos = result.scalars().all()
         return alunos
