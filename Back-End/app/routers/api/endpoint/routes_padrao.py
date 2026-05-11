@@ -46,12 +46,11 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),us
 async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depends(get_current_user)):
     if user:
         result_alunos = await db.execute(
-            select(func.count(MensalidadeModel.id))
-            .select_from(MensalidadeModel)
-            .where(
-                MensalidadeModel.data_ven >= date.today(),
-                MensalidadeModel.status != "expulso"
-            )
+            select(func.count(distinct(AlunoModel.id)))
+            .select_from(AlunoModel)
+            .join(MensalidadeModel, AlunoModel.id == MensalidadeModel.id_aluno)
+            .where(MensalidadeModel.data_ven >= date.today(),
+            MensalidadeModel.status == "ativo")
         )
         total_alunos = result_alunos.scalar()
 
@@ -125,6 +124,7 @@ async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session),
     if aluno:
         aluno.data_pag = date.today()
         aluno.data_ven = date.today() + relativedelta(months=1)
+        await db.flush() 
         await db.commit()
         await db.refresh(aluno)
         return aluno
@@ -138,6 +138,7 @@ async def atualizar_status(id: int ,db: AsyncSession = Depends(get_session), use
     aluno = result.scalars().first()
     if aluno:
         aluno.status = "expulso"
+        await db.flush() 
         await db.commit()
         await db.refresh(aluno)
         return aluno
