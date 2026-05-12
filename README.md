@@ -18,15 +18,13 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 
 ## 🎲 Modelagem de dados - DER (Diagrama Entidade Relacionamento)
 
-<img width="4488" height="6762" alt="Academia Management-2026-05-11-194754" src="https://github.com/user-attachments/assets/893f695b-f352-49b4-a013-cc92c6184a51" />
-
+<img width="1218" height="820" alt="Ligações gym_control (2)" src="https://github.com/user-attachments/assets/cc992e60-d9ba-46b3-a38d-6dcad3ff000a" />
 
 ---
 
 ## ↔️ Ligações entre telas <-> API Rest
 
 <img width="1563" height="999" alt="Ligações gym_control (1)" src="https://github.com/user-attachments/assets/0afd770d-2609-43ee-bf85-89a95a33df66" />
-
 
 ---
 
