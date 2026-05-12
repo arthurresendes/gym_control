@@ -92,7 +92,7 @@ async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends
     if result_cpf:
         db.add(novo_aluno)
         await db.flush() 
-        nova_mensalidade = MensalidadeModel(id_aluno=novo_aluno.id,id_plano=id_plano_escolhido,data_pag=date.today(),data_ven = date.today() + relativedelta(months=1))
+        nova_mensalidade = MensalidadeModel(id_aluno=novo_aluno.id,id_plano=id_plano_escolhido,data_pag=date.today(),data_ven = date.today() + relativedelta(months=1),status="ativo")
         db.add(nova_mensalidade)
         await db.commit()
         await db.refresh(novo_aluno)
