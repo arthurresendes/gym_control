@@ -14,6 +14,8 @@ async def atualizar_status() -> None:
         mensalidades = resultado.scalars().all()
         atualizadas = 0
         for m in mensalidades:
+            if m.status == "expulso":
+                continue
             novo_status = "inativo" if m.data_ven < hoje else "ativo"
             if m.status != novo_status:
                 m.status = novo_status
