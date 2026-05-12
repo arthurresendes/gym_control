@@ -3,6 +3,8 @@ import styles from "../../Style/home.module.css";
 import { useAuth } from "../../hooks/useAuth";
 import { formatarDataPorExtenso } from "../../utils/dateUtils";
 import { listarAlunos } from "../../api/listagemAluno"
+import { atualizarPagamento } from "../../api/atualizarPagamento";
+import { atualizarStatus } from "../../api/atualizarStatus";
 import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, UserPlus, FilePlus2, HelpCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import menuStyles from "../../Style/Menu.module.css";
@@ -13,6 +15,20 @@ function Alunos() {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
+
+  const handleExpulsar = async (id) => {
+    await atualizarStatus(id)
+    const data = await listarAlunos()
+    setAlunos(data)
+    setOpenMenuId(null)
+  };
+
+  const handleAtualizar = async (id) => {
+    await atualizarPagamento(id)
+    const data = await listarAlunos()
+    setAlunos(data)
+    setOpenMenuId(null)
+  };
 
   useEffect(() => {
     const handleClickOutside = () => {
@@ -143,8 +159,8 @@ function Alunos() {
                               {openMenuId === aluno.id && (
                                 <div className={menuStyles["options-dropdown"]}>
                                   <ul>
-                                    <li onClick={() => { console.log("Renovação de pagamento"); setOpenMenuId(null); }}>Pagamento</li>
-                                    <li onClick={() => { console.log("Expulso da academia"); setOpenMenuId(null); }}>Expulsar</li>
+                                    <li onClick={() => handleAtualizar(aluno.id)}>Pagamento</li>
+                                    <li onClick={() => handleExpulsar(aluno.id)}>Expulsar</li>
                                   </ul>
                                 </div>
                               )}
