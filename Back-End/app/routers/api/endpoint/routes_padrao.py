@@ -16,6 +16,8 @@ from schemas.funcionario_schema import FuncionarioSchemaBase
 from validate_docbr import CPF
 from schemas.aluno_schema import AlunoSchemaBasePost
 from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
+from schemas.atualizar_mensalidade import UpdatePayment
+from schemas.atualizar_status import UpdateStatus
 
 router = APIRouter(prefix=settings.API_V1_STR)
 
@@ -47,7 +49,8 @@ async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depend
             select(func.count(distinct(AlunoModel.id)))
             .select_from(AlunoModel)
             .join(MensalidadeModel, AlunoModel.id == MensalidadeModel.id_aluno)
-            .where(MensalidadeModel.data_ven >= date.today())
+            .where(MensalidadeModel.data_ven >= date.today(),
+            MensalidadeModel.status == "ativo")
         )
         total_alunos = result_alunos.scalar()
 
@@ -113,6 +116,34 @@ async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: Asyn
 # PUT
 
 # PATCH
+@router.patch("/update_date/{id}", status_code=status.HTTP_202_ACCEPTED,response_model=UpdatePayment, tags=["PATCH"], summary="Atualizando pagamento de um aluno")
+async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
+    result = await db.execute(query)
+    aluno = result.scalars().first()
+    if aluno:
+        aluno.data_pag = date.today()
+        aluno.data_ven = date.today() + relativedelta(months=1)
+        await db.flush() 
+        await db.commit()
+        await db.refresh(aluno)
+        return aluno
+    else:
+        raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
+
+@router.patch("/update_status/{id}", status_code=status.HTTP_202_ACCEPTED, response_model=UpdateStatus, tags=["PATCH"], summary="Alterando status para expulso")
+async def atualizar_status(id: int ,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
+    result = await db.execute(query)
+    aluno = result.scalars().first()
+    if aluno:
+        aluno.status = "expulso"
+        await db.flush() 
+        await db.commit()
+        await db.refresh(aluno)
+        return aluno
+    else:
+        raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
 
 # DELETE
 

@@ -143,8 +143,8 @@ function Alunos() {
                               {openMenuId === aluno.id && (
                                 <div className={menuStyles["options-dropdown"]}>
                                   <ul>
-                                    <li onClick={() => { console.log("Renovação de pagamento"); setOpenMenuId(null); }}>Editar</li>
-                                    <li onClick={() => { console.log("Excluir"); setOpenMenuId(null); }}>Excluir</li>
+                                    <li onClick={() => { console.log("Renovação de pagamento"); setOpenMenuId(null); }}>Pagamento</li>
+                                    <li onClick={() => { console.log("Expulso da academia"); setOpenMenuId(null); }}>Expulsar</li>
                                   </ul>
                                 </div>
                               )}
