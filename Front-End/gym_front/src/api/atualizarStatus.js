@@ -10,8 +10,7 @@ export const atualizarStatus = async (id) => {
             headers: {
                 "Authorization": `Bearer ${token}`,
                 "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ id }), 
+            }
         });
 
         if (!response.ok) throw new Error("Erro na requisição");

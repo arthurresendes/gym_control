@@ -5,13 +5,13 @@ export const atualizarPagamento = async (id) => {
     const token = sessao?.token;
 
     try {
+        // await fetch pois é uma funcao assincrona
         const response = await fetch(API_URL, {
             method: "PATCH",
             headers: {
                 "Authorization": `Bearer ${token}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ id }), 
+                "Content-Type": "application/json" // Avisa o servidos como é os formatos dos dados
+            }
         });
 
         if (!response.ok) throw new Error("Erro na requisição");
