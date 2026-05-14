@@ -177,7 +177,7 @@
     text-align: left;
     font-size: 13px;
     font-weight: 600;
-    text-transform: uppercase;
+    text-transform: capitalize;
     letter-spacing: 0.3px;
     color: #64748b;
     border-bottom: 1px solid #e5e7eb;

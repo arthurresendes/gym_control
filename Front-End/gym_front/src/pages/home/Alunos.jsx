@@ -5,7 +5,7 @@ import { formatarDataPorExtenso } from "../../utils/dateUtils";
 import { listarAlunos } from "../../api/listagemAluno"
 import { atualizarPagamento } from "../../api/atualizarPagamento";
 import { atualizarStatus } from "../../api/atualizarStatus";
-import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, UserPlus, FilePlus2, HelpCircle } from "lucide-react";
+import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, UserPlus, FilePlus2, HelpCircle, Search  } from "lucide-react";
 import { useState, useEffect } from "react";
 import menuStyles from "../../Style/Menu.module.css";
 
@@ -15,6 +15,20 @@ function Alunos() {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
+  const [busca, setBusca] = useState("");
+
+  const alunosFiltrados = alunos.filter(aluno =>{
+    const mensalidade = aluno.mensalidades?.[0];
+    return(
+      aluno.nome.toLowerCase().includes(busca.toLowerCase()) || aluno.email.toLowerCase().includes(busca.toLowerCase()) || aluno.cpf.includes(busca) || mensalidade?.plano?.nome_plano.toLowerCase().includes(busca.toLowerCase()) || mensalidade?.status.toLowerCase().includes(busca.toLowerCase())
+    )
+  });
+
+  const [checkAcess] = useState(() => {
+    const sessao = JSON.parse(localStorage.getItem("user_session"));
+    return sessao?.visualizacao;
+  });
+  const btnInativo = checkAcess != "admin"
 
   const handleExpulsar = async (id) => {
     await atualizarStatus(id)
@@ -115,11 +129,25 @@ function Alunos() {
 
           {!loading && !erro && (
             <div className={styles.tableContainer}>
+              <div className={menuStyles.searchWrapper}>
+                <div className={menuStyles.searchContainer}>
+                  <span className={menuStyles.searchIcon}>
+                    <Search size={16} />
+                  </span>
+                  <input
+                    type="text"
+                    placeholder="Buscar pode ser feita sobre: nome, email, cpf, plano e status"
+                    value={busca}
+                    onChange={(e) => setBusca(e.target.value)}
+                    className={menuStyles.searchInput}
+                  />
+                </div>
+              </div>
               <table className={styles.table}>
                 <thead>
                   <tr>
                     <th>Nome</th>
-                    <th>E-mail</th>
+                    <th>E-MAIL</th>
                     <th>CPF</th>
                     <th>Data pagamento</th>
                     <th>Data vencimento</th>
@@ -130,7 +158,7 @@ function Alunos() {
                 </thead>
                 <tbody>
                   {alunos.length > 0 ? (
-                    alunos.map((aluno) => {
+                    alunosFiltrados.map((aluno) => {
                       const mensalidade = aluno.mensalidades?.[0];
 
                       return (
@@ -159,8 +187,8 @@ function Alunos() {
                               {openMenuId === aluno.id && (
                                 <div className={menuStyles["options-dropdown"]}>
                                   <ul>
-                                    <li onClick={() => handleAtualizar(aluno.id)}>Pagamento</li>
-                                    <li onClick={() => handleExpulsar(aluno.id)}>Expulsar</li>
+                                    <li><button onClick={() => handleAtualizar(aluno.id)} disabled={btnInativo}>Pagamento</button></li>
+                                    <li><button onClick={() => handleExpulsar(aluno.id)} disabled={btnInativo}>Expulsar</button></li>
                                   </ul>
                                 </div>
                               )}
