@@ -88,7 +88,10 @@ function Login() {
                 {showSenha ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
-
+            
+            <br />
+            <a href="login/verificar_email">Esqueceu a senha ?</a>
+            <br />
             {erro && <div className={styles.errorMessage}>{erro}</div>}
 
             <button
