@@ -9,6 +9,7 @@ import Front from './pages/documentacao/front';
 import Back from './pages/documentacao/back';
 import Database from './pages/documentacao/database';
 import PrivateRoute from "./components/validacao";
+import CheckEmail from './pages/login/verificandoEmail'
 
 const router = createBrowserRouter([
   {
@@ -87,6 +88,11 @@ const router = createBrowserRouter([
       </PrivateRoute>
     ),
   },
+
+  {
+    path: "/login/verificar_email",
+    element: <CheckEmail />
+  }
 ]);
 
 function App() {
