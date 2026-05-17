@@ -28,5 +28,6 @@ export function useAuth() {
         navigate("/");
     };
 
-    return { user, logout };
+    // CORREÇÃO: expondo o token para os componentes
+    return { user, token: user?.token, logout };
 }
