@@ -204,3 +204,80 @@
 .table tbody tr:last-child td {
     border-bottom: none;
 }
+/* ── Responsividade ────────────────────────────────────── */
+
+/* Formulário de cadastro */
+.formSection {
+  background-color: var(--surface);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  margin-top: 2rem;
+  flex: 1;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.formFullWidth {
+  grid-column: 1 / -1;
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+  .mainContent {
+    padding: 1.5rem;
+  }
+  .dashboardGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    margin-bottom: 0;
+  }
+  .navLinks {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sidebarFooter {
+    border-top: none;
+    padding-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .mainContent {
+    padding: 1rem;
+    overflow-y: visible;
+  }
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+}

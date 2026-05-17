@@ -12,5 +12,6 @@ export const listarAlunos = async() =>{
         },
     });
     const data = await response.json();
+    console.log("Resposta da API alunos:", data);
     return data;
 }

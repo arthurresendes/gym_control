@@ -1,5 +1,4 @@
-@import url('https://googleapis.com');
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 /* O wrapper substitui o 'body' para centralizar tudo sem afetar o app inteiro */
 .wrapper {
   background-color: #e9f2ff;
