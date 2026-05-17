@@ -20,7 +20,7 @@ export const loginUsuario = async (email, senha) => {
     }
 
     const sessao = {
-        token: data.access_token || data.token,
+        token: data.access_token,
         email: email,
         visualizacao: data.tipo_visualizacao 
     };

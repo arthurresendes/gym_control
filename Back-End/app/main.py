@@ -3,8 +3,15 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from routers.api.endpoint.routes_padrao import router
 from routers.api.endpoint.routes_auth import router_login
+from src.atualizar_status_mensalidade import atualizar_status
+from contextlib import asynccontextmanager
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await atualizar_status()
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 app.include_router(router)
 app.include_router(router_login)

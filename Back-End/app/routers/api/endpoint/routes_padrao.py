@@ -1,5 +1,5 @@
 from core.configs import settings
-from fastapi import APIRouter, status, Depends, HTTPException
+from fastapi import APIRouter, status, Depends, HTTPException,UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 from core.deps import get_session,get_current_user
 from sqlalchemy import select, func, distinct
@@ -13,8 +13,15 @@ from datetime import date
 from dateutil.relativedelta import relativedelta
 from core.security import gerar_senha_hash
 from schemas.funcionario_schema import FuncionarioSchemaBase
+from sqlalchemy.exc import IntegrityError
 from validate_docbr import CPF
-from schemas.aluno_schema import AlunoSchemaBasePost
+from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse
+from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
+from schemas.atualizar_mensalidade import UpdatePayment
+from schemas.atualizar_status import UpdateStatus
+import shutil
+import os
+
 
 router = APIRouter(prefix=settings.API_V1_STR)
 
@@ -23,10 +30,10 @@ router = APIRouter(prefix=settings.API_V1_STR)
 async def base_project():
     return {"Name": "Gym-Control"}
 
-@router.get("/see_all_clients", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver todos alunos")
+@router.get("/see_all_clients", status_code=status.HTTP_200_OK, tags=['GET'],response_model=list[AlunoListagem], summary="Ver todos alunos")
 async def ver_todos_alunos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user:
-        query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_ven),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano, PlanosModel.preco))))
+        query = (select(AlunoModel).options(selectinload(AlunoModel.mensalidades).options(load_only(MensalidadeModel.data_pag,MensalidadeModel.data_ven,MensalidadeModel.status),joinedload(MensalidadeModel.plano).load_only(PlanosModel.nome_plano))))
         result = await db.execute(query)
         alunos = result.scalars().all()
         return alunos
@@ -46,7 +53,8 @@ async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depend
             select(func.count(distinct(AlunoModel.id)))
             .select_from(AlunoModel)
             .join(MensalidadeModel, AlunoModel.id == MensalidadeModel.id_aluno)
-            .where(MensalidadeModel.data_ven >= date.today())
+            .where(MensalidadeModel.data_ven >= date.today(),
+            MensalidadeModel.status == "ativo")
         )
         total_alunos = result_alunos.scalar()
 
@@ -75,25 +83,27 @@ async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depend
 
 
 # POST
-@router.post("/register_client", response_model=AlunoSchemaBasePost,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar novo aluno")
+@router.post("/register_client", response_model=AlunoSchemaBaseResponse,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar novo aluno")
 async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
-    if user.tipo_visualizacao != "admin":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem acesso para cadastrar")
     dados_aluno = aluno.model_dump()
     id_plano_escolhido = dados_aluno.pop('id_plano', None) 
     novo_aluno = AlunoModel(**dados_aluno)
     
     cpf_validator = CPF()
-    result_cpf = cpf_validator(novo_aluno.cpf)
-    if result_cpf:
-        db.add(novo_aluno)
-        await db.flush() 
-        nova_mensalidade = MensalidadeModel(id_aluno=novo_aluno.id,id_plano=id_plano_escolhido,data_pag=date.today(),data_ven = date.today() + relativedelta(months=1))
-        db.add(nova_mensalidade)
-        await db.commit()
-        await db.refresh(novo_aluno)
-        return novo_aluno
-    raise HTTPException(status_code=status.HTTP_406_NOT_ACCEPTABLE, detail="CPF invalido")
+    if cpf_validator.validate(novo_aluno.cpf):
+        try:
+            db.add(novo_aluno)
+            await db.flush() 
+            nova_mensalidade = MensalidadeModel(id_aluno=novo_aluno.id,id_plano=id_plano_escolhido,data_pag=date.today(),data_ven = date.today() + relativedelta(months=1),status="ativo")
+            db.add(nova_mensalidade)
+            await db.commit()
+            await db.refresh(novo_aluno)
+            return novo_aluno
+        except IntegrityError:
+            await db.rollback()
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="CPF ou email já cadastrado")
+    else:
+        raise HTTPException(status_code=status.HTTP_406_NOT_ACCEPTABLE, detail="CPF invalido")
 
 @router.post("/register_fun",response_model=FuncionarioSchemaBase,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar funcionarios novos(apenas admin)")
 async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
@@ -109,9 +119,45 @@ async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: Asyn
     await db.refresh(novo_funcionario)
     return novo_funcionario
 
+@router.post("/upload_foto/{tipo}/{id}", status_code=status.HTTP_201_CREATED, tags=["POST"], summary="Upload de foto")
+async def upload_foto(tipo: str, id: int, foto: UploadFile = File(...), user=Depends(get_current_user)):
+    pasta = f"src/imagemPessoal/{tipo}"
+    os.makedirs(pasta, exist_ok=True)
+    caminho = f"{pasta}/{id}.jpg"
+    with open(caminho, "wb") as buffer:
+        shutil.copyfileobj(foto.file, buffer)
+    return {"msg": "Foto salva com sucesso", "caminho": caminho}
 # PUT
 
 # PATCH
+@router.patch("/update_date/{id}", status_code=status.HTTP_202_ACCEPTED,response_model=UpdatePayment, tags=["PATCH"], summary="Atualizando pagamento de um aluno")
+async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
+    result = await db.execute(query)
+    aluno = result.scalars().first()
+    if aluno:
+        aluno.data_pag = date.today()
+        aluno.data_ven = date.today() + relativedelta(months=1)
+        await db.flush() 
+        await db.commit()
+        await db.refresh(aluno)
+        return aluno
+    else:
+        raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
+
+@router.patch("/update_status/{id}", status_code=status.HTTP_202_ACCEPTED, response_model=UpdateStatus, tags=["PATCH"], summary="Alterando status para expulso")
+async def atualizar_status(id: int ,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
+    result = await db.execute(query)
+    aluno = result.scalars().first()
+    if aluno:
+        aluno.status = "expulso"
+        await db.flush() 
+        await db.commit()
+        await db.refresh(aluno)
+        return aluno
+    else:
+        raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
 
 # DELETE
 
