@@ -9,7 +9,7 @@ from models.mensalidade_model import MensalidadeModel
 from models.plano_model import PlanosModel
 from models.aluno_model import AlunoModel
 from models.equipamentos_manutencao_model import EquipamentoModel, ManutencaoModel
-from datetime import date
+from datetime import date,datetime,timedelta
 from dateutil.relativedelta import relativedelta
 from core.security import gerar_senha_hash
 from schemas.funcionario_schema import FuncionarioSchemaBase
@@ -19,12 +19,18 @@ from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse
 from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
 from schemas.atualizar_mensalidade import UpdatePayment
 from schemas.atualizar_status import UpdateStatus
+from schemas.esqueci_senha import SolicitarRequest,VerificarCod
 from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
+from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
+import random
 import shutil
 import os
-
+from dotenv import load_dotenv
+load_dotenv()
 
 router = APIRouter(prefix=settings.API_V1_STR)
+codigo_email = {}
+
 
 # GET
 @router.get("/", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver name")
@@ -128,11 +134,87 @@ async def upload_foto(tipo: str, id: int, foto: UploadFile = File(...), user=Dep
     with open(caminho, "wb") as buffer:
         shutil.copyfileobj(foto.file, buffer)
     return {"msg": "Foto salva com sucesso", "caminho": caminho}
+
+@router.post("/check_email", status_code=status.HTTP_200_OK, response_model=SolicitarRequest, tags=["POST"], summary="Validar email e gerar código")
+async def verificar_email(email: str,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    query = select(FuncionarioModel).filter(FuncionarioModel.email == email)
+    result = await db.execute(query)
+    funcionario = result.scalars().first()
+    if not funcionario:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="E-mail não cadastrado")
+    codigo = str(random.randint(100000,999999))
+    expiracao = datetime.now() + timedelta(minutes=10)
+    codigo_email[email] = {
+        "codigo": codigo,
+        "expira_em": expiracao,
+        "verificado": False
+    }
+    
+    conf = ConnectionConfig(
+        MAIL_USERNAME=os.getenv("EMAIL"),
+        MAIL_PASSWORD=os.getenv("SENHA"),
+        MAIL_FROM=os.getenv("EMAIL"),
+        MAIL_PORT=587,
+        MAIL_SERVER="smtp.gmail.com",
+        MAIL_STARTTLS=True,
+        MAIL_SSL_TLS=False,
+        USE_CREDENTIALS=True,
+        VALIDATE_CERTS=True
+    )
+        
+    html = f"""
+    <html>
+        <body>
+            <h5>Olá!</h5>
+            <p>Segue código para redefinição de senha no GymControl.</p>
+            <br>
+            <h2><strong>{codigo}</strong></h2>
+            <p>Este código expira em 10 minutos.</p>
+        </body>
+    </html>
+    """
+    
+    message = MessageSchema(
+        subject="Código de verificação GymControl",
+        recipients=[email],
+        reply_to=[email],
+        body=html,
+        subtype=MessageType.html
+    )
+    
+    try:
+        fm = FastMail(conf)
+        await fm.send_message(message)
+        return {"message": f"Código enviado com sucesso para {email}"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Falha ao enviar e-mail: {str(e)}"
+        )
+
+@router.post("/check_cod", status_code=status.HTTP_200_OK, response_model=VerificarCod,TAGS=["POST"], summary="Verificar código enviado por email")
+async def verificar_codigo(dados: VerificarCod, db: AsyncSession = Depends(get_session)):
+    query = select(FuncionarioModel).filter(FuncionarioModel.email == dados.email)
+    result = await db.execute(query)
+    funcionario = result.scalars().first()
+    if not funcionario:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Nenhuma solicitação encontrada")
+    
+    registro = codigo_email[dados.email]
+    if datetime.now() > registro["expira_em"]:
+        del codigo_email[dados.email]
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Solicite um novo código")
+    
+    if registro["codigo"] != dados.codigo:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Código incorreto")
+    
+    registro["verificado"] = True
+    return {"message": "Código validado com sucesso"}
 # PUT
 
 # PATCH
 @router.patch("/update_date/{id}", status_code=status.HTTP_202_ACCEPTED,response_model=UpdatePayment, tags=["PATCH"], summary="Atualizando pagamento de um aluno")
-async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session)):
     query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
     result = await db.execute(query)
     aluno = result.scalars().first()
