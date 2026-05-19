@@ -5,7 +5,7 @@ import { formatarDataPorExtenso } from "../../utils/dateUtils";
 import { listarAlunos } from "../../api/listagemAluno"
 import { atualizarPagamento } from "../../api/atualizarPagamento";
 import { atualizarStatus } from "../../api/atualizarStatus";
-import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, UserPlus, FilePlus2, HelpCircle, Search  } from "lucide-react";
+import { LayoutDashboard, Users, Dumbbell, Wrench, LogOut, CalendarDays, UserPlus, FilePlus2, HelpCircle, Search } from "lucide-react";
 import { useState, useEffect } from "react";
 import menuStyles from "../../Style/Menu.module.css";
 
@@ -16,10 +16,19 @@ function Alunos() {
   const [erro, setErro] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
   const [busca, setBusca] = useState("");
+  const [dropdownAcima, setDropdownAcima] = useState(false);
 
-  const alunosFiltrados = alunos.filter(aluno =>{
+  const handleToggleMenu = (e, id) => {
+    e.stopPropagation();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    setDropdownAcima(spaceBelow < 200);
+    setOpenMenuId(openMenuId === id ? null : id);
+  };
+
+  const alunosFiltrados = alunos.filter(aluno => {
     const mensalidade = aluno.mensalidades?.[0];
-    return(
+    return (
       aluno.nome.toLowerCase().includes(busca.toLowerCase()) || aluno.email.toLowerCase().includes(busca.toLowerCase()) || aluno.cpf.includes(busca) || mensalidade?.plano?.nome_plano.toLowerCase().includes(busca.toLowerCase()) || mensalidade?.status.toLowerCase().includes(busca.toLowerCase())
     )
   });
@@ -149,6 +158,7 @@ function Alunos() {
                     <th>Nome</th>
                     <th>E-MAIL</th>
                     <th>CPF</th>
+                    <th>Já Treinou?</th>
                     <th>Data pagamento</th>
                     <th>Data vencimento</th>
                     <th>Plano</th>
@@ -166,7 +176,7 @@ function Alunos() {
                           <td>{aluno.nome}</td>
                           <td>{aluno.email}</td>
                           <td>{aluno.cpf}</td>
-
+                          <td>{aluno.ja_treinou ? "Sim" : "Não"}</td>
                           <td>{mensalidade?.data_pag ?? "—"}</td>
                           <td>{mensalidade?.data_ven ?? "—"}</td>
                           <td>{mensalidade?.plano?.nome_plano ?? "—"}</td>
@@ -176,19 +186,16 @@ function Alunos() {
                             <div className={menuStyles["menu-container"]}>
                               <button
                                 className={menuStyles["three-dots-button"]}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setOpenMenuId(openMenuId === aluno.id ? null : aluno.id);
-                                }}
+                                onClick={(e) => handleToggleMenu(e, aluno.id)}
                               >
                                 &#8942;
                               </button>
 
                               {openMenuId === aluno.id && (
-                                <div className={menuStyles["options-dropdown"]}>
+                                <div className={menuStyles[dropdownAcima ? "options-dropdown-top" : "options-dropdown"]}>
                                   <ul>
-                                    <li><button onClick={() => handleAtualizar(aluno.id)} disabled={btnInativo}>Pagamento</button></li>
-                                    <li><button onClick={() => handleExpulsar(aluno.id)} disabled={btnInativo}>Expulsar</button></li>
+                                    <li><button onClick={(e) => { e.stopPropagation(); handleAtualizar(aluno.id); }} disabled={btnInativo}>Pagamento</button></li>
+                                    <li><button onClick={(e) => { e.stopPropagation(); handleExpulsar(aluno.id); }} disabled={btnInativo}>Expulsar</button></li>
                                   </ul>
                                 </div>
                               )}
