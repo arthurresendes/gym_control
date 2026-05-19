@@ -19,6 +19,7 @@ from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse
 from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
 from schemas.atualizar_mensalidade import UpdatePayment
 from schemas.atualizar_status import UpdateStatus
+from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
 import shutil
 import os
 
@@ -153,6 +154,21 @@ async def atualizar_status(id: int ,db: AsyncSession = Depends(get_session), use
     if aluno:
         aluno.status = "expulso"
         await db.flush() 
+        await db.commit()
+        await db.refresh(aluno)
+        return aluno
+    else:
+        raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
+
+@router.patch("/update_plano/{id}", status_code=status.HTTP_202_ACCEPTED, response_model=UpdatePlano, tags=["PATCH"], summary="Alterando plano do aluno")
+async def atualizar_status(id: int ,plano: UpdatePlanoBody,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
+    result = await db.execute(query)
+    aluno = result.scalars().first()
+    if aluno:
+        aluno.id_plano = plano.plano
+        aluno.data_pag = date.today()
+        aluno.data_ven = date.today() + relativedelta(months=1)
         await db.commit()
         await db.refresh(aluno)
         return aluno
