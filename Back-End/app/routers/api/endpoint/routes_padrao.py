@@ -19,7 +19,7 @@ from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse
 from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
 from schemas.atualizar_mensalidade import UpdatePayment
 from schemas.atualizar_status import UpdateStatus
-from schemas.esqueci_senha import SolicitarRequest,VerificarCod
+from schemas.esqueci_senha import SolicitarRequest,VerificarCod,NovaSenhaRequest
 from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
 import random
@@ -135,8 +135,8 @@ async def upload_foto(tipo: str, id: int, foto: UploadFile = File(...), user=Dep
         shutil.copyfileobj(foto.file, buffer)
     return {"msg": "Foto salva com sucesso", "caminho": caminho}
 
-@router.post("/check_email", status_code=status.HTTP_200_OK, response_model=SolicitarRequest, tags=["POST"], summary="Validar email e gerar código")
-async def verificar_email(email: str,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+@router.post("/check_email", status_code=status.HTTP_200_OK, tags=["POST"], summary="Validar email e gerar código")
+async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
     query = select(FuncionarioModel).filter(FuncionarioModel.email == email)
     result = await db.execute(query)
     funcionario = result.scalars().first()
@@ -192,7 +192,7 @@ async def verificar_email(email: str,db: AsyncSession = Depends(get_session), us
             detail=f"Falha ao enviar e-mail: {str(e)}"
         )
 
-@router.post("/check_cod", status_code=status.HTTP_200_OK, response_model=VerificarCod,TAGS=["POST"], summary="Verificar código enviado por email")
+@router.post("/check_cod", status_code=status.HTTP_200_OK, tags=["POST"], summary="Verificar código enviado por email")
 async def verificar_codigo(dados: VerificarCod, db: AsyncSession = Depends(get_session)):
     query = select(FuncionarioModel).filter(FuncionarioModel.email == dados.email)
     result = await db.execute(query)
@@ -210,6 +210,22 @@ async def verificar_codigo(dados: VerificarCod, db: AsyncSession = Depends(get_s
     
     registro["verificado"] = True
     return {"message": "Código validado com sucesso"}
+
+@router.post("/alter_password", status_code=status.HTTP_200_OK, tags=["POST"], summary="Validar senha e alterar")
+async def alterar_senha(dados: NovaSenhaRequest, db: AsyncSession = Depends(get_session)):
+    if dados.email not in codigo_email or not codigo_email[dados.email]["verificado"]:
+        raise HTTPException(status_code=403, detail="Ação não autorizada. Verifique o código primeiro.")
+    if dados.nova_senha != dados.confirmar_senha:
+        raise HTTPException(status_code=403, detail="Senhas incompativeis.")
+    query = select(FuncionarioModel).filter(FuncionarioModel.email == dados.email)
+    result = await db.execute(query)
+    funcionario = result.scalars().first()
+    funcionario.senha = gerar_senha_hash(dados.nova_senha)
+    await db.commit()
+    await db.refresh(funcionario)
+    del codigo_email[dados.email]
+    return {"message": "Senha atualizada com sucesso!"}
+
 # PUT
 
 # PATCH

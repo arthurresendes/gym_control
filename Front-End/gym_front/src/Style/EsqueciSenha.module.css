@@ -1,0 +1,141 @@
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f9fc;
+    font-family: 'Poppins', sans-serif;
+}
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.25rem;
+}
+
+.header p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+}
+
+.input {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.button {
+    width: 100%;
+    padding: 0.75rem;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.button:hover {
+    background: #2563eb;
+}
+
+.button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.erro {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    padding: 0.6rem;
+    background: #fef2f2;
+    border-radius: 6px;
+    border: 1px solid #fee2e2;
+}
+
+.sucesso {
+    color: #10b981;
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    padding: 0.6rem;
+    background: #ecfdf5;
+    border-radius: 6px;
+    border: 1px solid #d1fae5;
+}
+
+.voltar {
+    display: block;
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: #64748b;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.voltar:hover {
+    color: #3b82f6;
+}
+
+.codigoWrapper {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.codigoWrapper input {
+    flex: 1;
+    padding: 0.65rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.codigoWrapper input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
