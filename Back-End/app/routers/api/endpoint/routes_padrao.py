@@ -12,7 +12,7 @@ from models.equipamentos_manutencao_model import EquipamentoModel, ManutencaoMod
 from datetime import date,datetime,timedelta
 from dateutil.relativedelta import relativedelta
 from core.security import gerar_senha_hash
-from schemas.funcionario_schema import FuncionarioSchemaBase
+from schemas.funcionario_schema import FuncionarioSchemaBase,ListagemFuncionarios
 from sqlalchemy.exc import IntegrityError
 from validate_docbr import CPF
 from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse
@@ -21,6 +21,7 @@ from schemas.atualizar_mensalidade import UpdatePayment
 from schemas.atualizar_status import UpdateStatus
 from schemas.esqueci_senha import SolicitarRequest,VerificarCod,NovaSenhaRequest
 from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
+from schemas.aparelho import Suporte,EquipamentoListagem
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
 import random
 import shutil
@@ -45,6 +46,14 @@ async def ver_todos_alunos(db: AsyncSession = Depends(get_session), user = Depen
         alunos = result.scalars().all()
         return alunos
 
+@router.get("/see_all_employes",status_code=status.HTTP_200_OK,response_model=list[ListagemFuncionarios], tags=['GET'], summary="Ver todos funcionarios")
+async def ver_todos_funcionarios(db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
+    if user:
+        query = select(FuncionarioModel).options(load_only(FuncionarioModel.email,FuncionarioModel.tipo_visualizacao))
+        result = await db.execute(query)
+        funcionario = result.scalars().all()
+        return funcionario
+
 @router.get("/see_employe_specific/{id}",status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver funcionarios especificos")
 async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
     if user:
@@ -52,6 +61,14 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),us
         result = await db.execute(query)
         funcionario = result.scalars().first()
         return funcionario
+
+@router.get("/see_all_equipaments", status_code=status.HTTP_200_OK, tags=['GET'],response_model=list[EquipamentoListagem], summary="Ver todos equipamentos")
+async def ver_todos_equipamentos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    if user:
+        query = select(EquipamentoModel).options(load_only(EquipamentoModel.id,EquipamentoModel.nome))
+        result = await db.execute(query)
+        equipamentos = result.scalars().all()
+        return equipamentos
 
 @router.get("/dashboard_summary", status_code=status.HTTP_200_OK, tags=['GET'], summary="Resumo geral do dashboard")
 async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depends(get_current_user)):
@@ -226,6 +243,56 @@ async def alterar_senha(dados: NovaSenhaRequest, db: AsyncSession = Depends(get_
     del codigo_email[dados.email]
     return {"message": "Senha atualizada com sucesso!"}
 
+@router.post("/send_email_suport", status_code=status.HTTP_200_OK,tags=["POST"], summary="Enviar e-mail para suporte")
+async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    conf = ConnectionConfig(
+        MAIL_USERNAME=os.getenv("EMAIL"),
+        MAIL_PASSWORD=os.getenv("SENHA"),
+        MAIL_FROM=os.getenv("EMAIL"),
+        MAIL_PORT=587,
+        MAIL_SERVER="smtp.gmail.com",
+        MAIL_STARTTLS=True,
+        MAIL_SSL_TLS=False,
+        USE_CREDENTIALS=True,
+        VALIDATE_CERTS=True
+    )
+        
+    html = f"""
+    <html>
+        <body>
+            <h5>Olá!</h5>
+            <p>Precisamos de suporte no aparelho {situacao.nome}.</p>
+            <br>
+            <h2><strong>{situacao.mensagem}</strong></h2>
+            <p>Responda ou venha assim que possível.</p>
+        </body>
+    </html>
+    """
+    
+    message = MessageSchema(
+        subject=f"Suporte no aparelho {situacao.nome}",
+        recipients=["suporte.gymcontrol@gmail.com"],
+        reply_to=[user.email],
+        body=html,
+        subtype=MessageType.html
+    )
+    
+    try:
+        fm = FastMail(conf)
+        await fm.send_message(message)
+        maquina_suporte = ManutencaoModel(
+            status = situacao.status,
+            id_equipamento = situacao.id
+        )
+        db.add(maquina_suporte)
+        await db.commit()
+        db.refresh(maquina_suporte)
+        return {"message": f"E-mail enviado para o suporte"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Falha ao enviar e-mail: {str(e)}"
+        )
 # PUT
 
 # PATCH

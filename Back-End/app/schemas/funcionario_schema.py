@@ -9,3 +9,7 @@ class FuncionarioSchemaBase(BaseModel):
 
     class Config:
         from_attributes = True
+
+class ListagemFuncionarios(BaseModel):
+    email: EmailStr
+    tipo_visualizacao: str
