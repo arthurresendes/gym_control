@@ -9,6 +9,8 @@ import { ModalAtualizarPlano } from "../../components/ModalAtualizarPlano";
 import { LayoutDashboard, Users, Wrench, LogOut, CalendarDays, UserPlus, Search } from "lucide-react";
 import { useState, useEffect } from "react";
 import menuStyles from "../../Style/Menu.module.css";
+import { Tooltip } from 'react-tooltip';
+import 'react-tooltip/dist/react-tooltip.css';
 
 function Alunos() {
   const { user, logout } = useAuth();
@@ -208,13 +210,34 @@ function Alunos() {
                               {openMenuId === aluno.id && (
                                 <div className={menuStyles[dropdownAcima ? "options-dropdown-top" : "options-dropdown"]}>
                                   <ul>
-                                    <li><button onClick={(e) => { e.stopPropagation(); handleAtualizar(aluno.id); }} disabled={btnInativo}>Pagamento</button></li>
-                                    <li><button onClick={(e) => handleAbrirModalPlano(e, aluno.id)} disabled={btnInativo}>Atualizar Plano</button></li>
-                                    <li><button onClick={(e) => { e.stopPropagation(); handleExpulsar(aluno.id); }} disabled={btnInativo}>Expulsar</button></li>
+                                    <li>
+                                    <button onClick={(e) => { e.stopPropagation(); handleAtualizar(aluno.id); }} disabled={btnInativo}
+                                      data-tooltip-id="my-tooltip" 
+                                      data-tooltip-content="Atualizar pagamento com mesmo plano."
+                                      >
+                                      Pagamento
+                                      </button>
+                                    </li>
+                                    <li>
+                                      <button onClick={(e) => handleAbrirModalPlano(e, aluno.id)} disabled={btnInativo}
+                                      data-tooltip-id="my-tooltip" 
+                                      data-tooltip-content="Atualizar pagamento e alterar plano."
+                                      >Atualizar Plano
+                                      </button>
+                                    </li>
+                                    <li>
+                                      <button onClick={(e) => { e.stopPropagation(); handleExpulsar(aluno.id); }} disabled={btnInativo}
+                                      data-tooltip-id="my-tooltip" 
+                                      data-tooltip-content="Expulsar aluno."
+                                      >
+                                        Expulsar
+                                      </button>
+                                    </li>
                                   </ul>
                                 </div>
                               )}
                             </div>
+                            <Tooltip id="my-tooltip" place="left" style={{ zIndex: 99999, fontSize: "12px" ,borderRadius: "10px"}}/>
                           </td>
                         </tr>
                       );
