@@ -192,7 +192,7 @@ function Alunos() {
                         <tr key={aluno.id}>
                           <td>{aluno.nome}</td>
                           <td>{aluno.email}</td>
-                          <td>{aluno.cpf}</td>
+                          <td>{checkAcess=== "admin" ? aluno.cpf : "-" }</td>
                           <td>{aluno.ja_treinou ? "Sim" : "Não"}</td>
                           <td>{mensalidade?.data_pag ?? "—"}</td>
                           <td>{mensalidade?.data_ven ?? "—"}</td>
