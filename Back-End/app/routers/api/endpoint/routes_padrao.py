@@ -2,7 +2,7 @@ from core.configs import settings
 from fastapi import APIRouter, status, Depends, HTTPException,UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 from core.deps import get_session,get_current_user
-from sqlalchemy import select, func, distinct
+from sqlalchemy import select, func, distinct,desc
 from sqlalchemy.orm import selectinload, joinedload, load_only
 from models.funcionario_model import FuncionarioModel
 from models.mensalidade_model import MensalidadeModel
@@ -339,6 +339,19 @@ async def atualizar_status(id: int ,plano: UpdatePlanoBody,db: AsyncSession = De
         return aluno
     else:
         raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
+
+@router.patch("/update_manutencao{id}", status_code=status.HTTP_202_ACCEPTED, tags=["PATCH"], summary="Atualizando status equipamento")
+async def atualizar_manutencao(id: int, db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
+    query = select(ManutencaoModel).filter(ManutencaoModel.id_equipamento == id).order_by(desc(ManutencaoModel.id))
+    res = await db.execute(query)
+    maquina = res.scalars().first()
+    if maquina:
+        maquina.status = "Ativo"
+        await db.commit()
+        await db.refresh(maquina)
+        return maquina
+    else:
+        raise HTTPException(detail="Maquina não encontrada", status_code=status.HTTP_404_NOT_FOUND)
 
 # DELETE
 
