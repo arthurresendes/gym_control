@@ -5,6 +5,7 @@ from routers.api.endpoint.routes_padrao import router
 from routers.api.endpoint.routes_auth import router_login
 from src.atualizar_status_mensalidade import atualizar_status
 from contextlib import asynccontextmanager
+from fastapi.staticfiles import StaticFiles
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -12,7 +13,7 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
-
+app.mount("/src", StaticFiles(directory="src"), name="src")
 app.include_router(router)
 app.include_router(router_login)
 
