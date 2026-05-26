@@ -62,12 +62,37 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),us
         funcionario = result.scalars().first()
         return funcionario
 
-@router.get("/see_all_equipaments", status_code=status.HTTP_200_OK, tags=['GET'],response_model=list[EquipamentoListagem], summary="Ver todos equipamentos")
+@router.get("/see_all_equipaments", status_code=status.HTTP_200_OK, tags=['GET'], response_model=list[EquipamentoListagem], summary="Ver todos equipamentos")
 async def ver_todos_equipamentos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user:
-        query = select(EquipamentoModel).options(load_only(EquipamentoModel.id,EquipamentoModel.nome))
+        subquery_ultima_manutencao = (
+            select(
+                ManutencaoModel.id_equipamento,
+                func.max(ManutencaoModel.id).label("ultimo_id")
+            )
+            .group_by(ManutencaoModel.id_equipamento)
+            .subquery()
+        )
+
+        query = (
+            select(
+                EquipamentoModel.id, 
+                EquipamentoModel.nome, 
+                ManutencaoModel.status.label("status")
+            )
+            .join(
+                subquery_ultima_manutencao, 
+                EquipamentoModel.id == subquery_ultima_manutencao.c.id_equipamento, 
+                isouter=True
+            )
+            .join(
+                ManutencaoModel, 
+                ManutencaoModel.id == subquery_ultima_manutencao.c.ultimo_id, 
+                isouter=True
+            )
+        )
         result = await db.execute(query)
-        equipamentos = result.scalars().all()
+        equipamentos = result.mappings().all()
         return equipamentos
 
 @router.get("/dashboard_summary", status_code=status.HTTP_200_OK, tags=['GET'], summary="Resumo geral do dashboard")
@@ -281,7 +306,7 @@ async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_
         fm = FastMail(conf)
         await fm.send_message(message)
         maquina_suporte = ManutencaoModel(
-            status = situacao.status,
+            status = "Manutenção",
             id_equipamento = situacao.id
         )
         db.add(maquina_suporte)
