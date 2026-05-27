@@ -16,10 +16,10 @@ const SkeletonCard = () => (
     <div style={{ background: "#fff", borderRadius: "14px", overflow: "hidden", border: "1px solid #f1f5f9" }}>
         <div style={{ height: 175, background: "linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%)", backgroundSize: "200% 100%", animation: "shimmer 1.4s infinite" }} />
         <div style={{ padding: "1rem 1.15rem 1.15rem", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ height: 11, width: "35%", background: "#f1f5f9", borderRadius: 6, animation: "shimmer 1.4s infinite" }} />
-            <div style={{ height: 17, width: "70%", background: "#f1f5f9", borderRadius: 6, animation: "shimmer 1.4s infinite" }} />
-            <div style={{ height: 34, background: "#f1f5f9", borderRadius: 8, marginTop: 8, animation: "shimmer 1.4s infinite" }} />
-            <div style={{ height: 34, background: "#f1f5f9", borderRadius: 8, animation: "shimmer 1.4s infinite" }} />
+            <div style={{ height: 11, width: "35%", background: "#f1f5f9", borderRadius: 6 }} />
+            <div style={{ height: 17, width: "70%", background: "#f1f5f9", borderRadius: 6 }} />
+            <div style={{ height: 34, background: "#f1f5f9", borderRadius: 8, marginTop: 8 }} />
+            <div style={{ height: 34, background: "#f1f5f9", borderRadius: 8 }} />
         </div>
     </div>
 );
@@ -31,28 +31,24 @@ function Manutencao() {
         fetchEquipamentos, handleSolicitarManutencao, handleAtualizarStatus,
     } = useManutencao();
 
-    const [modalAberto,      setModalAberto]      = useState(false);
-    const [equipamentoModal, setEquipamentoModal]  = useState(null);
-    const [busca,            setBusca]             = useState("");
-    const [filtroStatus,     setFiltroStatus]      = useState("todos");
+    const [modalAberto,      setModalAberto]     = useState(false);
+    const [equipamentoModal, setEquipamentoModal] = useState(null);
+    const [busca,            setBusca]            = useState("");
+    const [filtroStatus,     setFiltroStatus]     = useState("todos");
 
-    const abrirModal = (equipamento = null) => { setEquipamentoModal(equipamento); setModalAberto(true); };
+    const abrirModal  = (equipamento) => { setEquipamentoModal(equipamento); setModalAberto(true); };
     const fecharModal = () => { setModalAberto(false); setEquipamentoModal(null); };
 
     const equipamentosFiltrados = useMemo(() => {
         return equipamentos.filter(eq => {
             const matchBusca  = eq.nome.toLowerCase().includes(busca.toLowerCase());
-            const matchStatus =
-                filtroStatus === "todos"        ? true :
-                filtroStatus === "sem_registro" ? !eq.status :
-                eq.status === filtroStatus;
+            const matchStatus = filtroStatus === "todos" ? true : eq.status === filtroStatus;
             return matchBusca && matchStatus;
         });
     }, [equipamentos, busca, filtroStatus]);
 
     const countAtivo      = equipamentos.filter(e => e.status === "Ativo").length;
     const countManutencao = equipamentos.filter(e => e.status === "Manutenção").length;
-    const countSemReg     = equipamentos.filter(e => !e.status).length;
 
     return (
         <>
@@ -65,7 +61,6 @@ function Manutencao() {
             `}</style>
 
             <div className={styles.container}>
-                {/* Sidebar */}
                 <aside className={styles.sidebar}>
                     <div>
                         <div className={styles.brand}>
@@ -76,10 +71,7 @@ function Manutencao() {
                             <NavLink to="/home" className={styles.navLink}><LayoutDashboard size={20} />Dashboard</NavLink>
                             <NavLink to="/alunos" className={styles.navLink}><Users size={20} />Alunos</NavLink>
                             <NavLink to="/cadastro" className={styles.navLink}><UserPlus size={20} />Cadastrar</NavLink>
-                            <NavLink
-                                to="/manutencao"
-                                className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
-                            >
+                            <NavLink to="/manutencao" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}>
                                 <Wrench size={20} />Manutenção
                             </NavLink>
                         </nav>
@@ -93,10 +85,8 @@ function Manutencao() {
                     </div>
                 </aside>
 
-                {/* Main */}
                 <main className={styles.mainContent} style={{ background: "#f8fafc", fontFamily: "'DM Sans', sans-serif" }}>
 
-                    {/* Header */}
                     <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.75rem" }}>
                         <div>
                             <h1 style={{ margin: 0, fontSize: "1.7rem", fontWeight: 800, color: "#0f172a", lineHeight: 1.2 }}>
@@ -111,27 +101,9 @@ function Manutencao() {
                                 <CalendarDays size={14} />
                                 {formatarDataPorExtenso()}
                             </span>
-                            <button
-                                onClick={() => abrirModal(null)}
-                                style={{
-                                    background: "#2563eb", border: "none", borderRadius: "10px",
-                                    color: "#fff", padding: "10px 16px",
-                                    fontSize: "0.86rem", fontWeight: 700,
-                                    cursor: "pointer", display: "flex", alignItems: "center", gap: "6px",
-                                    fontFamily: "inherit", whiteSpace: "nowrap",
-                                    transition: "background 0.15s, transform 0.1s",
-                                }}
-                                onMouseEnter={e => e.currentTarget.style.background = "#1d4ed8"}
-                                onMouseLeave={e => e.currentTarget.style.background = "#2563eb"}
-                                onMouseDown={e  => e.currentTarget.style.transform = "scale(0.97)"}
-                                onMouseUp={e    => e.currentTarget.style.transform = "scale(1)"}
-                            >
-                                <Plus size={16} strokeWidth={2.5} /> Nova Solicitação
-                            </button>
                         </div>
                     </header>
 
-                    {/* Busca + Filtro */}
                     <div style={{ display: "flex", gap: "10px", marginBottom: "1.5rem", flexWrap: "wrap" }}>
                         <div style={{ flex: 1, minWidth: "200px", position: "relative" }}>
                             <Search size={15} color="#94a3b8" style={{ position: "absolute", left: "13px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }} />
@@ -162,16 +134,12 @@ function Manutencao() {
                                 cursor: "pointer", minWidth: "175px",
                             }}
                         >
-                            <option value="todos">Todos os Status ({equipamentos.length})</option>
+                            <option value="todos">Todos ({equipamentos.length})</option>
                             <option value="Ativo">Ativo ({countAtivo})</option>
                             <option value="Manutenção">Em Manutenção ({countManutencao})</option>
-                            {countSemReg > 0 && (
-                                <option value="sem_registro">Sem Registro ({countSemReg})</option>
-                            )}
                         </select>
                     </div>
 
-                    {/* Erro */}
                     {erro && (
                         <div style={{
                             background: "#fef2f2", border: "1px solid #fecaca",
@@ -180,16 +148,12 @@ function Manutencao() {
                             display: "flex", alignItems: "center", justifyContent: "space-between",
                         }}>
                             {erro}
-                            <button
-                                onClick={fetchEquipamentos}
-                                style={{ background: "none", border: "none", color: "#dc2626", cursor: "pointer", fontSize: "0.86rem", textDecoration: "underline", fontFamily: "inherit" }}
-                            >
+                            <button onClick={fetchEquipamentos} style={{ background: "none", border: "none", color: "#dc2626", cursor: "pointer", fontSize: "0.86rem", textDecoration: "underline", fontFamily: "inherit" }}>
                                 Tentar novamente
                             </button>
                         </div>
                     )}
 
-                    {/* Grid */}
                     {carregando ? (
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: "1rem" }}>
                             {[1,2,3,4].map(i => <SkeletonCard key={i} />)}
@@ -220,9 +184,8 @@ function Manutencao() {
                 </main>
             </div>
 
-            {modalAberto && (
+            {modalAberto && equipamentoModal && (
                 <ModalManutencao
-                    equipamentos={equipamentos}
                     equipamentoSelecionado={equipamentoModal}
                     onClose={fecharModal}
                     onEnviar={handleSolicitarManutencao}

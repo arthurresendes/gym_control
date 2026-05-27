@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
-import { buscarEquipamentos, solicitarManutencao, atualizarStatusAtivo } from "../api/manutencaoApi";
+import { buscarEquipamentos } from "../api/equipamentApi";
+import { solicitarManutencao } from "../api/manutencaoEmail";
+import { atualizarStatusAtivo } from "../api/manutencaoStatus";
 
 export function useManutencao() {
     const [equipamentos,    setEquipamentos]    = useState([]);
@@ -12,7 +14,12 @@ export function useManutencao() {
         setErro(null);
         try {
             const data = await buscarEquipamentos();
-            setEquipamentos(data);
+            // null = ativo
+            const normalizado = data.map(eq => ({
+                ...eq,
+                status: eq.status ?? "Ativo"
+            }));
+            setEquipamentos(normalizado);
         } catch (e) {
             setErro("Não foi possível carregar os equipamentos.");
             console.error(e);
@@ -47,12 +54,7 @@ export function useManutencao() {
     };
 
     return {
-        equipamentos,
-        carregando,
-        erro,
-        loadingStatusId,
-        fetchEquipamentos,
-        handleSolicitarManutencao,
-        handleAtualizarStatus,
+        equipamentos, carregando, erro, loadingStatusId,
+        fetchEquipamentos, handleSolicitarManutencao, handleAtualizarStatus,
     };
 }

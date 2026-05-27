@@ -1,25 +1,21 @@
 import React, { useState } from "react";
 import { X, Send, CheckCircle2, Loader2, AlertTriangle } from "lucide-react";
 
-function ModalManutencao({ equipamentos, equipamentoSelecionado, onClose, onEnviar }) {
-    const [equipamentoId, setEquipamentoId] = useState(
-        equipamentoSelecionado?.id ? String(equipamentoSelecionado.id) : ""
-    );
+function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
     const [mensagem, setMensagem] = useState("");
     const [enviando, setEnviando] = useState(false);
     const [sucesso,  setSucesso]  = useState(false);
     const [erro,     setErro]     = useState("");
 
-    const equipamentoAtual = equipamentos.find(e => e.id === Number(equipamentoId));
-    const podeEnviar = equipamentoId && mensagem.trim().length >= 10;
+    const podeEnviar = mensagem.trim().length >= 10;
 
     const handleEnviar = async () => {
         if (!podeEnviar) return;
         setEnviando(true);
         setErro("");
         const ok = await onEnviar({
-            id:       Number(equipamentoId),
-            nome:     equipamentoAtual?.nome ?? "",
+            id:       equipamentoSelecionado.id,
+            nome:     equipamentoSelecionado.nome,
             mensagem: mensagem.trim(),
         });
         setEnviando(false);
@@ -44,13 +40,13 @@ function ModalManutencao({ equipamentos, equipamentoSelecionado, onClose, onEnvi
             }}
         >
             <div style={{
-                background:    "#ffffff",
-                borderRadius:  "16px",
-                width:         "100%",
-                maxWidth:      "480px",
-                boxShadow:     "0 24px 64px rgba(0,0,0,0.16)",
-                animation:     "modalIn 0.22s cubic-bezier(.34,1.56,.64,1)",
-                overflow:      "hidden",
+                background:   "#ffffff",
+                borderRadius: "16px",
+                width:        "100%",
+                maxWidth:     "480px",
+                boxShadow:    "0 24px 64px rgba(0,0,0,0.16)",
+                animation:    "modalIn 0.22s cubic-bezier(.34,1.56,.64,1)",
+                overflow:     "hidden",
             }}>
                 {/* Header */}
                 <div style={{
@@ -70,10 +66,10 @@ function ModalManutencao({ equipamentos, equipamentoSelecionado, onClose, onEnvi
                         </div>
                         <div>
                             <h2 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: "#0f172a" }}>
-                                Nova Solicitação de Manutenção
+                                Solicitar Manutenção
                             </h2>
                             <p style={{ margin: "2px 0 0", fontSize: "0.78rem", color: "#64748b" }}>
-                                O suporte será notificado por e-mail
+                                {equipamentoSelecionado?.nome} — #{equipamentoSelecionado?.id}
                             </p>
                         </div>
                     </div>
@@ -103,33 +99,6 @@ function ModalManutencao({ equipamentos, equipamentoSelecionado, onClose, onEnvi
                         </div>
                     ) : (
                         <>
-                            {/* Select */}
-                            <div style={{ marginBottom: "1rem" }}>
-                                <label style={{ display: "block", marginBottom: "5px", fontSize: "0.8rem", fontWeight: 600, color: "#374151" }}>
-                                    Equipamento *
-                                </label>
-                                <select
-                                    value={equipamentoId}
-                                    onChange={e => setEquipamentoId(e.target.value)}
-                                    style={{
-                                        width: "100%", padding: "10px 12px",
-                                        border: "1.5px solid #e2e8f0", borderRadius: "9px",
-                                        fontSize: "0.88rem", color: "#0f172a",
-                                        background: "#f8fafc", outline: "none",
-                                        fontFamily: "inherit", cursor: "pointer",
-                                        boxSizing: "border-box",
-                                    }}
-                                    onFocus={e => { e.target.style.borderColor = "#3b82f6"; e.target.style.background = "#fff"; }}
-                                    onBlur={e  => { e.target.style.borderColor = "#e2e8f0"; e.target.style.background = "#f8fafc"; }}
-                                >
-                                    <option value="">Selecione o aparelho...</option>
-                                    {equipamentos.map(eq => (
-                                        <option key={eq.id} value={eq.id}>#{eq.id} — {eq.nome}</option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            {/* Textarea */}
                             <div style={{ marginBottom: "1.25rem" }}>
                                 <label style={{ display: "block", marginBottom: "5px", fontSize: "0.8rem", fontWeight: 600, color: "#374151" }}>
                                     Descrição do problema *
@@ -156,7 +125,6 @@ function ModalManutencao({ equipamentos, equipamentoSelecionado, onClose, onEnvi
                                 </div>
                             </div>
 
-                            {/* Erro */}
                             {erro && (
                                 <div style={{
                                     background: "#fef2f2", border: "1px solid #fecaca",
@@ -167,7 +135,6 @@ function ModalManutencao({ equipamentos, equipamentoSelecionado, onClose, onEnvi
                                 </div>
                             )}
 
-                            {/* Botões */}
                             <div style={{ display: "flex", gap: "10px" }}>
                                 <button
                                     onClick={onClose}

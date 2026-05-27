@@ -365,7 +365,7 @@ async def atualizar_status(id: int ,plano: UpdatePlanoBody,db: AsyncSession = De
     else:
         raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
 
-@router.patch("/update_manutencao{id}", status_code=status.HTTP_202_ACCEPTED, tags=["PATCH"], summary="Atualizando status equipamento")
+@router.patch("/update_manutencao/{id}", status_code=status.HTTP_202_ACCEPTED, tags=["PATCH"], summary="Atualizando status equipamento")
 async def atualizar_manutencao(id: int, db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
     query = select(ManutencaoModel).filter(ManutencaoModel.id_equipamento == id).order_by(desc(ManutencaoModel.id))
     res = await db.execute(query)

@@ -1,40 +1,29 @@
 import React from "react";
-import { CheckCircle2, Loader2, Dumbbell, Clock, CheckCircle } from "lucide-react";
+import { CheckCircle2, Loader2, Dumbbell, Clock, CheckCircle, AlertTriangle } from "lucide-react";
 
-// Apenas dois status existentes no sistema
 const STATUS_META = {
     Ativo: {
-        label:       "Ativo",
-        badgeColor:  "#16a34a",
-        badgeBg:     "#dcfce7",
-        border:      "#bbf7d0",
-        icon:        <CheckCircle size={13} />,
-        btnDisabled: true,
+        label:      "Ativo",
+        badgeColor: "#16a34a",
+        badgeBg:    "#dcfce7",
+        border:     "#bbf7d0",
+        icon:       <CheckCircle size={13} />,
     },
     "Manutenção": {
-        label:       "Em Manutenção",
-        badgeColor:  "#b45309",
-        badgeBg:     "#fef3c7",
-        border:      "#fde68a",
-        icon:        <Clock size={13} />,
-        btnDisabled: false,
+        label:      "Em Manutenção",
+        badgeColor: "#b45309",
+        badgeBg:    "#fef3c7",
+        border:     "#fde68a",
+        icon:       <Clock size={13} />,
     },
-};
-
-// Fallback para equipamentos sem nenhum registro de manutenção (status null)
-const SEM_REGISTRO = {
-    label:       "Sem Registro",
-    badgeColor:  "#6b7280",
-    badgeBg:     "#f3f4f6",
-    border:      "#e5e7eb",
-    icon:        null,
-    btnDisabled: false,
 };
 
 function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus, loadingStatusId }) {
-    const meta      = STATUS_META[equipamento.status] ?? SEM_REGISTRO;
+    const meta      = STATUS_META[equipamento.status] ?? STATUS_META["Ativo"];
     const isLoading = loadingStatusId === equipamento.id;
     const imgUrl    = `http://localhost:8000/src/fotosAparelhos/${equipamento.id}.jpg`;
+
+    const emManutencao = equipamento.status === "Manutenção";
 
     return (
         <article
@@ -68,7 +57,6 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                         e.target.nextSibling.style.display = "flex";
                     }}
                 />
-                {/* Fallback sem foto */}
                 <div style={{
                     display: "none", position: "absolute", inset: 0,
                     alignItems: "center", justifyContent: "center",
@@ -79,7 +67,6 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                     <span style={{ fontSize: "0.72rem" }}>Sem foto</span>
                 </div>
 
-                {/* Badge de status */}
                 <div style={{
                     position:     "absolute",
                     top:          "10px",
@@ -111,56 +98,63 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                     </h3>
                 </div>
 
-                {/* Ações */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "7px", marginTop: "auto" }}>
-                    {/* Solicitar Manutenção */}
+
+                    {/* Solicitar Manutenção — disabled e vermelho quando já está em manutenção */}
                     <button
-                        onClick={() => onSolicitarManutencao(equipamento)}
+                        onClick={() => !emManutencao && onSolicitarManutencao(equipamento)}
+                        disabled={emManutencao}
                         style={{
-                            background:    "#fffbeb",
-                            border:        "1px solid #fde68a",
-                            borderRadius:  "8px",
-                            color:         "#92400e",
-                            padding:       "8px 12px",
-                            fontSize:      "0.8rem",
-                            fontWeight:    600,
-                            cursor:        "pointer",
-                            fontFamily:    "inherit",
-                            transition:    "background 0.15s, border-color 0.15s",
+                            background:   emManutencao ? "#fef2f2" : "#fffbeb",
+                            border:       `1px solid ${emManutencao ? "#fecaca" : "#fde68a"}`,
+                            borderRadius: "8px",
+                            color:        emManutencao ? "#dc2626" : "#92400e",
+                            padding:      "8px 12px",
+                            fontSize:     "0.8rem",
+                            fontWeight:   600,
+                            cursor:       emManutencao ? "not-allowed" : "pointer",
+                            fontFamily:   "inherit",
+                            opacity:      emManutencao ? 0.7 : 1,
+                            display:      "flex",
+                            alignItems:   "center",
+                            justifyContent: "center",
+                            gap:          "6px",
+                            transition:   "background 0.15s, border-color 0.15s",
                         }}
-                        onMouseEnter={e => { e.currentTarget.style.background = "#fef3c7"; e.currentTarget.style.borderColor = "#f59e0b"; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = "#fffbeb"; e.currentTarget.style.borderColor = "#fde68a"; }}
+                        onMouseEnter={e => { if (!emManutencao) { e.currentTarget.style.background = "#fef3c7"; e.currentTarget.style.borderColor = "#f59e0b"; } }}
+                        onMouseLeave={e => { if (!emManutencao) { e.currentTarget.style.background = "#fffbeb"; e.currentTarget.style.borderColor = "#fde68a"; } }}
                     >
-                        ⚠ Solicitar Manutenção
+                        <AlertTriangle size={14} />
+                        {emManutencao ? "Já em Manutenção" : "Solicitar Manutenção"}
                     </button>
 
-                    {/* Marcar como Ativo */}
+                    {/* Marcar como Ativo — só disponível quando em manutenção */}
                     <button
-                        onClick={() => !meta.btnDisabled && !isLoading && onAtualizarStatus(equipamento.id)}
-                        disabled={meta.btnDisabled || isLoading}
+                        onClick={() => emManutencao && !isLoading && onAtualizarStatus(equipamento.id)}
+                        disabled={!emManutencao || isLoading}
                         style={{
-                            background:     "#f0fdf4",
-                            border:         `1px solid ${meta.btnDisabled ? "#bbf7d0" : "#86efac"}`,
+                            background:     emManutencao ? "#f0fdf4" : "#f8fafc",
+                            border:         `1px solid ${emManutencao ? "#86efac" : "#e2e8f0"}`,
                             borderRadius:   "8px",
-                            color:          meta.btnDisabled ? "#86efac" : "#15803d",
+                            color:          emManutencao ? "#15803d" : "#94a3b8",
                             padding:        "8px 12px",
                             fontSize:       "0.8rem",
                             fontWeight:     600,
-                            cursor:         meta.btnDisabled ? "default" : "pointer",
+                            cursor:         emManutencao && !isLoading ? "pointer" : "not-allowed",
                             fontFamily:     "inherit",
                             display:        "flex",
                             alignItems:     "center",
                             justifyContent: "center",
                             gap:            "6px",
-                            opacity:        meta.btnDisabled ? 0.5 : 1,
+                            opacity:        emManutencao ? 1 : 0.5,
                             transition:     "background 0.15s",
                         }}
-                        onMouseEnter={e => { if (!meta.btnDisabled) e.currentTarget.style.background = "#dcfce7"; }}
-                        onMouseLeave={e => { if (!meta.btnDisabled) e.currentTarget.style.background = "#f0fdf4"; }}
+                        onMouseEnter={e => { if (emManutencao) e.currentTarget.style.background = "#dcfce7"; }}
+                        onMouseLeave={e => { if (emManutencao) e.currentTarget.style.background = "#f0fdf4"; }}
                     >
                         {isLoading
                             ? <><Loader2 size={14} style={{ animation: "spin 1s linear infinite" }} /> Atualizando...</>
-                            : <><CheckCircle2 size={14} /> {meta.btnDisabled ? "Equipamento Ativo" : "Marcar como Ativo"}</>
+                            : <><CheckCircle2 size={14} /> {emManutencao ? "Marcar como Ativo" : "Equipamento Ativo"}</>
                         }
                     </button>
                 </div>
