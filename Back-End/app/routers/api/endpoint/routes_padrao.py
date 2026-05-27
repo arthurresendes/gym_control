@@ -2,28 +2,36 @@ from core.configs import settings
 from fastapi import APIRouter, status, Depends, HTTPException,UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
 from core.deps import get_session,get_current_user
-from sqlalchemy import select, func, distinct
+from sqlalchemy import select, func, distinct,desc
 from sqlalchemy.orm import selectinload, joinedload, load_only
 from models.funcionario_model import FuncionarioModel
 from models.mensalidade_model import MensalidadeModel
 from models.plano_model import PlanosModel
 from models.aluno_model import AlunoModel
 from models.equipamentos_manutencao_model import EquipamentoModel, ManutencaoModel
-from datetime import date
+from datetime import date,datetime,timedelta
 from dateutil.relativedelta import relativedelta
 from core.security import gerar_senha_hash
-from schemas.funcionario_schema import FuncionarioSchemaBase
+from schemas.funcionario_schema import FuncionarioSchemaBase,ListagemFuncionarios
 from sqlalchemy.exc import IntegrityError
 from validate_docbr import CPF
 from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse
 from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
 from schemas.atualizar_mensalidade import UpdatePayment
 from schemas.atualizar_status import UpdateStatus
+from schemas.esqueci_senha import SolicitarRequest,VerificarCod,NovaSenhaRequest
+from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
+from schemas.aparelho import Suporte,EquipamentoListagem
+from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
+import random
 import shutil
 import os
-
+from dotenv import load_dotenv
+load_dotenv()
 
 router = APIRouter(prefix=settings.API_V1_STR)
+codigo_email = {}
+
 
 # GET
 @router.get("/", status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver name")
@@ -38,6 +46,14 @@ async def ver_todos_alunos(db: AsyncSession = Depends(get_session), user = Depen
         alunos = result.scalars().all()
         return alunos
 
+@router.get("/see_all_employes",status_code=status.HTTP_200_OK,response_model=list[ListagemFuncionarios], tags=['GET'], summary="Ver todos funcionarios")
+async def ver_todos_funcionarios(db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
+    if user:
+        query = select(FuncionarioModel).options(load_only(FuncionarioModel.email,FuncionarioModel.tipo_visualizacao))
+        result = await db.execute(query)
+        funcionario = result.scalars().all()
+        return funcionario
+
 @router.get("/see_employe_specific/{id}",status_code=status.HTTP_200_OK, tags=['GET'], summary="Ver funcionarios especificos")
 async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
     if user:
@@ -45,6 +61,39 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),us
         result = await db.execute(query)
         funcionario = result.scalars().first()
         return funcionario
+
+@router.get("/see_all_equipaments", status_code=status.HTTP_200_OK, tags=['GET'], response_model=list[EquipamentoListagem], summary="Ver todos equipamentos")
+async def ver_todos_equipamentos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    if user:
+        subquery_ultima_manutencao = (
+            select(
+                ManutencaoModel.id_equipamento,
+                func.max(ManutencaoModel.id).label("ultimo_id")
+            )
+            .group_by(ManutencaoModel.id_equipamento)
+            .subquery()
+        )
+
+        query = (
+            select(
+                EquipamentoModel.id, 
+                EquipamentoModel.nome, 
+                ManutencaoModel.status.label("status")
+            )
+            .join(
+                subquery_ultima_manutencao, 
+                EquipamentoModel.id == subquery_ultima_manutencao.c.id_equipamento, 
+                isouter=True
+            )
+            .join(
+                ManutencaoModel, 
+                ManutencaoModel.id == subquery_ultima_manutencao.c.ultimo_id, 
+                isouter=True
+            )
+        )
+        result = await db.execute(query)
+        equipamentos = result.mappings().all()
+        return equipamentos
 
 @router.get("/dashboard_summary", status_code=status.HTTP_200_OK, tags=['GET'], summary="Resumo geral do dashboard")
 async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depends(get_current_user)):
@@ -127,11 +176,153 @@ async def upload_foto(tipo: str, id: int, foto: UploadFile = File(...), user=Dep
     with open(caminho, "wb") as buffer:
         shutil.copyfileobj(foto.file, buffer)
     return {"msg": "Foto salva com sucesso", "caminho": caminho}
+
+@router.post("/check_email", status_code=status.HTTP_200_OK, tags=["POST"], summary="Validar email e gerar código")
+async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
+    query = select(FuncionarioModel).filter(FuncionarioModel.email == email)
+    result = await db.execute(query)
+    funcionario = result.scalars().first()
+    if not funcionario:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="E-mail não cadastrado")
+    codigo = str(random.randint(100000,999999))
+    expiracao = datetime.now() + timedelta(minutes=10)
+    codigo_email[email] = {
+        "codigo": codigo,
+        "expira_em": expiracao,
+        "verificado": False
+    }
+    
+    conf = ConnectionConfig(
+        MAIL_USERNAME=os.getenv("EMAIL"),
+        MAIL_PASSWORD=os.getenv("SENHA"),
+        MAIL_FROM=os.getenv("EMAIL"),
+        MAIL_PORT=587,
+        MAIL_SERVER="smtp.gmail.com",
+        MAIL_STARTTLS=True,
+        MAIL_SSL_TLS=False,
+        USE_CREDENTIALS=True,
+        VALIDATE_CERTS=True
+    )
+        
+    html = f"""
+    <html>
+        <body>
+            <h5>Olá!</h5>
+            <p>Segue código para redefinição de senha no GymControl.</p>
+            <br>
+            <h2><strong>{codigo}</strong></h2>
+            <p>Este código expira em 10 minutos.</p>
+        </body>
+    </html>
+    """
+    
+    message = MessageSchema(
+        subject="Código de verificação GymControl",
+        recipients=[email],
+        reply_to=[email],
+        body=html,
+        subtype=MessageType.html
+    )
+    
+    try:
+        fm = FastMail(conf)
+        await fm.send_message(message)
+        return {"message": f"Código enviado com sucesso para {email}"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Falha ao enviar e-mail: {str(e)}"
+        )
+
+@router.post("/check_cod", status_code=status.HTTP_200_OK, tags=["POST"], summary="Verificar código enviado por email")
+async def verificar_codigo(dados: VerificarCod, db: AsyncSession = Depends(get_session)):
+    query = select(FuncionarioModel).filter(FuncionarioModel.email == dados.email)
+    result = await db.execute(query)
+    funcionario = result.scalars().first()
+    if not funcionario:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Nenhuma solicitação encontrada")
+    
+    registro = codigo_email[dados.email]
+    if datetime.now() > registro["expira_em"]:
+        del codigo_email[dados.email]
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Solicite um novo código")
+    
+    if registro["codigo"] != dados.codigo:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Código incorreto")
+    
+    registro["verificado"] = True
+    return {"message": "Código validado com sucesso"}
+
+@router.post("/alter_password", status_code=status.HTTP_200_OK, tags=["POST"], summary="Validar senha e alterar")
+async def alterar_senha(dados: NovaSenhaRequest, db: AsyncSession = Depends(get_session)):
+    if dados.email not in codigo_email or not codigo_email[dados.email]["verificado"]:
+        raise HTTPException(status_code=403, detail="Ação não autorizada. Verifique o código primeiro.")
+    if dados.nova_senha != dados.confirmar_senha:
+        raise HTTPException(status_code=403, detail="Senhas incompativeis.")
+    query = select(FuncionarioModel).filter(FuncionarioModel.email == dados.email)
+    result = await db.execute(query)
+    funcionario = result.scalars().first()
+    funcionario.senha = gerar_senha_hash(dados.nova_senha)
+    await db.commit()
+    await db.refresh(funcionario)
+    del codigo_email[dados.email]
+    return {"message": "Senha atualizada com sucesso!"}
+
+@router.post("/send_email_suport", status_code=status.HTTP_200_OK,tags=["POST"], summary="Enviar e-mail para suporte")
+async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    conf = ConnectionConfig(
+        MAIL_USERNAME=os.getenv("EMAIL"),
+        MAIL_PASSWORD=os.getenv("SENHA"),
+        MAIL_FROM=os.getenv("EMAIL"),
+        MAIL_PORT=587,
+        MAIL_SERVER="smtp.gmail.com",
+        MAIL_STARTTLS=True,
+        MAIL_SSL_TLS=False,
+        USE_CREDENTIALS=True,
+        VALIDATE_CERTS=True
+    )
+        
+    html = f"""
+    <html>
+        <body>
+            <h5>Olá!</h5>
+            <p>Precisamos de suporte no aparelho {situacao.nome}.</p>
+            <br>
+            <h2><strong>{situacao.mensagem}</strong></h2>
+            <p>Responda ou venha assim que possível.</p>
+        </body>
+    </html>
+    """
+    
+    message = MessageSchema(
+        subject=f"Suporte no aparelho {situacao.nome}",
+        recipients=["suporte.gymcontrol@gmail.com"],
+        reply_to=[user.email],
+        body=html,
+        subtype=MessageType.html
+    )
+    
+    try:
+        fm = FastMail(conf)
+        await fm.send_message(message)
+        maquina_suporte = ManutencaoModel(
+            status = "Manutenção",
+            id_equipamento = situacao.id
+        )
+        db.add(maquina_suporte)
+        await db.commit()
+        db.refresh(maquina_suporte)
+        return {"message": f"E-mail enviado para o suporte"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Falha ao enviar e-mail: {str(e)}"
+        )
 # PUT
 
 # PATCH
 @router.patch("/update_date/{id}", status_code=status.HTTP_202_ACCEPTED,response_model=UpdatePayment, tags=["PATCH"], summary="Atualizando pagamento de um aluno")
-async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session)):
     query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
     result = await db.execute(query)
     aluno = result.scalars().first()
@@ -158,6 +349,34 @@ async def atualizar_status(id: int ,db: AsyncSession = Depends(get_session), use
         return aluno
     else:
         raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
+
+@router.patch("/update_plano/{id}", status_code=status.HTTP_202_ACCEPTED, response_model=UpdatePlano, tags=["PATCH"], summary="Alterando plano do aluno")
+async def atualizar_status(id: int ,plano: UpdatePlanoBody,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    query = select(MensalidadeModel).filter(MensalidadeModel.id_aluno == id)
+    result = await db.execute(query)
+    aluno = result.scalars().first()
+    if aluno:
+        aluno.id_plano = plano.plano
+        aluno.data_pag = date.today()
+        aluno.data_ven = date.today() + relativedelta(months=1)
+        await db.commit()
+        await db.refresh(aluno)
+        return aluno
+    else:
+        raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
+
+@router.patch("/update_manutencao/{id}", status_code=status.HTTP_202_ACCEPTED, tags=["PATCH"], summary="Atualizando status equipamento")
+async def atualizar_manutencao(id: int, db: AsyncSession = Depends(get_session),user = Depends(get_current_user)):
+    query = select(ManutencaoModel).filter(ManutencaoModel.id_equipamento == id).order_by(desc(ManutencaoModel.id))
+    res = await db.execute(query)
+    maquina = res.scalars().first()
+    if maquina:
+        maquina.status = "Ativo"
+        await db.commit()
+        await db.refresh(maquina)
+        return maquina
+    else:
+        raise HTTPException(detail="Maquina não encontrada", status_code=status.HTTP_404_NOT_FOUND)
 
 # DELETE
 

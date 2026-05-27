@@ -15,6 +15,7 @@ class AlunoListagem(BaseModel):
     nome: str
     email: str
     cpf: str
+    ja_treinou: bool
     mensalidades: list[MensalidadeResumo]
 
     model_config = ConfigDict(from_attributes=True)
