@@ -1,3 +1,5 @@
+# 🏋️‍♂️ GymControl - Sistema de Gestão de Academias
+
 O **GymControl** é uma solução Full Stack robusta desenvolvida para otimizar a administração de unidades fitness. O sistema integra um Back-end de alta performance construído com **FastAPI** e um Front-end dinâmico em **React**, permitindo o controle total sobre funcionários, alunos, planos e seus devidos aparelhos.
 
 ---
