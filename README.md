@@ -1,4 +1,4 @@
-# 🏋️‍♂️ GymControl - Sistema de Gestão de Academias
+<img width="8191" height="4594" alt="Academia Management-2026-05-02-163453" src="https://github.com/user-attachments/assets/f9b819ca-a5fa-4af0-825a-f3e22f501de0" /># 🏋️‍♂️ GymControl - Sistema de Gestão de Academias
 
 O **GymControl** é uma solução Full Stack robusta desenvolvida para otimizar a administração de unidades fitness. O sistema integra um Back-end de alta performance construído com **FastAPI** e um Front-end dinâmico em **React**, permitindo o controle total sobre funcionários, alunos, planos e seus devidos aparelhos.
 
@@ -65,13 +65,13 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 
 ## 🎲 Modelagem de dados - DER (Diagrama Entidade Relacionamento)
 
-<img width="1218" height="820" alt="Ligações gym_control (2)" src="https://github.com/user-attachments/assets/cc992e60-d9ba-46b3-a38d-6dcad3ff000a" />
+<img width="8191" height="4594" alt="Academia Management-2026-05-02-163453" src="https://github.com/user-attachments/assets/b4038040-8067-481c-bb91-eb9c337c2c6d" />
 
 ---
 
 ## ↔️ Ligações entre telas <-> API Rest
 
-<img width="1563" height="999" alt="Ligações gym_control (1)" src="https://github.com/user-attachments/assets/0afd770d-2609-43ee-bf85-89a95a33df66" />
+<img width="1218" height="820" alt="Ligações gym_control (2)" src="https://github.com/user-attachments/assets/cc992e60-d9ba-46b3-a38d-6dcad3ff000a" />
 
 ---
 
