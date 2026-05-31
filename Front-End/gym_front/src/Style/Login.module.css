@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* O wrapper substitui o 'body' para centralizar tudo sem afetar o app inteiro */
+.wrapper {
+  background-color: #e9f2ff;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.header p {
+  color: #4A5568;
+  margin-top: 5px;
+}
+
+.login-card {
+  background-color: white;
+  padding: 40px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.login-card h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #2d3748;
+  margin-top: 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  color: #4A5568;
+}
+
+.input {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+  padding: 14px;
+  transition: all 0.3s ease-in-out;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #3939d6;
+  background-color: #f0f4ff;
+  box-shadow: 0 0 8px rgba(57, 57, 214, 0.3);
+}
+
+.button {
+  background-color: #3939d6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  width: 100%;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: background 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+.button:hover {
+  background-color: #2a2ab8;
+}
+
+.errorMessage {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ef9a9a;
+  font-size: 14px;
+  margin-bottom: 15px;
+  text-align: center;
+  animation: shake 0.2s ease-in-out 0s 2; 
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(5px); }
+  50% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}

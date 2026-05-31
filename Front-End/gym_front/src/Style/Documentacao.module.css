@@ -1,0 +1,181 @@
+/* ── RESET BASE ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── TÍTULO ── */
+.titulo {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 120px;
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  transition: box-shadow 0.3s ease;
+}
+
+.navbar:hover {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* ── CONTAINER ── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ── LOGO ── */
+.logo {
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.3px;
+}
+
+.linkLogo {
+  text-decoration: none;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+
+.linkLogo:hover {
+  opacity: 0.8;
+}
+
+/* ── NAV LINKS ── */
+.navLinks {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  align-items: center;
+}
+
+.navLinks li {
+  position: relative;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: #64748b;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  display: block;
+  white-space: nowrap;
+}
+
+.navLinks a:hover {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+/* link ativo — adicione a classe manualmente ou via NavLink do react-router */
+.navLinks a.active {
+  color: #2563eb;
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+/* ── BOTÃO MOBILE ── */
+.menuBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: #334155;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.menuBtn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .menuBtn {
+    display: flex;
+  }
+
+  .navLinks {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  .navLinks.active {
+    max-height: 300px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    border-bottom-color: rgba(0, 0, 0, 0.05);
+  }
+
+  .navLinks li {
+    width: 100%;
+    padding: 0 16px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .navLinks li:first-child {
+    border-top: none;
+  }
+
+  .navLinks a {
+    font-size: 0.95rem;
+    padding: 14px 8px;
+    border-radius: 0;
+    color: #334155;
+  }
+
+  .navLinks a:hover {
+    background: transparent;
+    color: #2563eb;
+  }
+}

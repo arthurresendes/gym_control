@@ -1,1 +1,0 @@
-from models.funcionario_model import FuncionarioModel
