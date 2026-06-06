@@ -329,6 +329,8 @@ async def atualizar_pagamaento(id: int ,db: AsyncSession = Depends(get_session))
     if aluno:
         aluno.data_pag = date.today()
         aluno.data_ven = date.today() + relativedelta(months=1)
+        if aluno.status == "inativo":
+            aluno.status = "ativo"
         await db.flush() 
         await db.commit()
         await db.refresh(aluno)
