@@ -125,7 +125,7 @@
 .dashCard:nth-child(1) { border-top: 3px solid var(--blue); }
 .dashCard:nth-child(2) { border-top: 3px solid var(--amber); }
 .dashCard:nth-child(3) { border-top: 3px solid var(--green); }
-.dashCard:nth-child(4) { border-top: 3px solid var(--red); } 
+.dashCard:nth-child(4) { border-top: 3px solid var(--red); }
 
 .dashCard:nth-child(1)::after { background: var(--blue); }
 .dashCard:nth-child(2)::after { background: var(--amber); }
@@ -152,59 +152,55 @@
 .dashCard:nth-child(4) { animation: fadeUp 0.35s ease both 0.2s;  }
 
 .tableContainer {
-    width: 100%;
-    overflow-x: auto;
-    background: #ffffff;
-    border-radius: 18px;
-    padding: 10px;
-    border: 1px solid #e5e7eb;
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .table {
-    width: 100%;
-    border-collapse: collapse;
-    overflow: hidden;
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
 }
 
 .table thead tr {
-    background: #f8fafc;
+  background: #f8fafc;
 }
 
 .table th {
-    padding: 18px 20px;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 600;
-    text-transform: capitalize;
-    letter-spacing: 0.3px;
-    color: #64748b;
-    border-bottom: 1px solid #e5e7eb;
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+  color: #64748b;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .table td {
-    padding: 18px 20px;
-    font-size: 14px;
-    color: #1e293b;
-    border-bottom: 1px solid #f1f5f9;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+  padding: 18px 20px;
+  font-size: 14px;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .table tbody tr {
-    transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .table tbody tr:hover {
-    background: #f8fafc;
+  background: #f8fafc;
 }
 
 .table tbody tr:last-child td {
-    border-bottom: none;
+  border-bottom: none;
 }
-/* ── Responsividade ────────────────────────────────────── */
 
 /* Formulário de cadastro */
 .formSection {
@@ -227,6 +223,8 @@
   grid-column: 1 / -1;
 }
 
+/* ── Responsividade ────────────────────────────────────── */
+
 /* Tablets */
 @media (max-width: 1024px) {
   .sidebar {
@@ -247,36 +245,60 @@
     height: auto;
     min-height: 100vh;
   }
+
   .sidebar {
     width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column;
     padding: 1rem;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
+
   .brand {
     margin-bottom: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.75rem;
   }
+
   .navLinks {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 4px;
+    margin-bottom: 0.25rem;
   }
+
+  .navLink {
+    width: calc(50% - 2px);
+  }
+
   .sidebarFooter {
-    border-top: none;
-    padding-top: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+    margin-top: 0.5rem;
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
   }
+
+  .profileInfo {
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+
+  .logoutBtn {
+    width: 100%;
+  }
+
   .mainContent {
     padding: 1rem;
     overflow-y: visible;
   }
+
   .dashboardGrid {
     grid-template-columns: 1fr;
   }
+
   .formGrid {
     grid-template-columns: 1fr;
   }
