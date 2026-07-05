@@ -2,7 +2,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncEngine,AsyncSession
 from core.configs import settings
 
-engine: AsyncEngine = create_async_engine(settings.DATABASE_URL,connect_args={"check_same_thread": False})
+engine: AsyncEngine = create_async_engine(settings.DATABASE_URL)
 
 Session = sessionmaker(
     autocommit=False,
