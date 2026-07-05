@@ -9,6 +9,7 @@ from contextlib import asynccontextmanager
 from fastapi.staticfiles import StaticFiles
 from core.database import engine
 from core.configs import settings
+from create_tables import *
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
