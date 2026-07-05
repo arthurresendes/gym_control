@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:8000/api/v1/funcionario/login";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = `${BASE_URL}/api/v1/funcionario/login`;
 
 export const loginUsuario = async (email, senha) => {
     const formData = new URLSearchParams();

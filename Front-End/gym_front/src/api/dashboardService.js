@@ -1,4 +1,5 @@
-const API_URL = "http://localhost:8000/api/v1/dashboard_summary";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = `${BASE_URL}/api/v1/dashboard_summary`;
 
 export const getDashboardSummary = async () => {
     const sessao = JSON.parse(localStorage.getItem("user_session"));

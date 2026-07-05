@@ -1,5 +1,6 @@
 export const atualizarStatus = async (id) => {
-    const API_URL = `http://localhost:8000/api/v1/update_status/${id}`;
+    const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+    const API_URL = `${BASE_URL}/api/v1/update_status/${id}`;
     
     const sessao = JSON.parse(localStorage.getItem("user_session"));
     const token = sessao?.token;

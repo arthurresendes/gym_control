@@ -1,4 +1,5 @@
-const BASE_URL = "http://localhost:8000/api/v1";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const URL = `${BASE_URL}/api/v1`;
 
 const getToken = () => {
     const sessao = JSON.parse(localStorage.getItem("user_session"));
@@ -6,7 +7,7 @@ const getToken = () => {
 };
 
 export const atualizarStatusAtivo = async (id) => {
-    const response = await fetch(`${BASE_URL}/update_manutencao/${id}`, {
+    const response = await fetch(`${URL}/update_manutencao/${id}`, {
         method: "PATCH",
         headers: {
             Authorization: `Bearer ${getToken()}`,
