@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import Login from './pages/login/Login';
+import Login from './pages/Login/Login';
 import Home from "./pages/home/Home";
 import Alunos from "./pages/home/Alunos";
 import Treinos from "./pages/home/Cadastros";
@@ -9,7 +9,7 @@ import Front from './pages/documentacao/front';
 import Back from './pages/documentacao/back';
 import Database from './pages/documentacao/database';
 import PrivateRoute from "./components/validacao";
-import CheckEmail from './pages/login/verificandoEmail'
+import CheckEmail from './pages/Login/verificandoEmail'
 
 const router = createBrowserRouter([
   {
@@ -74,7 +74,7 @@ const router = createBrowserRouter([
   {
     path: "/docs/back",
     element: (
-      <PrivateRoute> 
+      <PrivateRoute>
         <Back />
       </PrivateRoute>
     ),
