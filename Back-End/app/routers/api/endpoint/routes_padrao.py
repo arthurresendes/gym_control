@@ -148,9 +148,9 @@ async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends
             await db.commit()
             await db.refresh(novo_aluno)
             return novo_aluno
-        except IntegrityError:
+        except IntegrityError as e:
             await db.rollback()
-            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="CPF ou email já cadastrado")
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=f"CPF ou email já cadastrado: {e}")
     else:
         raise HTTPException(status_code=status.HTTP_406_NOT_ACCEPTABLE, detail="CPF invalido")
 
