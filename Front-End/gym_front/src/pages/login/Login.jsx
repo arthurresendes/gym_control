@@ -39,6 +39,7 @@ function Login() {
         <header className={styles.header}>
           <h1>Gym Control</h1>
           <p>Sistema de Gerenciamento de Academia</p>
+          <p>Para logar use a conta: user01.gymcontrol@gmail.com - Senha: 12345678910</p>
         </header>
 
         <main className={styles['login-card']}>
@@ -88,7 +89,7 @@ function Login() {
                 {showSenha ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
-            
+
             <br />
             <a href="login/verificar_email">Esqueceu a senha ?</a>
             <br />
