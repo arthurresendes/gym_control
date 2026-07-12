@@ -3,39 +3,39 @@ import { CheckCircle2, Loader2, Dumbbell, Clock, CheckCircle, AlertTriangle } fr
 
 const STATUS_META = {
     Ativo: {
-        label:      "Ativo",
+        label: "Ativo",
         badgeColor: "#16a34a",
-        badgeBg:    "#dcfce7",
-        border:     "#bbf7d0",
-        icon:       <CheckCircle size={13} />,
+        badgeBg: "#dcfce7",
+        border: "#bbf7d0",
+        icon: <CheckCircle size={13} />,
     },
     "Manutenção": {
-        label:      "Em Manutenção",
+        label: "Em Manutenção",
         badgeColor: "#b45309",
-        badgeBg:    "#fef3c7",
-        border:     "#fde68a",
-        icon:       <Clock size={13} />,
+        badgeBg: "#fef3c7",
+        border: "#fde68a",
+        icon: <Clock size={13} />,
     },
 };
 
 function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus, loadingStatusId }) {
-    const meta      = STATUS_META[equipamento.status] ?? STATUS_META["Ativo"];
+    const meta = STATUS_META[equipamento.status] ?? STATUS_META["Ativo"];
     const isLoading = loadingStatusId === equipamento.id;
-    const imgUrl    = `http://localhost:8000/src/fotosAparelhos/${equipamento.id}.jpg`;
+    const imgUrl = `https://res.cloudinary.com/kh2ur63g/image/upload/v1783872946/${equipamento.id}.jpg`
 
     const emManutencao = equipamento.status === "Manutenção";
 
     return (
         <article
             style={{
-                background:    "#ffffff",
-                border:        `1px solid ${meta.border}`,
-                borderRadius:  "14px",
-                overflow:      "hidden",
-                display:       "flex",
+                background: "#ffffff",
+                border: `1px solid ${meta.border}`,
+                borderRadius: "14px",
+                overflow: "hidden",
+                display: "flex",
                 flexDirection: "column",
-                boxShadow:     "0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)",
-                transition:    "transform 0.18s ease, box-shadow 0.18s ease",
+                boxShadow: "0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04)",
+                transition: "transform 0.18s ease, box-shadow 0.18s ease",
             }}
             onMouseEnter={e => {
                 e.currentTarget.style.transform = "translateY(-3px)";
@@ -68,19 +68,19 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                 </div>
 
                 <div style={{
-                    position:     "absolute",
-                    top:          "10px",
-                    right:        "10px",
-                    background:   meta.badgeBg,
-                    color:        meta.badgeColor,
-                    border:       `1px solid ${meta.border}`,
+                    position: "absolute",
+                    top: "10px",
+                    right: "10px",
+                    background: meta.badgeBg,
+                    color: meta.badgeColor,
+                    border: `1px solid ${meta.border}`,
                     borderRadius: "20px",
-                    padding:      "3px 10px",
-                    fontSize:     "0.71rem",
-                    fontWeight:   600,
-                    display:      "flex",
-                    alignItems:   "center",
-                    gap:          "4px",
+                    padding: "3px 10px",
+                    fontSize: "0.71rem",
+                    fontWeight: 600,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "4px",
                 }}>
                     {meta.icon}
                     {meta.label}
@@ -105,21 +105,21 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                         onClick={() => !emManutencao && onSolicitarManutencao(equipamento)}
                         disabled={emManutencao}
                         style={{
-                            background:   emManutencao ? "#fef2f2" : "#fffbeb",
-                            border:       `1px solid ${emManutencao ? "#fecaca" : "#fde68a"}`,
+                            background: emManutencao ? "#fef2f2" : "#fffbeb",
+                            border: `1px solid ${emManutencao ? "#fecaca" : "#fde68a"}`,
                             borderRadius: "8px",
-                            color:        emManutencao ? "#dc2626" : "#92400e",
-                            padding:      "8px 12px",
-                            fontSize:     "0.8rem",
-                            fontWeight:   600,
-                            cursor:       emManutencao ? "not-allowed" : "pointer",
-                            fontFamily:   "inherit",
-                            opacity:      emManutencao ? 0.7 : 1,
-                            display:      "flex",
-                            alignItems:   "center",
+                            color: emManutencao ? "#dc2626" : "#92400e",
+                            padding: "8px 12px",
+                            fontSize: "0.8rem",
+                            fontWeight: 600,
+                            cursor: emManutencao ? "not-allowed" : "pointer",
+                            fontFamily: "inherit",
+                            opacity: emManutencao ? 0.7 : 1,
+                            display: "flex",
+                            alignItems: "center",
                             justifyContent: "center",
-                            gap:          "6px",
-                            transition:   "background 0.15s, border-color 0.15s",
+                            gap: "6px",
+                            transition: "background 0.15s, border-color 0.15s",
                         }}
                         onMouseEnter={e => { if (!emManutencao) { e.currentTarget.style.background = "#fef3c7"; e.currentTarget.style.borderColor = "#f59e0b"; } }}
                         onMouseLeave={e => { if (!emManutencao) { e.currentTarget.style.background = "#fffbeb"; e.currentTarget.style.borderColor = "#fde68a"; } }}
@@ -133,21 +133,21 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                         onClick={() => emManutencao && !isLoading && onAtualizarStatus(equipamento.id)}
                         disabled={!emManutencao || isLoading}
                         style={{
-                            background:     emManutencao ? "#f0fdf4" : "#f8fafc",
-                            border:         `1px solid ${emManutencao ? "#86efac" : "#e2e8f0"}`,
-                            borderRadius:   "8px",
-                            color:          emManutencao ? "#15803d" : "#94a3b8",
-                            padding:        "8px 12px",
-                            fontSize:       "0.8rem",
-                            fontWeight:     600,
-                            cursor:         emManutencao && !isLoading ? "pointer" : "not-allowed",
-                            fontFamily:     "inherit",
-                            display:        "flex",
-                            alignItems:     "center",
+                            background: emManutencao ? "#f0fdf4" : "#f8fafc",
+                            border: `1px solid ${emManutencao ? "#86efac" : "#e2e8f0"}`,
+                            borderRadius: "8px",
+                            color: emManutencao ? "#15803d" : "#94a3b8",
+                            padding: "8px 12px",
+                            fontSize: "0.8rem",
+                            fontWeight: 600,
+                            cursor: emManutencao && !isLoading ? "pointer" : "not-allowed",
+                            fontFamily: "inherit",
+                            display: "flex",
+                            alignItems: "center",
                             justifyContent: "center",
-                            gap:            "6px",
-                            opacity:        emManutencao ? 1 : 0.5,
-                            transition:     "background 0.15s",
+                            gap: "6px",
+                            opacity: emManutencao ? 1 : 0.5,
+                            transition: "background 0.15s",
                         }}
                         onMouseEnter={e => { if (emManutencao) e.currentTarget.style.background = "#dcfce7"; }}
                         onMouseLeave={e => { if (emManutencao) e.currentTarget.style.background = "#f0fdf4"; }}

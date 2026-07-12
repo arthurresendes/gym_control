@@ -39,6 +39,7 @@ function Login() {
         <header className={styles.header}>
           <h1 style={{ fontWeight: 'bolder' }}>Gym Control</h1>
           <p style={{ fontWeight: 'bold' }}>Sistema de Gerenciamento de Academia</p>
+          <br />
           <p style={{ fontWeight: 'bold' }}>Login: user01.gymcontrol@gmail.com</p>
           <p style={{ fontWeight: 'bold' }}>Senha: 12345678910</p>
         </header>
