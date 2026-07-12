@@ -4,7 +4,6 @@ import uvicorn
 import os
 from routers.api.endpoint.routes_padrao import router
 from routers.api.endpoint.routes_auth import router_login
-from src.atualizar_status_mensalidade import atualizar_status
 from contextlib import asynccontextmanager
 from fastapi.staticfiles import StaticFiles
 from core.database import engine
@@ -15,7 +14,6 @@ from criar_tabelas import *
 async def lifespan(app: FastAPI):
     async with engine.begin() as conn:
         await conn.run_sync(settings.DBBaseModel.metadata.create_all)
-    await atualizar_status()
     yield
 
 app = FastAPI(lifespan=lifespan)
