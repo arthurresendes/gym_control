@@ -37,10 +37,10 @@ function Login() {
     <div className={styles.wrapper}>
       <div className={styles['login-container']}>
         <header className={styles.header}>
-          <h1>Gym Control</h1>
-          <p>Sistema de Gerenciamento de Academia</p>
-          <p>Login: user01.gymcontrol@gmail.com</p>
-          <p>Senha: 12345678910</p>
+          <h1 style={{ fontWeight: 'bolder' }}>Gym Control</h1>
+          <p style={{ fontWeight: 'bold' }}>Sistema de Gerenciamento de Academia</p>
+          <p style={{ fontWeight: 'bold' }}>Login: user01.gymcontrol@gmail.com</p>
+          <p style={{ fontWeight: 'bold' }}>Senha: 12345678910</p>
         </header>
 
         <main className={styles['login-card']}>
