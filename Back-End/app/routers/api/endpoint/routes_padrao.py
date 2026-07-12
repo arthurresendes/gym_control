@@ -23,6 +23,8 @@ from schemas.esqueci_senha import SolicitarRequest,VerificarCod,NovaSenhaRequest
 from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
 from schemas.aparelho import Suporte,EquipamentoListagem
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
+import cloudinary.uploader
+from core.cloudinary_config import *
 import random
 import shutil
 import os
@@ -170,12 +172,23 @@ async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: Asyn
 
 @router.post("/upload_foto/{tipo}/{id}", status_code=status.HTTP_201_CREATED, tags=["POST"], summary="Upload de foto")
 async def upload_foto(tipo: str, id: int, foto: UploadFile = File(...), user=Depends(get_current_user)):
-    pasta = f"src/imagemPessoal/{tipo}"
-    os.makedirs(pasta, exist_ok=True)
-    caminho = f"{pasta}/{id}.jpg"
-    with open(caminho, "wb") as buffer:
-        shutil.copyfileobj(foto.file, buffer)
-    return {"msg": "Foto salva com sucesso", "caminho": caminho}
+    try:
+        conteudo = await foto.read()
+        
+        resultado = cloudinary.uploader.upload(
+            conteudo,
+            folder=f"pessoas/{tipo}",
+            public_id=str(id),      
+            overwrite=True,            
+            resource_type="image"
+        )
+        
+        return  {"msg": "Foto salva com sucesso", "caminho": resultado.get("secure_url")}
+    except Exception as e:
+        return {
+            "msg": f"Erro ao fazer upload para o Cloudinary: {str(e)}", 
+            "status": "erro"
+        }
 
 @router.post("/check_email", status_code=status.HTTP_200_OK, tags=["POST"], summary="Validar email e gerar código")
 async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
