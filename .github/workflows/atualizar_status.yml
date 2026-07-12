@@ -1,0 +1,29 @@
+name: Cron Atualizar Mensalidades
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch: 
+
+jobs:
+  rodar-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copiar codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Instalar dependencias do projeto
+        run: |
+          cd Back-End
+          pip install -r requirements.txt
+
+      - name: Executar o Script do Cron
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          python Back-End/app/src/atualizar_status_mensalidade.py
