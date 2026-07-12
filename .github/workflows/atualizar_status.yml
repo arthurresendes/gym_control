@@ -25,5 +25,8 @@ jobs:
       - name: Executar o Script do Cron
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          EMAIL: ${{ secrets.EMAIL }}
+          SENHA: ${{ secrets.SENHA }}
         run: |
           python Back-End/app/src/atualizar_status_mensalidade.py
