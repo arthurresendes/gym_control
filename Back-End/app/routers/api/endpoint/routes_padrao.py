@@ -324,7 +324,7 @@ async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_
         )
         db.add(maquina_suporte)
         await db.commit()
-        db.refresh(maquina_suporte)
+        await db.refresh(maquina_suporte)
         return {"message": f"E-mail enviado para o suporte"}
     except Exception as e:
         raise HTTPException(
