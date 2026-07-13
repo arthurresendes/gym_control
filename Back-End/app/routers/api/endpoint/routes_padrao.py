@@ -327,6 +327,7 @@ async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_
         await db.refresh(maquina_suporte)
         return {"message": f"E-mail enviado para o suporte"}
     except Exception as e:
+        print(f"ERRO EMAIL:{type(e).__name__}: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Falha ao enviar e-mail: {str(e)}"
