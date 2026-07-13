@@ -211,8 +211,8 @@ async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
         MAIL_FROM=os.getenv("EMAIL"),
         MAIL_PORT=465,
         MAIL_SERVER="smtp.gmail.com",
-        MAIL_STARTTLS=True,
-        MAIL_SSL_TLS=False,
+        MAIL_STARTTLS=False,
+        MAIL_SSL_TLS=True,
         USE_CREDENTIALS=True,
         VALIDATE_CERTS=True
     )
@@ -289,8 +289,8 @@ async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_
         MAIL_FROM=os.getenv("EMAIL"),
         MAIL_PORT=465,
         MAIL_SERVER="smtp.gmail.com",
-        MAIL_STARTTLS=True,
-        MAIL_SSL_TLS=False,
+        MAIL_STARTTLS=False,
+        MAIL_SSL_TLS=True,
         USE_CREDENTIALS=True,
         VALIDATE_CERTS=True
     )
