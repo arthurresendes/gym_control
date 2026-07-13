@@ -1,5 +1,5 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
-const BASE = `${BASE_URL}}/api/v1`;
+const BASE = `${BASE_URL}/api/v1`;
 
 export const checkEmail = async (email) => {
     const response = await fetch(`${BASE}/check_email?email=${encodeURIComponent(email)}`, {
