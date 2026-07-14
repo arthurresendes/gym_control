@@ -209,10 +209,10 @@ async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
         MAIL_USERNAME=os.getenv("EMAIL"),
         MAIL_PASSWORD=os.getenv("SENHA"),
         MAIL_FROM=os.getenv("EMAIL"),
-        MAIL_PORT=587,
+        MAIL_PORT=465,
         MAIL_SERVER="smtp.gmail.com",
-        MAIL_STARTTLS=True,
-        MAIL_SSL_TLS=False,
+        MAIL_STARTTLS=False,
+        MAIL_SSL_TLS=True,
         USE_CREDENTIALS=True,
         VALIDATE_CERTS=True
     )
@@ -287,10 +287,10 @@ async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_
         MAIL_USERNAME=os.getenv("EMAIL"),
         MAIL_PASSWORD=os.getenv("SENHA"),
         MAIL_FROM=os.getenv("EMAIL"),
-        MAIL_PORT=587,
+        MAIL_PORT=465,
         MAIL_SERVER="smtp.gmail.com",
-        MAIL_STARTTLS=True,
-        MAIL_SSL_TLS=False,
+        MAIL_STARTTLS=False,
+        MAIL_SSL_TLS=True,
         USE_CREDENTIALS=True,
         VALIDATE_CERTS=True
     )
@@ -324,9 +324,10 @@ async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_
         )
         db.add(maquina_suporte)
         await db.commit()
-        db.refresh(maquina_suporte)
+        await db.refresh(maquina_suporte)
         return {"message": f"E-mail enviado para o suporte"}
     except Exception as e:
+        print(f"ERRO EMAIL:{type(e).__name__}: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Falha ao enviar e-mail: {str(e)}"
