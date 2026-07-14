@@ -6,6 +6,7 @@ import { useManutencao } from "../../hooks/useManutencao";
 import { formatarDataPorExtenso } from "../../utils/dateUtils";
 import EquipamentoCard from "../../components/EquipamentoCard";
 import ModalManutencao from "../../components/ModalManutencao";
+import { useBuscaEquipamento } from '../../hooks/useBuscaEquipamento'
 import {
     LayoutDashboard, Users, Wrench,
     LogOut, CalendarDays, UserPlus,
@@ -31,23 +32,23 @@ function Manutencao() {
         fetchEquipamentos, handleSolicitarManutencao, handleAtualizarStatus,
     } = useManutencao();
 
-    const [modalAberto,      setModalAberto]     = useState(false);
+    const [modalAberto, setModalAberto] = useState(false);
     const [equipamentoModal, setEquipamentoModal] = useState(null);
-    const [busca,            setBusca]            = useState("");
-    const [filtroStatus,     setFiltroStatus]     = useState("todos");
+    const { busca, setBusca } = useBuscaEquipamento();
+    const [filtroStatus, setFiltroStatus] = useState("todos");
 
-    const abrirModal  = (equipamento) => { setEquipamentoModal(equipamento); setModalAberto(true); };
+    const abrirModal = (equipamento) => { setEquipamentoModal(equipamento); setModalAberto(true); };
     const fecharModal = () => { setModalAberto(false); setEquipamentoModal(null); };
 
     const equipamentosFiltrados = useMemo(() => {
         return equipamentos.filter(eq => {
-            const matchBusca  = eq.nome.toLowerCase().includes(busca.toLowerCase());
+            const matchBusca = eq.nome.toLowerCase().includes(busca.toLowerCase());
             const matchStatus = filtroStatus === "todos" ? true : eq.status === filtroStatus;
             return matchBusca && matchStatus;
         });
     }, [equipamentos, busca, filtroStatus]);
 
-    const countAtivo      = equipamentos.filter(e => e.status === "Ativo").length;
+    const countAtivo = equipamentos.filter(e => e.status === "Ativo").length;
     const countManutencao = equipamentos.filter(e => e.status === "Manutenção").length;
 
     return (
@@ -120,7 +121,7 @@ function Manutencao() {
                                     fontFamily: "inherit", transition: "border-color 0.15s",
                                 }}
                                 onFocus={e => e.target.style.borderColor = "#3b82f6"}
-                                onBlur={e  => e.target.style.borderColor = "#e2e8f0"}
+                                onBlur={e => e.target.style.borderColor = "#e2e8f0"}
                             />
                         </div>
                         <select
@@ -156,7 +157,7 @@ function Manutencao() {
 
                     {carregando ? (
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: "1rem" }}>
-                            {[1,2,3,4].map(i => <SkeletonCard key={i} />)}
+                            {[1, 2, 3, 4].map(i => <SkeletonCard key={i} />)}
                         </div>
                     ) : equipamentosFiltrados.length === 0 ? (
                         <div style={{ textAlign: "center", padding: "4rem 2rem", color: "#94a3b8" }}>

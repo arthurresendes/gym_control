@@ -11,6 +11,7 @@ import { useState, useEffect } from "react";
 import menuStyles from "../../Style/Menu.module.css";
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
+import { useBuscaAluno } from "../../hooks/useBuscaAluno";
 
 function Alunos() {
   const { user, logout } = useAuth();
@@ -18,7 +19,7 @@ function Alunos() {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
-  const [busca, setBusca] = useState("");
+  const { busca, setBusca } = useBuscaAluno();
   const [dropdownAcima, setDropdownAcima] = useState(false);
   const [modalPlano, setModalPlano] = useState({ aberto: false, alunoId: null });
 
@@ -176,6 +177,7 @@ function Alunos() {
                     <th>Nome</th>
                     <th>E-MAIL</th>
                     <th>CPF</th>
+                    <th>Idade</th>
                     <th>Já Treinou?</th>
                     <th>Data pagamento</th>
                     <th>Data vencimento</th>
@@ -192,7 +194,8 @@ function Alunos() {
                         <tr key={aluno.id}>
                           <td>{aluno.nome}</td>
                           <td>{aluno.email}</td>
-                          <td>{checkAcess=== "admin" ? aluno.cpf : "-" }</td>
+                          <td>{checkAcess === "admin" ? aluno.cpf : "-"}</td>
+                          <td>{aluno.idade}</td>
                           <td>{aluno.ja_treinou ? "Sim" : "Não"}</td>
                           <td>{mensalidade?.data_pag ?? "—"}</td>
                           <td>{mensalidade?.data_ven ?? "—"}</td>
@@ -211,24 +214,24 @@ function Alunos() {
                                 <div className={menuStyles[dropdownAcima ? "options-dropdown-top" : "options-dropdown"]}>
                                   <ul>
                                     <li>
-                                    <button onClick={(e) => { e.stopPropagation(); handleAtualizar(aluno.id); }} disabled={btnInativo}
-                                      data-tooltip-id="my-tooltip" 
-                                      data-tooltip-content="Atualizar pagamento com mesmo plano."
+                                      <button onClick={(e) => { e.stopPropagation(); handleAtualizar(aluno.id); }} disabled={btnInativo}
+                                        data-tooltip-id="my-tooltip"
+                                        data-tooltip-content="Atualizar pagamento com mesmo plano."
                                       >
-                                      Pagamento
+                                        Pagamento
                                       </button>
                                     </li>
                                     <li>
                                       <button onClick={(e) => handleAbrirModalPlano(e, aluno.id)} disabled={btnInativo}
-                                      data-tooltip-id="my-tooltip" 
-                                      data-tooltip-content="Atualizar pagamento e alterar plano."
+                                        data-tooltip-id="my-tooltip"
+                                        data-tooltip-content="Atualizar pagamento e alterar plano."
                                       >Atualizar Plano
                                       </button>
                                     </li>
                                     <li>
                                       <button onClick={(e) => { e.stopPropagation(); handleExpulsar(aluno.id); }} disabled={btnInativo}
-                                      data-tooltip-id="my-tooltip" 
-                                      data-tooltip-content="Expulsar aluno."
+                                        data-tooltip-id="my-tooltip"
+                                        data-tooltip-content="Expulsar aluno."
                                       >
                                         Expulsar
                                       </button>
@@ -237,7 +240,7 @@ function Alunos() {
                                 </div>
                               )}
                             </div>
-                            <Tooltip id="my-tooltip" place="left" style={{ zIndex: 99999, fontSize: "12px" ,borderRadius: "10px"}}/>
+                            <Tooltip id="my-tooltip" place="left" style={{ zIndex: 99999, fontSize: "12px", borderRadius: "10px" }} />
                           </td>
                         </tr>
                       );

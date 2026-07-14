@@ -15,6 +15,7 @@ class AlunoListagem(BaseModel):
     nome: str
     email: str
     cpf: str
+    idade: int
     ja_treinou: bool
     mensalidades: list[MensalidadeResumo]
 
