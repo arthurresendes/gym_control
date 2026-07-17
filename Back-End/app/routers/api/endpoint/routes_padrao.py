@@ -23,6 +23,7 @@ from schemas.esqueci_senha import SolicitarRequest,VerificarCod,NovaSenhaRequest
 from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
 from schemas.aparelho import Suporte,EquipamentoListagem
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
+from src.envioEmail import enviar_email
 import cloudinary.uploader
 from core.cloudinary_config import *
 import random
@@ -204,6 +205,8 @@ async def upload_foto(tipo: str, id: int, foto: UploadFile = File(...), user=Dep
 
 @router.post("/check_email", status_code=status.HTTP_200_OK, tags=["POST"], summary="Validar email e gerar código")
 async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
+    if email == 'user01.gymcontrol@gmail.com':
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Essa conta não pode trocar de senha")
     query = select(FuncionarioModel).filter(FuncionarioModel.email == email)
     result = await db.execute(query)
     funcionario = result.scalars().first()
@@ -216,18 +219,6 @@ async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
         "expira_em": expiracao,
         "verificado": False
     }
-    
-    conf = ConnectionConfig(
-        MAIL_USERNAME=os.getenv("EMAIL"),
-        MAIL_PASSWORD=os.getenv("SENHA"),
-        MAIL_FROM=os.getenv("EMAIL"),
-        MAIL_PORT=465,
-        MAIL_SERVER="smtp.gmail.com",
-        MAIL_STARTTLS=False,
-        MAIL_SSL_TLS=True,
-        USE_CREDENTIALS=True,
-        VALIDATE_CERTS=True
-    )
         
     html = f"""
     <html>
@@ -241,17 +232,8 @@ async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
     </html>
     """
     
-    message = MessageSchema(
-        subject="Código de verificação GymControl",
-        recipients=[email],
-        reply_to=[email],
-        body=html,
-        subtype=MessageType.html
-    )
-    
     try:
-        fm = FastMail(conf)
-        await fm.send_message(message)
+        enviar_email(email, "Código de verificação GymControl", html)
         return {"message": f"Código enviado com sucesso para {email}"}
     except Exception as e:
         raise HTTPException(
@@ -295,17 +277,6 @@ async def alterar_senha(dados: NovaSenhaRequest, db: AsyncSession = Depends(get_
 
 @router.post("/send_email_suport", status_code=status.HTTP_200_OK,tags=["POST"], summary="Enviar e-mail para suporte")
 async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
-    conf = ConnectionConfig(
-        MAIL_USERNAME=os.getenv("EMAIL"),
-        MAIL_PASSWORD=os.getenv("SENHA"),
-        MAIL_FROM=os.getenv("EMAIL"),
-        MAIL_PORT=465,
-        MAIL_SERVER="smtp.gmail.com",
-        MAIL_STARTTLS=False,
-        MAIL_SSL_TLS=True,
-        USE_CREDENTIALS=True,
-        VALIDATE_CERTS=True
-    )
         
     html = f"""
     <html>
@@ -319,17 +290,8 @@ async def enviar_email_suporte(situacao: Suporte,db: AsyncSession = Depends(get_
     </html>
     """
     
-    message = MessageSchema(
-        subject=f"Suporte no aparelho {situacao.nome}",
-        recipients=["suporte.gymcontrol@gmail.com"],
-        reply_to=[user.email],
-        body=html,
-        subtype=MessageType.html
-    )
-    
     try:
-        fm = FastMail(conf)
-        await fm.send_message(message)
+        enviar_email("suporte.gymcontrol@gmail.com", f"Suporte no aparelho {situacao.nome}", html)
         maquina_suporte = ManutencaoModel(
             status = "Manutenção",
             id_equipamento = situacao.id
