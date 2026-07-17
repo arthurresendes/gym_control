@@ -64,6 +64,18 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),us
         funcionario = result.scalars().first()
         return funcionario
 
+@router.get("/see_client_specific/{id}", status_code=status.HTTP_200_OK, tags=["GET"], summary="Ver aluno especifico")
+async def ver_um_aluno(id: int, db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+    if user:
+        query = select(AlunoModel).filter(AlunoModel.id == id)
+        result = await db.execute(query)
+        aluno = result.scalars().first()
+        if not aluno:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Aluno com id {id} não encontrado")
+        return aluno
+    else:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Sem autorização")
+
 @router.get("/see_all_equipaments", status_code=status.HTTP_200_OK, tags=['GET'], response_model=list[EquipamentoListagem], summary="Ver todos equipamentos")
 async def ver_todos_equipamentos(db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user:
