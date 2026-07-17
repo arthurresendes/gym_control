@@ -16,19 +16,36 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 
 ---
 
+## 🌐 Acesso ao Sistema
+
+> ⚠️ **Atenção:** O backend está hospedado no Render (plano gratuito). A **primeira requisição pode demorar até 30 segundos** para acordar o servidor.
+
+**🔗 Link:** [gym-controll.vercel.app](https://gym-controll.vercel.app)
+
+**Conta de demonstração:**
+| Campo | Valor |
+|---|---|
+| E-mail | `user01@gmail.com` |
+| Senha | `12345678910` |
+
+> Esta conta possui acesso **básico** — não é possível cadastrar funcionários nem executar ações na listagem de alunos (pagamento, troca de plano, expulsão). Para acesso completo é necessária uma conta **admin**.
+
+---
+
 ## ✨ Funcionalidades
 
 ### 👥 Gestão de Alunos
 - Cadastro completo com validação de CPF em tempo real com máscara automática
-- Captura de foto via câmera diretamente no cadastro
+- Captura de foto via câmera diretamente no cadastro, armazenada no Cloudinary
 - Listagem com busca por nome, e-mail, CPF, plano e status
+- Busca mantém contexto e filtra em tempo real sem chamadas extras à API
 - Ordenação por data de pagamento e vencimento
 - Atualização de pagamento, troca de plano e controle de status (ativo/expulso)
 - Controle de acesso por perfil: apenas admins podem realizar ações
 
 ### 👔 Gestão de Funcionários
 - Cadastro de funcionários com definição de nível de acesso (Admin / Básico)
-- Captura de foto via câmera no momento do cadastro
+- Captura de foto via câmera no momento do cadastro, armazenada no Cloudinary
 - Listagem completa de funcionários cadastrados
 
 ### 🔐 Autenticação e Segurança
@@ -45,7 +62,8 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 
 ### 🔧 Manutenção de Equipamentos
 - Listagem de equipamentos com status visual (Ativo / Em Manutenção)
-- Solicitação de manutenção com envio automático de e-mail para o suporte
+- Fotos dos equipamentos armazenadas no Cloudinary
+- Solicitação de manutenção com envio automático de e-mail para o suporte via SendGrid
 - Atualização de status para Ativo diretamente pelo painel
 - Busca e filtro por status
 - Skeleton loading durante carregamento
@@ -59,19 +77,18 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 ### 📧 Notificações por E-mail
 - Envio de código de verificação para recuperação de senha
 - Notificação automática ao suporte quando um equipamento é reportado com problema
-- Integração com Gmail via SMTP com senha de app
+- Integração com **SendGrid** via API HTTP — sem bloqueio de portas SMTP em produção
+
+### 🔄 Scheduler Automático
+- Job diário via **GitHub Actions** que inativa automaticamente alunos com mensalidade vencida
+- Alunos expulsos não são afetados pelo scheduler
+- Roda todo dia às 3h UTC (meia noite no Brasil)
 
 ---
 
 ## 🎲 Modelagem de dados - DER (Diagrama Entidade Relacionamento)
 
 <img width="8191" height="4594" alt="Academia Management-2026-05-02-163453" src="https://github.com/user-attachments/assets/b4038040-8067-481c-bb91-eb9c337c2c6d" />
-
----
-
-## ↔️ Ligações entre telas <-> API Rest
-
-<img width="1218" height="820" alt="Ligações gym_control (2)" src="https://github.com/user-attachments/assets/cc992e60-d9ba-46b3-a38d-6dcad3ff000a" />
 
 ---
 
@@ -93,9 +110,9 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
   <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" height="48">
 </a>
 
-### **Banco de dados (relacional)**
-<a href="https://www.sqlite.org/" target="_blank">
-  <img src="https://skillicons.dev/icons?i=sqlite" alt="SQLite" height="48">
+### **Banco de dados**
+<a href="https://www.postgresql.org/" target="_blank">
+  <img src="https://skillicons.dev/icons?i=postgres" alt="PostgreSQL" height="48">
 </a>
 
 ### **Ferramentas/Plataformas**
@@ -111,69 +128,16 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 
 ---
 
-## 🚀 Como Executar o Projeto
+## 🚀 Deploy
 
-Para rodar o ambiente completo, você precisará de dois terminais abertos simultaneamente.
-
-### 1️⃣ Configuração do Back-end
-
-```bash
-# Entrar no diretório
-cd Back-end
-
-# Criar um ambiente virtual
-python -m venv venv
-
-# Ativar o ambiente virtual
-.\venv\Scripts\Activate.ps1
-
-# Instalar dependências
-pip install -r requirements.txt
-
-# Entre no diretório app
-cd app
-
-# Execute o projeto
-python main.py
-```
-
-### 2️⃣ Configuração do Front-end
-
-```bash
-# Entrar no diretório do front-end
-cd Front-end/gym_front
-
-# Instalar as dependências
-npm install
-
-# Executar o servidor de desenvolvimento
-npm run dev
-
-# Acesse no navegador:
-http://localhost:5173
-```
-
-### 3️⃣ Variáveis de Ambiente
-
-Crie um arquivo `.env` dentro de `Back-end/app` com base no `.env.example`:
-
-```env
-EMAIL=seuemail@gmail.com
-SENHA=sua_senha_de_app_gmail
-JWT=sua_chave_secreta_jwt
-```
-
-> Para o e-mail funcionar, é necessário gerar uma **senha de app** no Google em [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
-
-### 4️⃣ Reconhecimento Facial (opcional)
-
-```bash
-# Instalar dependências
-pip install opencv-contrib-python numpy
-
-# Rodar o script dentro de Back-end/app/src
-python catraca.py
-```
+| Camada | Serviço | Descrição |
+|---|---|---|
+| Frontend | **Vercel** | Deploy automático a cada push na `main` |
+| Backend | **Render** | Web Service com deploy automático |
+| Banco de Dados | **Render PostgreSQL** | Banco relacional em produção |
+| Imagens | **Cloudinary** | Armazenamento de fotos de alunos e equipamentos |
+| E-mail | **SendGrid** | Envio de emails via API HTTP |
+| Scheduler | **GitHub Actions** | Job diário para inativação de mensalidades vencidas |
 
 ---
 
