@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import styles from "../../Style/home.module.css";
 import { useAuth } from "../../hooks/useAuth";
 import { formatarDataPorExtenso } from "../../utils/dateUtils";
@@ -12,6 +12,7 @@ import menuStyles from "../../Style/Menu.module.css";
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
 import { useBuscaAluno } from "../../hooks/useBuscaAluno";
+import Atualizar from "./Atualizar";
 
 function Alunos() {
   const { user, logout } = useAuth();
@@ -22,6 +23,11 @@ function Alunos() {
   const { busca, setBusca } = useBuscaAluno();
   const [dropdownAcima, setDropdownAcima] = useState(false);
   const [modalPlano, setModalPlano] = useState({ aberto: false, alunoId: null });
+  const navigate = useNavigate();
+
+  const irParaAtualizar = (id) => {
+    navigate(`/atualizarInfoAluno/${id}`)
+  }
 
   const handleToggleMenu = (e, id) => {
     e.stopPropagation();
@@ -234,6 +240,14 @@ function Alunos() {
                                         data-tooltip-content="Expulsar aluno."
                                       >
                                         Expulsar
+                                      </button>
+                                    </li>
+                                    <li>
+                                      <button onClick={() => irParaAtualizar(aluno.id)} disabled={btnInativo}
+                                        data-tooltip-id="my-tooltip"
+                                        data-tooltip-content="Atualizar informações do aluno."
+                                      >
+                                        Atualizar informações
                                       </button>
                                     </li>
                                   </ul>

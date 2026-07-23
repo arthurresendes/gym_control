@@ -15,11 +15,12 @@ from core.security import gerar_senha_hash
 from schemas.funcionario_schema import FuncionarioSchemaBase,ListagemFuncionarios
 from sqlalchemy.exc import IntegrityError
 from validate_docbr import CPF
-from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse
+from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse,InfoAluno
 from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
 from schemas.atualizar_mensalidade import UpdatePayment
 from schemas.atualizar_status import UpdateStatus
 from schemas.esqueci_senha import SolicitarRequest,VerificarCod,NovaSenhaRequest
+from schemas.atualizar_aluno import AtualizarAluno
 from schemas.atualizar_plano import UpdatePlano,UpdatePlanoBody
 from schemas.aparelho import Suporte,EquipamentoListagem
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
@@ -65,7 +66,7 @@ async def ver_um_funcionario(id: int, db: AsyncSession = Depends(get_session),us
         funcionario = result.scalars().first()
         return funcionario
 
-@router.get("/see_client_specific/{id}", status_code=status.HTTP_200_OK, tags=["GET"], summary="Ver aluno especifico")
+@router.get("/see_client_specific/{id}", status_code=status.HTTP_200_OK, tags=["GET"], response_model=InfoAluno,summary="Ver aluno especifico")
 async def ver_um_aluno(id: int, db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user:
         query = select(AlunoModel).filter(AlunoModel.id == id)
@@ -369,6 +370,25 @@ async def atualizar_manutencao(id: int, db: AsyncSession = Depends(get_session),
         return maquina
     else:
         raise HTTPException(detail="Maquina não encontrada", status_code=status.HTTP_404_NOT_FOUND)
+
+@router.patch("/update_client", status_code=status.HTTP_202_ACCEPTED, summary="Atualizar infos especificas do aluno", tags=["PATCH"])
+async def atualizar_aluno(alunoBase: AtualizarAluno,db: AsyncSession= Depends(get_session), user=Depends(get_current_user)):
+    query = select(AlunoModel).filter(AlunoModel.id == alunoBase.id)
+    res = await db.execute(query)
+    aluno = res.scalars().first()
+    if not aluno:
+            raise HTTPException(detail="Aluno não encontrado", status_code=status.HTTP_404_NOT_FOUND)
+    if alunoBase.nome is not None:
+        aluno.nome = alunoBase.nome
+    if alunoBase.email is not None:
+        aluno.email = alunoBase.email
+    if alunoBase.idade is not None:
+        aluno.idade = alunoBase.idade
+    if alunoBase.ja_treinou is not None:
+        aluno.ja_treinou = alunoBase.ja_treinou
+    await db.commit()
+    await db.refresh(aluno)
+    return aluno
 
 # DELETE
 

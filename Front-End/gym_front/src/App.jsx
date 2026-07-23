@@ -10,6 +10,7 @@ import Back from './pages/documentacao/back';
 import Database from './pages/documentacao/database';
 import PrivateRoute from "./components/validacao";
 import CheckEmail from './pages/Login/verificandoEmail'
+import Atualizar from './pages/home/Atualizar';
 
 const router = createBrowserRouter([
   {
@@ -85,6 +86,15 @@ const router = createBrowserRouter([
     element: (
       <PrivateRoute>
         <Database />
+      </PrivateRoute>
+    ),
+  },
+
+  {
+    path: "/atualizarInfoAluno/:id",
+    element: (
+      <PrivateRoute>
+        <Atualizar />
       </PrivateRoute>
     ),
   },

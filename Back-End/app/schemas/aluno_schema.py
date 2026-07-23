@@ -26,3 +26,10 @@ class AlunoSchemaBaseResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+class InfoAluno(BaseModel):
+    id: int
+    nome: str
+    email: str
+    idade: int
+    ja_treinou: bool
