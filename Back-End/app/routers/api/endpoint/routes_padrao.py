@@ -1,5 +1,5 @@
 from core.configs import settings
-from fastapi import APIRouter, status, Depends, HTTPException,UploadFile, File
+from fastapi import APIRouter, status, Depends, HTTPException,UploadFile, File, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 from core.deps import get_session,get_current_user
 from sqlalchemy import select, func, distinct,desc
@@ -15,6 +15,7 @@ from core.security import gerar_senha_hash
 from schemas.funcionario_schema import FuncionarioSchemaBase,ListagemFuncionarios
 from sqlalchemy.exc import IntegrityError
 from validate_docbr import CPF
+from limitador import limiter
 from schemas.aluno_schema import AlunoSchemaBasePost,AlunoSchemaBaseResponse,InfoAluno
 from schemas.listagem_alunos import AlunoListagem,MensalidadeResumo,PlanoResumo
 from schemas.atualizar_mensalidade import UpdatePayment
@@ -149,7 +150,8 @@ async def dashboard_summary(db: AsyncSession = Depends(get_session), user=Depend
 
 # POST
 @router.post("/register_client", response_model=AlunoSchemaBaseResponse,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar novo aluno")
-async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+@limiter.limit("5/minute")
+async def cadastrar_aluno(request: Request,aluno: AlunoSchemaBasePost, db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     dados_aluno = aluno.model_dump()
     id_plano_escolhido = dados_aluno.pop('id_plano', None) 
     novo_aluno = AlunoModel(**dados_aluno)
@@ -171,7 +173,8 @@ async def cadastrar_aluno(aluno: AlunoSchemaBasePost, db: AsyncSession = Depends
         raise HTTPException(status_code=status.HTTP_406_NOT_ACCEPTABLE, detail="CPF invalido")
 
 @router.post("/register_fun",response_model=FuncionarioSchemaBase,status_code=status.HTTP_201_CREATED, tags=['POST'], summary="Cadastrar funcionarios novos(apenas admin)")
-async def cadastrar_funcionario(funcionario_novo: FuncionarioSchemaBase,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
+@limiter.limit("5/minute")
+async def cadastrar_funcionario(request: Request,funcionario_novo: FuncionarioSchemaBase,db: AsyncSession = Depends(get_session), user = Depends(get_current_user)):
     if user.tipo_visualizacao != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Sem acesso para cadastrar")
     novo_funcionario = FuncionarioModel(
@@ -205,7 +208,8 @@ async def upload_foto(tipo: str, id: int, foto: UploadFile = File(...), user=Dep
         }
 
 @router.post("/check_email", status_code=status.HTTP_200_OK, tags=["POST"], summary="Validar email e gerar código")
-async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
+@limiter.limit("5/minute")
+async def verificar_email(request: Request,email: str,db: AsyncSession = Depends(get_session)):
     if email == 'user01.gymcontrol@gmail.com':
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Essa conta não pode trocar de senha")
     query = select(FuncionarioModel).filter(FuncionarioModel.email == email)
@@ -243,7 +247,8 @@ async def verificar_email(email: str,db: AsyncSession = Depends(get_session)):
         )
 
 @router.post("/check_cod", status_code=status.HTTP_200_OK, tags=["POST"], summary="Verificar código enviado por email")
-async def verificar_codigo(dados: VerificarCod, db: AsyncSession = Depends(get_session)):
+@limiter.limit("10/minute")
+async def verificar_codigo(request: Request,dados: VerificarCod, db: AsyncSession = Depends(get_session)):
     query = select(FuncionarioModel).filter(FuncionarioModel.email == dados.email)
     result = await db.execute(query)
     funcionario = result.scalars().first()

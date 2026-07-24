@@ -1,5 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 import uvicorn
 import os
 from routers.api.endpoint.routes_padrao import router
@@ -9,6 +10,10 @@ from fastapi.staticfiles import StaticFiles
 from core.database import engine
 from core.configs import settings
 from criar_tabelas import *
+from slowapi import  _rate_limit_exceeded_handler
+from limitador import limiter
+from slowapi.errors import RateLimitExceeded
+from slowapi.middleware import SlowAPIMiddleware
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -17,6 +22,9 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(lifespan=lifespan)
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_middleware(SlowAPIMiddleware)
 app.mount("/src", StaticFiles(directory="src"), name="src")
 app.include_router(router)
 app.include_router(router_login)
