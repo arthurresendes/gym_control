@@ -53,6 +53,7 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 - Tokens com expiração de 8 horas
 - Fluxo completo de recuperação de senha via e-mail com código de verificação de 6 dígitos e expiração de 10 minutos
 - Controle de rotas privadas no frontend
+- Rate Limiting para controle de requisições em rotas
 
 ### 📊 Dashboard
 - Total de alunos ativos
