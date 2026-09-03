@@ -25,7 +25,7 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 **Conta de demonstração:**
 | Campo | Valor |
 |---|---|
-| E-mail | `user01@gmail.com` |
+| E-mail | `user01.gymcontrol@gmail.com` |
 | Senha | `12345678910` |
 
 > Esta conta possui acesso **básico** — não é possível cadastrar funcionários nem executar ações na listagem de alunos (pagamento, troca de plano, expulsão). Para acesso completo é necessária uma conta **admin**.
