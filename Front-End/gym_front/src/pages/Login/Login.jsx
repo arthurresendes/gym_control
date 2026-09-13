@@ -48,7 +48,7 @@ function Login() {
           <h2>Login</h2>
 
           <form onSubmit={handleLogin}>
-            <label className={styles.label}>e-mail</label>
+            <label className={styles.label}>E-mail</label>
             <input
               className={styles.input}
               type="email"
@@ -91,10 +91,7 @@ function Login() {
                 {showSenha ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
-
-            <br />
-            <a href="login/verificar_email">Esqueceu a senha ?</a>
-            <br />
+            <a href="login/verificar_email" className={styles.forgotPassword}>Esqueceu a senha ?</a>
             {erro && <div className={styles.errorMessage}>{erro}</div>}
 
             <button

@@ -12,6 +12,7 @@ import {
     LogOut, CalendarDays, UserPlus,
     Plus, Search,
 } from "lucide-react";
+import logo from "../../assets/logo_gymControl.png";
 
 const SkeletonCard = () => (
     <div style={{ background: "#fff", borderRadius: "14px", overflow: "hidden", border: "1px solid #f1f5f9" }}>
@@ -65,8 +66,8 @@ function Manutencao() {
                 <aside className={styles.sidebar}>
                     <div>
                         <div className={styles.brand}>
-                            <h1>Gym Control</h1>
-                            <p>Gerenciamento de Academia</p>
+                            <img src={logo} alt="Logo Gym Control" width={'65px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} />
+                            <p style={{ textAlign: 'center' }}>Gym Control - Gerenciamento de Academia</p>
                         </div>
                         <nav className={styles.navLinks}>
                             <NavLink to="/home" className={styles.navLink}><LayoutDashboard size={20} />Dashboard</NavLink>
