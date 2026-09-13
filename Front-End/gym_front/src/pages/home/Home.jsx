@@ -79,7 +79,7 @@ function Home() {
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
-            <img src={logo} alt="Logo Gym Control" width={'65px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} />
+            <a href="/home"><img src={logo} alt="Logo Gym Control" width={'65px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} /></a>
             <p style={{ textAlign: 'center' }}>Gym Control - Gerenciamento de Academia</p>
           </div>
 
