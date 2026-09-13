@@ -45,7 +45,7 @@ function Login() {
         </header>
 
         <main className={styles['login-card']}>
-          <h2>Login</h2>
+          <h2 style={{ textAlign: 'center', fontSize: '25px', fontFamily: 'Arial', fontWeight: 'bolder' }}>Faça o seu login</h2>
 
           <form onSubmit={handleLogin}>
             <label className={styles.label}>E-mail</label>
