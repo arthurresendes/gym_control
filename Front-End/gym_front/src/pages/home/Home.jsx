@@ -8,8 +8,9 @@ import {
 import { useAuth } from "../../hooks/useAuth";
 import { formatarDataPorExtenso } from "../../utils/dateUtils";
 import { getDashboardSummary } from "../../api/dashboardService";
+import logo from "../../assets/logo_gymControl.png";
 
-const CARD_COLORS = ["var(--blue)","var(--amber)","var(--green)","var(--red)"];
+const CARD_COLORS = ["var(--blue)", "var(--amber)", "var(--green)", "var(--red)"];
 
 function Home() {
   const { user, logout } = useAuth();
@@ -34,7 +35,7 @@ function Home() {
   const getVencedor = () => {
     if (!summary?.plano_mais_utilizado) return null;
     const planos = summary.plano_mais_utilizado;
-    const vencedor = Object.entries(planos).reduce((prev, current) => 
+    const vencedor = Object.entries(planos).reduce((prev, current) =>
       (current[1] > prev[1]) ? current : prev
     );
 
@@ -78,8 +79,8 @@ function Home() {
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
-            <h1>Gym Control</h1>
-            <p>Gerenciamento de Academia</p>
+            <a href="/home"><img src={logo} alt="Logo Gym Control" width={'65px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} /></a>
+            <p style={{ textAlign: 'center' }}>Gym Control - Gerenciamento de Academia</p>
           </div>
 
           <nav className={styles.navLinks}>

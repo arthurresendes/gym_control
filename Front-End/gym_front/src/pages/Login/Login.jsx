@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { loginUsuario } from "../../api/authService";
 import styles from "../../Style/Login.module.css";
 import { Eye, EyeOff } from 'lucide-react';
+import logo from "../../assets/logo_gymControl.png";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -37,18 +38,16 @@ function Login() {
     <div className={styles.wrapper}>
       <div className={styles['login-container']}>
         <header className={styles.header}>
-          <h1 style={{ fontWeight: 'bolder' }}>Gym Control</h1>
-          <p style={{ fontWeight: 'bold' }}>Sistema de Gerenciamento de Academia</p>
-          <br />
+          <img src={logo} alt="Logo Gym Control" width={'80px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} />
+          <p style={{ fontWeight: 'bold', fontSize: '18px', marginBottom: '11px', color: 'black' }}><span style={{ fontSize: '20px', fontWeight: 'bolder' }}>Gym Control</span> - Sistema de Gerenciamento de Academia</p>
           <p style={{ fontWeight: 'bold' }}>Login: user01.gymcontrol@gmail.com</p>
           <p style={{ fontWeight: 'bold' }}>Senha: 12345678910</p>
         </header>
 
         <main className={styles['login-card']}>
-          <h2>Login</h2>
-
+          <h2 style={{ textAlign: 'center', fontSize: '25px', fontFamily: 'Arial', fontWeight: 'bolder' }}>Faça o seu login</h2>
           <form onSubmit={handleLogin}>
-            <label className={styles.label}>e-mail</label>
+            <label className={styles.label}>E-mail</label>
             <input
               className={styles.input}
               type="email"
@@ -91,10 +90,7 @@ function Login() {
                 {showSenha ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
-
-            <br />
-            <a href="login/verificar_email">Esqueceu a senha ?</a>
-            <br />
+            <a href="login/verificar_email" className={styles.forgotPassword}>Esqueceu a senha ?</a>
             {erro && <div className={styles.errorMessage}>{erro}</div>}
 
             <button

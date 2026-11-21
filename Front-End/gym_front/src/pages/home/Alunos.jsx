@@ -8,11 +8,13 @@ import { atualizarStatus } from "../../api/atualizarStatus";
 import { ModalAtualizarPlano } from "../../components/ModalAtualizarPlano";
 import { LayoutDashboard, Users, Wrench, LogOut, CalendarDays, UserPlus, Search } from "lucide-react";
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import menuStyles from "../../Style/Menu.module.css";
 import { Tooltip } from 'react-tooltip';
 import 'react-tooltip/dist/react-tooltip.css';
 import { useBuscaAluno } from "../../hooks/useBuscaAluno";
 import Atualizar from "./Atualizar";
+import logo from "../../assets/logo_gymControl.png";
 
 function Alunos() {
   const { user, logout } = useAuth();
@@ -22,6 +24,7 @@ function Alunos() {
   const [openMenuId, setOpenMenuId] = useState(null);
   const { busca, setBusca } = useBuscaAluno();
   const [dropdownAcima, setDropdownAcima] = useState(false);
+  const [menuPos, setMenuPos] = useState({ right: 0 });
   const [modalPlano, setModalPlano] = useState({ aberto: false, alunoId: null });
   const navigate = useNavigate();
 
@@ -34,9 +37,15 @@ function Alunos() {
     const rect = e.currentTarget.getBoundingClientRect();
     const spaceBelow = window.innerHeight - rect.bottom;
     const spaceAbove = rect.top;
-    const menuHeight = 170;
-    const deveIrParaCima = spaceBelow < menuHeight && spaceAbove > menuHeight;
+    const menuHeight = 200;
+    const deveIrParaCima = spaceBelow < menuHeight && spaceAbove > spaceBelow;
     setDropdownAcima(deveIrParaCima);
+
+    setMenuPos(
+      deveIrParaCima
+        ? { right: window.innerWidth - rect.right, bottom: window.innerHeight - rect.top + 4 }
+        : { right: window.innerWidth - rect.right, top: rect.bottom + 4 }
+    );
     setOpenMenuId(openMenuId === id ? null : id);
   };
 
@@ -89,6 +98,17 @@ function Alunos() {
   }, []);
 
   useEffect(() => {
+    if (openMenuId === null) return;
+    const fechar = () => setOpenMenuId(null);
+    window.addEventListener("scroll", fechar, true);
+    window.addEventListener("resize", fechar);
+    return () => {
+      window.removeEventListener("scroll", fechar, true);
+      window.removeEventListener("resize", fechar);
+    };
+  }, [openMenuId]);
+
+  useEffect(() => {
     const carregarAlunos = async () => {
       try {
         setLoading(true);
@@ -118,8 +138,8 @@ function Alunos() {
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
-            <h1>Gym Control</h1>
-            <p>Gerenciamento de Academia</p>
+            <a href="/home"><img src={logo} alt="Logo Gym Control" width={'65px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} /></a>
+            <p style={{ textAlign: 'center' }}>Gym Control - Gerenciamento de Academia</p>
           </div>
           <nav className={styles.navLinks}>
             <NavLink to="/home" className={styles.navLink}>
@@ -216,8 +236,12 @@ function Alunos() {
                                 &#8942;
                               </button>
 
-                              {openMenuId === aluno.id && (
-                                <div className={menuStyles[dropdownAcima ? "options-dropdown-top" : "options-dropdown"]}>
+                              {openMenuId === aluno.id && createPortal(
+                                <div
+                                  className={menuStyles[dropdownAcima ? "options-dropdown-top" : "options-dropdown"]}
+                                  style={menuPos}
+                                  onClick={(e) => e.stopPropagation()}
+                                >
                                   <ul>
                                     <li>
                                       <button onClick={(e) => { e.stopPropagation(); handleAtualizar(aluno.id); }} disabled={btnInativo}
@@ -251,7 +275,8 @@ function Alunos() {
                                       </button>
                                     </li>
                                   </ul>
-                                </div>
+                                </div>,
+                                document.body
                               )}
                             </div>
                             <Tooltip id="my-tooltip" place="left" style={{ zIndex: 99999, fontSize: "12px", borderRadius: "10px" }} />

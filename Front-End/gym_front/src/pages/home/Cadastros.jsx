@@ -10,6 +10,7 @@ import {
   LayoutDashboard, Users, Wrench, LogOut, CalendarDays,
   UserPlus, CheckCircle2, AlertTriangle
 } from "lucide-react";
+import logo from "../../assets/logo_gymControl.png";
 
 function Cadastrar() {
   const { user, logout } = useAuth();
@@ -24,8 +25,8 @@ function Cadastrar() {
       <aside className={styles.sidebar}>
         <div>
           <div className={styles.brand}>
-            <h1>Gym Control</h1>
-            <p>Gerenciamento de Academia</p>
+            <a href="/home"><img src={logo} alt="Logo Gym Control" width={'65px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} /></a>
+            <p style={{ textAlign: 'center' }}>Gym Control - Gerenciamento de Academia</p>
           </div>
           <nav className={styles.navLinks}>
             <NavLink to="/home" className={styles.navLink}>
