@@ -37,12 +37,10 @@ function Alunos() {
     const rect = e.currentTarget.getBoundingClientRect();
     const spaceBelow = window.innerHeight - rect.bottom;
     const spaceAbove = rect.top;
-    const menuHeight = 200; // 4 ações + padding do dropdown
-    // Abre pra cima se não couber embaixo e houver mais espaço em cima
+    const menuHeight = 200;
     const deveIrParaCima = spaceBelow < menuHeight && spaceAbove > spaceBelow;
     setDropdownAcima(deveIrParaCima);
 
-    // Posição fixa relativa à janela: não é cortada por overflow de nenhum container
     setMenuPos(
       deveIrParaCima
         ? { right: window.innerWidth - rect.right, bottom: window.innerHeight - rect.top + 4 }
@@ -99,7 +97,6 @@ function Alunos() {
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
-  // Como o menu é fixed, fecha ao rolar/redimensionar para não ficar solto da linha
   useEffect(() => {
     if (openMenuId === null) return;
     const fechar = () => setOpenMenuId(null);
