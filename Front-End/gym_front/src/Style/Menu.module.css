@@ -34,9 +34,7 @@
 }
 
 .options-dropdown-top {
-    position: absolute;
-    bottom: calc(100% + 4px);
-    right: 0;
+    position: fixed; /* top/bottom/right vêm do inline style (Alunos.jsx) */
     min-width: 170px;
     background: #2b2f3a;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -108,9 +106,7 @@
 }
 
 .options-dropdown {
-    position: absolute;
-    top: calc(100% + 4px);
-    right: 0;
+    position: fixed; /* top/bottom/right vêm do inline style (Alunos.jsx) */
     min-width: 170px;
     background: #2b2f3a;
     border: 1px solid rgba(255, 255, 255, 0.08);
