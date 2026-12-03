@@ -135,7 +135,7 @@ Oferecer uma plataforma centralizada para gestores de academia que necessitam de
 |---|---|---|
 | Frontend | **Vercel** | Deploy automático a cada push na `main` |
 | Backend | **Render** | Web Service com deploy automático |
-| Banco de Dados | **Render PostgreSQL** | Banco relacional em produção |
+| Banco de Dados | **Neon PostgreSQL** | Banco relacional em produção |
 | Imagens | **Cloudinary** | Armazenamento de fotos de alunos e equipamentos |
 | E-mail | **SendGrid** | Envio de emails via API HTTP |
 | Scheduler | **GitHub Actions** | Job diário para inativação de mensalidades vencidas |
