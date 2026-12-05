@@ -15,13 +15,13 @@ import {
 import logo from "../../assets/logo_gymControl.png";
 
 const SkeletonCard = () => (
-    <div style={{ background: "#fff", borderRadius: "14px", overflow: "hidden", border: "1px solid #f1f5f9" }}>
-        <div style={{ height: 175, background: "linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%)", backgroundSize: "200% 100%", animation: "shimmer 1.4s infinite" }} />
+    <div style={{ background: "#fff", borderRadius: "14px", overflow: "hidden", border: "1px solid #F3F6FA" }}>
+        <div style={{ height: 175, background: "linear-gradient(90deg,#F3F6FA 25%,#D9E3EF 50%,#F3F6FA 75%)", backgroundSize: "200% 100%", animation: "shimmer 1.4s infinite" }} />
         <div style={{ padding: "1rem 1.15rem 1.15rem", display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ height: 11, width: "35%", background: "#f1f5f9", borderRadius: 6 }} />
-            <div style={{ height: 17, width: "70%", background: "#f1f5f9", borderRadius: 6 }} />
-            <div style={{ height: 34, background: "#f1f5f9", borderRadius: 8, marginTop: 8 }} />
-            <div style={{ height: 34, background: "#f1f5f9", borderRadius: 8 }} />
+            <div style={{ height: 11, width: "35%", background: "#F3F6FA", borderRadius: 6 }} />
+            <div style={{ height: 17, width: "70%", background: "#F3F6FA", borderRadius: 6 }} />
+            <div style={{ height: 34, background: "#F3F6FA", borderRadius: 8, marginTop: 8 }} />
+            <div style={{ height: 34, background: "#F3F6FA", borderRadius: 8 }} />
         </div>
     </div>
 );
@@ -55,7 +55,6 @@ function Manutencao() {
     return (
         <>
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
                 @keyframes spin    { to { transform: rotate(360deg); } }
                 @keyframes modalIn { from { opacity:0; transform:scale(0.94) translateY(8px); } to { opacity:1; transform:scale(1) translateY(0); } }
                 @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
@@ -87,19 +86,19 @@ function Manutencao() {
                     </div>
                 </aside>
 
-                <main className={styles.mainContent} style={{ background: "#f8fafc", fontFamily: "'DM Sans', sans-serif" }}>
+                <main className={styles.mainContent} style={{ background: "var(--bg)", fontFamily: "var(--font)" }}>
 
                     <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.75rem" }}>
                         <div>
-                            <h1 style={{ margin: 0, fontSize: "1.7rem", fontWeight: 800, color: "#0f172a", lineHeight: 1.2 }}>
+                            <h1 style={{ margin: 0, fontSize: "1.7rem", fontWeight: 700, color: "#26384D", lineHeight: 1.2 }}>
                                 Manutenção de Equipamentos
                             </h1>
-                            <p style={{ margin: "5px 0 0", color: "#64748b", fontSize: "0.88rem" }}>
+                            <p style={{ margin: "5px 0 0", color: "#667085", fontSize: "0.88rem" }}>
                                 Gerencie solicitações de manutenção dos aparelhos
                             </p>
                         </div>
                         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                            <span style={{ color: "#94a3b8", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: "5px", whiteSpace: "nowrap" }}>
+                            <span style={{ color: "#667085", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: "5px", whiteSpace: "nowrap" }}>
                                 <CalendarDays size={14} />
                                 {formatarDataPorExtenso()}
                             </span>
@@ -108,7 +107,7 @@ function Manutencao() {
 
                     <div style={{ display: "flex", gap: "10px", marginBottom: "1.5rem", flexWrap: "wrap" }}>
                         <div style={{ flex: 1, minWidth: "200px", position: "relative" }}>
-                            <Search size={15} color="#94a3b8" style={{ position: "absolute", left: "13px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }} />
+                            <Search size={15} color="#667085" style={{ position: "absolute", left: "13px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }} />
                             <input
                                 type="text"
                                 placeholder="Buscar por equipamento..."
@@ -116,22 +115,22 @@ function Manutencao() {
                                 onChange={e => setBusca(e.target.value)}
                                 style={{
                                     width: "100%", padding: "10px 12px 10px 38px",
-                                    border: "1.5px solid #e2e8f0", borderRadius: "10px",
-                                    fontSize: "0.86rem", color: "#0f172a",
+                                    border: "1px solid #D9E3EF", borderRadius: "8px",
+                                    fontSize: "0.86rem", color: "#26384D",
                                     background: "#fff", outline: "none",
                                     fontFamily: "inherit", transition: "border-color 0.15s",
                                 }}
-                                onFocus={e => e.target.style.borderColor = "#3b82f6"}
-                                onBlur={e => e.target.style.borderColor = "#e2e8f0"}
+                                onFocus={e => e.target.style.borderColor = "#24558A"}
+                                onBlur={e => e.target.style.borderColor = "#D9E3EF"}
                             />
                         </div>
                         <select
                             value={filtroStatus}
                             onChange={e => setFiltroStatus(e.target.value)}
                             style={{
-                                padding: "10px 14px", border: "1.5px solid #e2e8f0",
-                                borderRadius: "10px", fontSize: "0.86rem",
-                                color: "#374151", background: "#fff",
+                                padding: "10px 14px", border: "1px solid #D9E3EF",
+                                borderRadius: "8px", fontSize: "0.86rem",
+                                color: "#26384D", background: "#fff",
                                 outline: "none", fontFamily: "inherit",
                                 cursor: "pointer", minWidth: "175px",
                             }}
@@ -161,9 +160,9 @@ function Manutencao() {
                             {[1, 2, 3, 4].map(i => <SkeletonCard key={i} />)}
                         </div>
                     ) : equipamentosFiltrados.length === 0 ? (
-                        <div style={{ textAlign: "center", padding: "4rem 2rem", color: "#94a3b8" }}>
+                        <div style={{ textAlign: "center", padding: "4rem 2rem", color: "#667085" }}>
                             <Wrench size={42} strokeWidth={1} style={{ marginBottom: "1rem", color: "#cbd5e1" }} />
-                            <p style={{ fontSize: "1rem", fontWeight: 600, color: "#64748b", margin: "0 0 5px" }}>
+                            <p style={{ fontSize: "1rem", fontWeight: 600, color: "#667085", margin: "0 0 5px" }}>
                                 Nenhum equipamento encontrado
                             </p>
                             <p style={{ fontSize: "0.84rem", margin: 0 }}>

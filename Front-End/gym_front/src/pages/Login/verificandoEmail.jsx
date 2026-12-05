@@ -93,7 +93,7 @@ function CheckEmail() {
                             />
                             <button type="button" onClick={() => setShowSenha(!showSenha)} style={{
                                 position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)",
-                                background: "none", border: "none", cursor: "pointer", color: "#666", display: "flex", alignItems: "center"
+                                background: "none", border: "none", cursor: "pointer", color: "var(--muted)", display: "flex", alignItems: "center"
                             }}>
                                 {showSenha ? <EyeOff size={18} /> : <Eye size={18} />}
                             </button>
@@ -113,7 +113,7 @@ function CheckEmail() {
                             />
                             <button type="button" onClick={() => setShowConfirmar(!showConfirmar)} style={{
                                 position: "absolute", right: "10px", top: "50%", transform: "translateY(-50%)",
-                                background: "none", border: "none", cursor: "pointer", color: "#666", display: "flex", alignItems: "center"
+                                background: "none", border: "none", cursor: "pointer", color: "var(--muted)", display: "flex", alignItems: "center"
                             }}>
                                 {showConfirmar ? <EyeOff size={18} /> : <Eye size={18} />}
                             </button>

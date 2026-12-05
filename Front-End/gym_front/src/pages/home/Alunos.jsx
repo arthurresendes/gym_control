@@ -226,7 +226,7 @@ function Alunos() {
                           <td>{mensalidade?.data_pag ?? "—"}</td>
                           <td>{mensalidade?.data_ven ?? "—"}</td>
                           <td>{mensalidade?.plano?.nome_plano ?? "—"}</td>
-                          <td style={{ textTransform: "capitalize" }}>{mensalidade?.status ?? "—"}</td>
+                          <td>{mensalidade?.status ? <span className={styles.statusBadge} data-status={mensalidade.status}>{mensalidade.status}</span> : "—"}</td>
                           <td>
                             <div className={menuStyles["menu-container"]}>
                               <button

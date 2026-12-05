@@ -47,7 +47,7 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
             }}
         >
             {/* Imagem */}
-            <div style={{ position: "relative", height: "175px", background: "#f1f5f9", flexShrink: 0 }}>
+            <div style={{ position: "relative", height: "175px", background: "#F3F6FA", flexShrink: 0 }}>
                 <img
                     src={imgUrl}
                     alt={equipamento.nome}
@@ -61,7 +61,7 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                     display: "none", position: "absolute", inset: 0,
                     alignItems: "center", justifyContent: "center",
                     flexDirection: "column", gap: "6px",
-                    background: "#f8fafc", color: "#94a3b8",
+                    background: "#F3F6FA", color: "#667085",
                 }}>
                     <Dumbbell size={36} strokeWidth={1.2} />
                     <span style={{ fontSize: "0.72rem" }}>Sem foto</span>
@@ -90,10 +90,10 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
             {/* Body */}
             <div style={{ padding: "1rem 1.15rem 1.15rem", display: "flex", flexDirection: "column", gap: "0.85rem", flex: 1 }}>
                 <div>
-                    <span style={{ fontSize: "0.68rem", color: "#94a3b8", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                    <span style={{ fontSize: "0.68rem", color: "#667085", letterSpacing: "0.08em", textTransform: "uppercase" }}>
                         #{equipamento.id}
                     </span>
-                    <h3 style={{ margin: "3px 0 0", fontSize: "1rem", fontWeight: 700, color: "#0f172a", lineHeight: 1.3 }}>
+                    <h3 style={{ margin: "3px 0 0", fontSize: "1rem", fontWeight: 700, color: "#26384D", lineHeight: 1.3 }}>
                         {equipamento.nome}
                     </h3>
                 </div>
@@ -133,10 +133,10 @@ function EquipamentoCard({ equipamento, onSolicitarManutencao, onAtualizarStatus
                         onClick={() => emManutencao && !isLoading && onAtualizarStatus(equipamento.id)}
                         disabled={!emManutencao || isLoading}
                         style={{
-                            background: emManutencao ? "#f0fdf4" : "#f8fafc",
-                            border: `1px solid ${emManutencao ? "#86efac" : "#e2e8f0"}`,
+                            background: emManutencao ? "#f0fdf4" : "#F3F6FA",
+                            border: `1px solid ${emManutencao ? "#86efac" : "#D9E3EF"}`,
                             borderRadius: "8px",
-                            color: emManutencao ? "#15803d" : "#94a3b8",
+                            color: emManutencao ? "#15803d" : "#667085",
                             padding: "8px 12px",
                             fontSize: "0.8rem",
                             fontWeight: 600,

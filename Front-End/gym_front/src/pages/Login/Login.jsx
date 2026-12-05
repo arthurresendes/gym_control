@@ -39,13 +39,13 @@ function Login() {
       <div className={styles['login-container']}>
         <header className={styles.header}>
           <img src={logo} alt="Logo Gym Control" width={'80px'} style={{ borderRadius: '5px', display: 'block', margin: '0 auto' }} />
-          <p style={{ fontWeight: 'bold', fontSize: '18px', marginBottom: '11px', color: 'black' }}><span style={{ fontSize: '20px', fontWeight: 'bolder' }}>Gym Control</span> - Sistema de Gerenciamento de Academia</p>
+          <p style={{ fontWeight: 'bold', fontSize: '18px', marginBottom: '11px', color: '#FFFFFF' }}><span style={{ fontSize: '20px', fontWeight: 'bolder' }}>Gym Control</span> - Sistema de Gerenciamento de Academia</p>
           <p style={{ fontWeight: 'bold' }}>Login: user01.gymcontrol@gmail.com</p>
           <p style={{ fontWeight: 'bold' }}>Senha: 12345678910</p>
         </header>
 
         <main className={styles['login-card']}>
-          <h2 style={{ textAlign: 'center', fontSize: '25px', fontFamily: 'Arial', fontWeight: 'bolder' }}>Faça o seu login</h2>
+          <h2 style={{ textAlign: 'center', fontSize: '25px', fontFamily: 'inherit', fontWeight: 'bolder' }}>Faça o seu login</h2>
           <form onSubmit={handleLogin}>
             <label className={styles.label}>E-mail</label>
             <input
@@ -83,7 +83,7 @@ function Login() {
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  color: '#666',
+                  color: 'var(--muted)',
                   height: '100%'
                 }}
               >

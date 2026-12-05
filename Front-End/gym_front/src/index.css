@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Design tokens GymControl ─────────────────────────── */
+:root {
+  /* Paleta principal */
+  --navy: #17365A;        /* sidebar, botões primários, ativos */
+  --blue-mid: #24558A;    /* hover, links, ícones destacados */
+  --ink: #26384D;         /* títulos e texto principal */
+  --white: #FFFFFF;
+  --bg: #F3F6FA;          /* fundo geral */
+  --line: #D9E3EF;        /* bordas, divisores, campos */
+  --muted: #667085;       /* texto secundário */
+
+  /* Estados semânticos (preservados) */
+  --red: #ef4444;
+  --red-soft: #fef2f2;
+  --red-line: #fee2e2;
+  --green: #10b981;
+  --green-soft: #ecfdf5;
+  --green-line: #d1fae5;
+  --amber: #f59e0b;
+  --amber-soft: #fffbeb;
+  --amber-line: #fde68a;
+
+  /* Forma e profundidade */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(23, 54, 90, 0.06);
+  --shadow: 0 1px 3px rgba(23, 54, 90, 0.06), 0 4px 12px rgba(23, 54, 90, 0.05);
+  --shadow-hover: 0 6px 20px rgba(23, 54, 90, 0.10);
+  --focus-ring: 0 0 0 3px rgba(36, 85, 138, 0.18);
+
+  /* Tipografia */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Aliases dos nomes antigos (compatibilidade) */
+  --surface: var(--white);
+  --border: var(--line);
+  --blue: var(--navy);
+  --blue-soft: #E8EEF6;
+  --text: var(--ink);
+  --text-sub: var(--muted);
+  --text-muted: var(--muted);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}

@@ -36,7 +36,7 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                 alignItems:     "center",
                 justifyContent: "center",
                 padding:        "1rem",
-                fontFamily:     "'DM Sans', sans-serif",
+                fontFamily:     "var(--font)",
             }}
         >
             <div style={{
@@ -51,7 +51,7 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                 {/* Header */}
                 <div style={{
                     padding:        "1.25rem 1.5rem",
-                    borderBottom:   "1px solid #f1f5f9",
+                    borderBottom:   "1px solid #F3F6FA",
                     display:        "flex",
                     justifyContent: "space-between",
                     alignItems:     "center",
@@ -65,17 +65,17 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                             <AlertTriangle size={17} color="#d97706" />
                         </div>
                         <div>
-                            <h2 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: "#0f172a" }}>
+                            <h2 style={{ margin: 0, fontSize: "1rem", fontWeight: 700, color: "#26384D" }}>
                                 Solicitar Manutenção
                             </h2>
-                            <p style={{ margin: "2px 0 0", fontSize: "0.78rem", color: "#64748b" }}>
+                            <p style={{ margin: "2px 0 0", fontSize: "0.78rem", color: "#667085" }}>
                                 {equipamentoSelecionado?.nome} — #{equipamentoSelecionado?.id}
                             </p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        style={{ background: "none", border: "none", cursor: "pointer", color: "#94a3b8", display: "flex", padding: "4px" }}
+                        style={{ background: "none", border: "none", cursor: "pointer", color: "#667085", display: "flex", padding: "4px" }}
                     >
                         <X size={20} />
                     </button>
@@ -92,17 +92,17 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                             }}>
                                 <CheckCircle2 size={30} color="#16a34a" />
                             </div>
-                            <h3 style={{ margin: 0, color: "#0f172a" }}>Solicitação enviada!</h3>
-                            <p style={{ color: "#64748b", fontSize: "0.88rem", marginTop: "6px" }}>
+                            <h3 style={{ margin: 0, color: "#26384D" }}>Solicitação enviada!</h3>
+                            <p style={{ color: "#667085", fontSize: "0.88rem", marginTop: "6px" }}>
                                 O suporte foi notificado com sucesso.
                             </p>
                         </div>
                     ) : (
                         <>
                             <div style={{ marginBottom: "1.25rem" }}>
-                                <label style={{ display: "block", marginBottom: "5px", fontSize: "0.8rem", fontWeight: 600, color: "#374151" }}>
+                                <label style={{ display: "block", marginBottom: "5px", fontSize: "0.8rem", fontWeight: 600, color: "#26384D" }}>
                                     Descrição do problema *
-                                    <span style={{ color: "#94a3b8", fontWeight: 400, marginLeft: "4px" }}>(mín. 10 caracteres)</span>
+                                    <span style={{ color: "#667085", fontWeight: 400, marginLeft: "4px" }}>(mín. 10 caracteres)</span>
                                 </label>
                                 <textarea
                                     value={mensagem}
@@ -111,16 +111,16 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                                     rows={4}
                                     style={{
                                         width: "100%", padding: "10px 12px",
-                                        border: "1.5px solid #e2e8f0", borderRadius: "9px",
-                                        fontSize: "0.88rem", color: "#0f172a",
-                                        background: "#f8fafc", outline: "none",
+                                        border: "1px solid #D9E3EF", borderRadius: "9px",
+                                        fontSize: "0.88rem", color: "#26384D",
+                                        background: "#F3F6FA", outline: "none",
                                         fontFamily: "inherit", resize: "vertical",
                                         lineHeight: 1.55, boxSizing: "border-box",
                                     }}
-                                    onFocus={e => { e.target.style.borderColor = "#3b82f6"; e.target.style.background = "#fff"; }}
-                                    onBlur={e  => { e.target.style.borderColor = "#e2e8f0"; e.target.style.background = "#f8fafc"; }}
+                                    onFocus={e => { e.target.style.borderColor = "#24558A"; e.target.style.background = "#fff"; }}
+                                    onBlur={e  => { e.target.style.borderColor = "#D9E3EF"; e.target.style.background = "#F3F6FA"; }}
                                 />
-                                <div style={{ textAlign: "right", fontSize: "0.72rem", color: "#94a3b8", marginTop: "3px" }}>
+                                <div style={{ textAlign: "right", fontSize: "0.72rem", color: "#667085", marginTop: "3px" }}>
                                     {mensagem.length} caracteres
                                 </div>
                             </div>
@@ -140,13 +140,13 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                                     onClick={onClose}
                                     style={{
                                         flex: 1, padding: "10px",
-                                        background: "none", border: "1.5px solid #e2e8f0",
-                                        borderRadius: "9px", color: "#64748b",
+                                        background: "none", border: "1px solid #D9E3EF",
+                                        borderRadius: "9px", color: "#667085",
                                         fontSize: "0.88rem", fontWeight: 600,
                                         cursor: "pointer", fontFamily: "inherit",
                                     }}
-                                    onMouseEnter={e => e.currentTarget.style.borderColor = "#94a3b8"}
-                                    onMouseLeave={e => e.currentTarget.style.borderColor = "#e2e8f0"}
+                                    onMouseEnter={e => e.currentTarget.style.borderColor = "#667085"}
+                                    onMouseLeave={e => e.currentTarget.style.borderColor = "#D9E3EF"}
                                 >
                                     Cancelar
                                 </button>
@@ -155,9 +155,9 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                                     disabled={!podeEnviar || enviando}
                                     style={{
                                         flex: 2, padding: "10px",
-                                        background: podeEnviar ? "#2563eb" : "#e2e8f0",
+                                        background: podeEnviar ? "#17365A" : "#D9E3EF",
                                         border: "none", borderRadius: "9px",
-                                        color: podeEnviar ? "#fff" : "#94a3b8",
+                                        color: podeEnviar ? "#fff" : "#667085",
                                         fontSize: "0.88rem", fontWeight: 700,
                                         cursor: podeEnviar ? "pointer" : "default",
                                         fontFamily: "inherit",
@@ -165,8 +165,8 @@ function ModalManutencao({ equipamentoSelecionado, onClose, onEnviar }) {
                                         justifyContent: "center", gap: "7px",
                                         transition: "background 0.15s",
                                     }}
-                                    onMouseEnter={e => { if (podeEnviar) e.currentTarget.style.background = "#1d4ed8"; }}
-                                    onMouseLeave={e => { if (podeEnviar) e.currentTarget.style.background = "#2563eb"; }}
+                                    onMouseEnter={e => { if (podeEnviar) e.currentTarget.style.background = "#24558A"; }}
+                                    onMouseLeave={e => { if (podeEnviar) e.currentTarget.style.background = "#17365A"; }}
                                 >
                                     {enviando
                                         ? <><Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} /> Enviando...</>
