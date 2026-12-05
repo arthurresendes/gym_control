@@ -102,12 +102,12 @@ const Atualizar = () => {
                         <div className={styles.formGrid}>
 
                             <div className={styles.formFullWidth}>
-                                <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>
+                                <label className={styles.label}>
                                     Nome Completo
                                 </label>
 
                                 <div style={{ position: "relative" }}>
-                                    <input type="text" id="nome" name="nome" value={item.nome} onChange={handleChange} required disabled={carregando || salvando} style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc", opacity: carregando ? 0.6 : 1 }} />
+                                    <input type="text" id="nome" name="nome" value={item.nome} onChange={handleChange} required disabled={carregando || salvando} className={styles.input} />
 
                                     {carregando && (
                                         <span style={{ position: "absolute", right: "12px", top: "50%", transform: "translateY(-50%)", fontSize: "0.8rem", color: "#888" }}>
@@ -118,43 +118,43 @@ const Atualizar = () => {
                             </div>
 
                             <div>
-                                <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>
+                                <label className={styles.label}>
                                     E-mail
                                 </label>
 
-                                <input type="email" id="email" name="email" value={item.email} onChange={handleChange} required disabled={carregando || salvando} style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc", opacity: carregando ? 0.6 : 1 }} />
+                                <input type="email" id="email" name="email" value={item.email} onChange={handleChange} required disabled={carregando || salvando} className={styles.input} />
                             </div>
 
                             <div>
-                                <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>
+                                <label className={styles.label}>
                                     Idade
                                 </label>
 
-                                <input type="number" id="idade" name="idade" value={item.idade} onChange={handleChange} required disabled={carregando || salvando} style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc", opacity: carregando ? 0.6 : 1 }} />
+                                <input type="number" id="idade" name="idade" value={item.idade} onChange={handleChange} required disabled={carregando || salvando} className={styles.input} />
                             </div>
 
-                            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                                <input type="checkbox" id="ja_treinou" name="ja_treinou" checked={item.ja_treinou} onChange={handleChange} disabled={carregando || salvando} style={{ width: "18px", height: "18px", cursor: "pointer" }} />
+                            <div className={styles.checkRow}>
+                                <input type="checkbox" id="ja_treinou" name="ja_treinou" checked={item.ja_treinou} onChange={handleChange} disabled={carregando || salvando} className={styles.checkbox} />
 
-                                <label htmlFor="ja_treinou" style={{ fontSize: "0.9rem", cursor: "pointer", fontWeight: 500 }}>
+                                <label htmlFor="ja_treinou" className={styles.checkLabel}>
                                     Já possui experiência com treinos?
                                 </label>
                             </div>
 
                             {mensagem && (
-                                <div className={styles.formFullWidth} style={{ padding: "0.75rem", borderRadius: "6px", fontSize: "0.9rem", textAlign: "center", backgroundColor: "#ecfdf5", color: "var(--green, #10b981)", border: "1px solid #d1fae5" }}>
+                                <div className={`${styles.formFullWidth} ${styles.alert} ${styles.alertCenter} ${styles.alertSuccess}`}>
                                     {mensagem}
                                 </div>
                             )}
 
                             {erro && (
-                                <div className={styles.formFullWidth} style={{ padding: "0.75rem", borderRadius: "6px", fontSize: "0.9rem", textAlign: "center", backgroundColor: "#fef2f2", color: "var(--red, #ef4444)", border: "1px solid #fee2e2" }}>
+                                <div className={`${styles.formFullWidth} ${styles.alert} ${styles.alertCenter} ${styles.alertError}`}>
                                     {erro}
                                 </div>
                             )}
 
                             <div className={styles.formFullWidth}>
-                                <button type="submit" disabled={carregando || salvando} style={{ width: "100%", padding: "0.8rem", backgroundColor: "var(--blue, #3b82f6)", color: "#fff", border: "none", borderRadius: "6px", fontWeight: 600, cursor: carregando || salvando ? "not-allowed" : "pointer", opacity: carregando || salvando ? 0.7 : 1, fontSize: "1rem" }}>
+                                <button type="submit" disabled={carregando || salvando} className={styles.btnPrimary}>
                                     {salvando ? "Salvando..." : carregando ? "Carregando dados..." : "Salvar alterações"}
                                 </button>
                             </div>

@@ -66,20 +66,12 @@ function Cadastrar() {
         <section className={styles.formSection}>
 
           {/* ABAS */}
-          <div style={{ display: "flex", gap: "8px", marginBottom: "1.5rem" }}>
-            <button type="button" onClick={() => setAba("aluno")} style={{
-              padding: "0.5rem 1.2rem", borderRadius: "6px", border: "none", cursor: "pointer", fontWeight: 600, fontSize: "0.9rem",
-              backgroundColor: aba === "aluno" ? "var(--blue)" : "#f1f5f9",
-              color: aba === "aluno" ? "#fff" : "var(--text-sub)"
-            }}>
+          <div className={styles.tabs}>
+            <button type="button" onClick={() => setAba("aluno")} className={`${styles.tab} ${aba === "aluno" ? styles.tabActive : ""}`}>
               Aluno
             </button>
             {checkAcess === "admin" && (
-              <button type="button" onClick={() => setAba("funcionario")} style={{
-                padding: "0.5rem 1.2rem", borderRadius: "6px", border: "none", cursor: "pointer", fontWeight: 600, fontSize: "0.9rem",
-                backgroundColor: aba === "funcionario" ? "var(--blue)" : "#f1f5f9",
-                color: aba === "funcionario" ? "#fff" : "var(--text-sub)"
-              }}>
+              <button type="button" onClick={() => setAba("funcionario")} className={`${styles.tab} ${aba === "funcionario" ? styles.tabActive : ""}`}>
                 Funcionário
               </button>
             )}
@@ -91,33 +83,33 @@ function Cadastrar() {
               <div className={styles.formGrid}>
 
                 <div className={styles.formFullWidth}>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>Nome Completo</label>
+                  <label className={styles.label}>Nome Completo</label>
                   <input type="text" name="nome" value={aluno.formData.nome} onChange={aluno.handleFormChange} required
-                    style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc" }} />
+                    className={styles.input} />
                 </div>
 
                 <div className={styles.formFullWidth}>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>CPF</label>
+                  <label className={styles.label}>CPF</label>
                   <input type="text" placeholder="000.000.000-00" value={aluno.cpf} onChange={aluno.handleCpfChange} required
-                    style={{ width: "100%", padding: "0.6rem 1rem", borderRadius: "6px", border: "1px solid #ccc", fontSize: "1rem" }} />
+                    className={styles.input} />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>E-mail</label>
+                  <label className={styles.label}>E-mail</label>
                   <input type="email" name="email" value={aluno.formData.email} onChange={aluno.handleFormChange} required
-                    style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc" }} />
+                    className={styles.input} />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>Idade</label>
+                  <label className={styles.label}>Idade</label>
                   <input type="number" name="idade" value={aluno.formData.idade} onChange={aluno.handleFormChange} required
-                    style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc" }} />
+                    className={styles.input} />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>Plano</label>
+                  <label className={styles.label}>Plano</label>
                   <select name="id_plano" value={aluno.formData.id_plano} onChange={aluno.handleFormChange} required
-                    style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc", fontSize: "1rem" }}>
+                    className={styles.input}>
                     <option value="">Selecione um plano...</option>
                     <option value="1">Plano Básico</option>
                     <option value="2">Plano Platina</option>
@@ -125,10 +117,10 @@ function Cadastrar() {
                   </select>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <div className={styles.checkRow}>
                   <input type="checkbox" id="ja_treinou" name="ja_treinou" checked={aluno.formData.ja_treinou} onChange={aluno.handleFormChange}
-                    style={{ width: "18px", height: "18px", cursor: "pointer" }} />
-                  <label htmlFor="ja_treinou" style={{ fontSize: "0.9rem", cursor: "pointer", fontWeight: 500 }}>
+                    className={styles.checkbox} />
+                  <label htmlFor="ja_treinou" className={styles.checkLabel}>
                     Já possui experiência com treinos?
                   </label>
                 </div>
@@ -147,23 +139,14 @@ function Cadastrar() {
                 </div>
 
                 {aluno.mensagemFeedback.texto && (
-                  <div className={styles.formFullWidth} style={{
-                    padding: "0.75rem", borderRadius: "6px", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "8px",
-                    backgroundColor: aluno.mensagemFeedback.tipo === "erro" ? "#fef2f2" : "#ecfdf5",
-                    color: aluno.mensagemFeedback.tipo === "erro" ? "var(--red, #ef4444)" : "var(--green, #10b981)",
-                    border: `1px solid ${aluno.mensagemFeedback.tipo === "erro" ? "#fee2e2" : "#d1fae5"}`
-                  }}>
+                  <div className={`${styles.formFullWidth} ${styles.alert} ${aluno.mensagemFeedback.tipo === "erro" ? styles.alertError : styles.alertSuccess}`}>
                     {aluno.mensagemFeedback.tipo === "erro" ? <AlertTriangle size={16} /> : <CheckCircle2 size={16} />}
                     {aluno.mensagemFeedback.texto}
                   </div>
                 )}
 
                 <div className={styles.formFullWidth}>
-                  <button type="submit" disabled={aluno.loadingCadastro} style={{
-                    width: "100%", padding: "0.8rem", backgroundColor: "var(--blue, #3b82f6)", color: "#fff",
-                    border: "none", borderRadius: "6px", fontWeight: 600, cursor: "pointer",
-                    opacity: aluno.loadingCadastro ? 0.7 : 1, fontSize: "1rem"
-                  }}>
+                  <button type="submit" disabled={aluno.loadingCadastro} className={styles.btnPrimary}>
                     {aluno.loadingCadastro ? "Cadastrando..." : "Concluir Cadastro"}
                   </button>
                 </div>
@@ -178,21 +161,21 @@ function Cadastrar() {
               <div className={styles.formGrid}>
 
                 <div className={styles.formFullWidth}>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>E-mail</label>
+                  <label className={styles.label}>E-mail</label>
                   <input type="email" name="email" value={funcionario.formData.email} onChange={funcionario.handleFormChange} required
-                    style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc" }} />
+                    className={styles.input} />
                 </div>
 
                 <div className={styles.formFullWidth}>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>Senha</label>
+                  <label className={styles.label}>Senha</label>
                   <input type="password" name="senha" value={funcionario.formData.senha} onChange={funcionario.handleFormChange} required
-                    style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc" }} />
+                    className={styles.input} />
                 </div>
 
                 <div className={styles.formFullWidth}>
-                  <label style={{ display: "block", marginBottom: "0.4rem", fontSize: "0.9rem", fontWeight: 600, color: "var(--text-muted)" }}>Tipo de Acesso</label>
+                  <label className={styles.label}>Tipo de Acesso</label>
                   <select name="tipo_visualizacao" value={funcionario.formData.tipo_visualizacao} onChange={funcionario.handleFormChange} required
-                    style={{ width: "100%", padding: "0.6rem", borderRadius: "6px", border: "1px solid #ccc", fontSize: "1rem" }}>
+                    className={styles.input}>
                     <option value="">Selecione...</option>
                     <option value="admin">Admin</option>
                     <option value="basic">Básico</option>
@@ -213,23 +196,14 @@ function Cadastrar() {
                 </div>
 
                 {funcionario.mensagemFeedback.texto && (
-                  <div className={styles.formFullWidth} style={{
-                    padding: "0.75rem", borderRadius: "6px", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "8px",
-                    backgroundColor: funcionario.mensagemFeedback.tipo === "erro" ? "#fef2f2" : "#ecfdf5",
-                    color: funcionario.mensagemFeedback.tipo === "erro" ? "var(--red, #ef4444)" : "var(--green, #10b981)",
-                    border: `1px solid ${funcionario.mensagemFeedback.tipo === "erro" ? "#fee2e2" : "#d1fae5"}`
-                  }}>
+                  <div className={`${styles.formFullWidth} ${styles.alert} ${funcionario.mensagemFeedback.tipo === "erro" ? styles.alertError : styles.alertSuccess}`}>
                     {funcionario.mensagemFeedback.tipo === "erro" ? <AlertTriangle size={16} /> : <CheckCircle2 size={16} />}
                     {funcionario.mensagemFeedback.texto}
                   </div>
                 )}
 
                 <div className={styles.formFullWidth}>
-                  <button type="submit" disabled={funcionario.loadingCadastro} style={{
-                    width: "100%", padding: "0.8rem", backgroundColor: "var(--blue, #3b82f6)", color: "#fff",
-                    border: "none", borderRadius: "6px", fontWeight: 600, cursor: "pointer",
-                    opacity: funcionario.loadingCadastro ? 0.7 : 1, fontSize: "1rem"
-                  }}>
+                  <button type="submit" disabled={funcionario.loadingCadastro} className={styles.btnPrimary}>
                     {funcionario.loadingCadastro ? "Cadastrando..." : "Concluir Cadastro"}
                   </button>
                 </div>

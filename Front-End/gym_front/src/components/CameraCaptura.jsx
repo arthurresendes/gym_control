@@ -42,7 +42,7 @@ export function CameraCaptura({ foto, cameraAberta, videoRef, abrirCamera, fecha
             {!cameraAberta && !foto && (
                 <button type="button" onClick={abrirCamera} style={{
                     display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.6rem 1.2rem",
-                    backgroundColor: "#f1f5f9", border: "1px solid #ccc", borderRadius: "6px",
+                    backgroundColor: "#F3F6FA", border: "1px solid #D9E3EF", color: "#26384D", borderRadius: "6px",
                     cursor: "pointer", fontWeight: 600, fontSize: "0.9rem"
                 }}>
                     <Camera size={18} />
@@ -54,7 +54,7 @@ export function CameraCaptura({ foto, cameraAberta, videoRef, abrirCamera, fecha
             {foto && !cameraAberta && (
                 <button type="button" onClick={abrirCamera} style={{
                     display: "flex", alignItems: "center", gap: "0.5rem", padding: "0.5rem 1rem",
-                    backgroundColor: "#f1f5f9", border: "1px solid #ccc", borderRadius: "6px",
+                    backgroundColor: "#F3F6FA", border: "1px solid #D9E3EF", color: "#26384D", borderRadius: "6px",
                     cursor: "pointer", fontSize: "0.85rem"
                 }}>
                     <RefreshCw size={14} />

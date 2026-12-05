@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 .wrapper {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f7f9fc;
-    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    font-family: var(--font);
     width: 100%;
 }
 
@@ -28,24 +26,24 @@
     font-size: 32px;
     font-weight: 700;
     letter-spacing: -1px;
-    color: #0f172a;
+    color: var(--white);
     margin: 0 0 6px;
 }
 
 .header p {
-    color: #64748b;
+    color: rgba(255, 255, 255, 0.82);
     margin: 4px 0;
 }
 
 .login-card {
-    background: #ffffff;
+    background: var(--white);
     width: 100%;
     max-width: 430px;
     padding: 34px 38px;
     box-sizing: border-box;
-    border: 1px solid #d5deea;
+    border: 1px solid var(--line);
     border-radius: 14px;
-    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
+    box-shadow: 0 16px 40px rgba(6, 18, 36, 0.35);
     display: flex;
     flex-direction: column;
 }
@@ -53,7 +51,7 @@
 .login-card h2 {
     font-size: 24px;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--ink);
     margin: 0 0 28px;
 }
 
@@ -61,7 +59,7 @@
     display: block;
     font-size: 14px;
     font-weight: 600;
-    color: #475569;
+    color: var(--ink);
     margin-bottom: 7px;
 }
 
@@ -69,19 +67,19 @@
     width: 100%;
     box-sizing: border-box;
     padding: 13px 14px;
-    border: 1px solid #dbe3ee;
+    border: 1px solid var(--line);
     border-radius: 8px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font);
     font-size: 15px;
-    color: #0f172a;
+    color: var(--ink);
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
     margin-bottom: 18px;
 }
 
 .input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    border-color: var(--blue-mid);
+    box-shadow: var(--focus-ring);
 }
 
 .forgotPassword {
@@ -89,7 +87,7 @@
     width: 100%;
     text-align: right;
     margin-top: 10px;
-    color: #64748b;
+    color: var(--muted);
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;
@@ -97,7 +95,7 @@
 }
 
 .forgotPassword:hover {
-    color: #3b82f6;
+    color: var(--blue-mid);
     text-decoration: underline;
 }
 
@@ -105,19 +103,19 @@
     width: 100%;
     padding: 13px;
     margin-top: 24px;
-    background: #3b82f6;
+    background: var(--navy);
     color: #ffffff;
     border: none;
     border-radius: 8px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font);
     font-size: 17px;
-    font-weight: 60;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s, opacity 0.2s;
 }
 
-.button:hover {
-    background: #2563eb;
+.button:hover:not(:disabled) {
+    background: var(--blue-mid);
 }
 
 .button:disabled {
@@ -130,9 +128,9 @@
     box-sizing: border-box;
     margin-top: 14px;
     padding: 9px 10px;
-    background: #fef2f2;
-    color: #ef4444;
-    border: 1px solid #fee2e2;
+    background: var(--red-soft);
+    color: #b91c1c;
+    border: 1px solid var(--red-line);
     border-radius: 6px;
     font-size: 14px;
     text-align: center;
@@ -140,19 +138,15 @@
 }
 
 @keyframes shake {
-    0% {
-        transform: translateX(0);
-    }
-    25% {
-        transform: translateX(5px);
-    }
-    50% {
-        transform: translateX(-5px);
-    }
-    75% {
-        transform: translateX(5px);
-    }
-    100% {
-        transform: translateX(0);
+    0% { transform: translateX(0); }
+    25% { transform: translateX(5px); }
+    50% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 26px 22px;
     }
 }

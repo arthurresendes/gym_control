@@ -3,17 +3,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f7f9fc;
-    font-family: 'Poppins', sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+    background: var(--navy);
+    font-family: var(--font);
 }
 
 .card {
-    background: #fff;
-    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
     padding: 2.5rem;
     width: 100%;
-    max-width: 420px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    max-width: 430px;
+    box-shadow: 0 16px 40px rgba(6, 18, 36, 0.35);
 }
 
 .header {
@@ -24,13 +27,13 @@
 .header h1 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--navy);
     margin: 0 0 0.25rem;
 }
 
 .header p {
-    font-size: 0.85rem;
-    color: #64748b;
+    font-size: 0.9rem;
+    color: var(--muted);
     margin: 0;
 }
 
@@ -38,35 +41,37 @@
     display: block;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #475569;
+    color: var(--ink);
     margin-bottom: 0.4rem;
     margin-top: 1rem;
 }
 
 .input {
     width: 100%;
-    padding: 0.65rem 1rem;
-    border: 1px solid #e2e8f0;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
     border-radius: 8px;
+    font-family: var(--font);
     font-size: 0.95rem;
-    color: #0f172a;
+    color: var(--ink);
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
     box-sizing: border-box;
 }
 
 .input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    border-color: var(--blue-mid);
+    box-shadow: var(--focus-ring);
 }
 
 .button {
     width: 100%;
-    padding: 0.75rem;
-    background: #3b82f6;
+    padding: 0.8rem;
+    background: var(--navy);
     color: #fff;
     border: none;
     border-radius: 8px;
+    font-family: var(--font);
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
@@ -74,8 +79,8 @@
     transition: background 0.2s, opacity 0.2s;
 }
 
-.button:hover {
-    background: #2563eb;
+.button:hover:not(:disabled) {
+    background: var(--blue-mid);
 }
 
 .button:disabled {
@@ -84,37 +89,38 @@
 }
 
 .erro {
-    color: #ef4444;
+    color: #b91c1c;
     font-size: 0.85rem;
     margin-top: 0.75rem;
     padding: 0.6rem;
-    background: #fef2f2;
+    background: var(--red-soft);
     border-radius: 6px;
-    border: 1px solid #fee2e2;
+    border: 1px solid var(--red-line);
 }
 
 .sucesso {
-    color: #10b981;
+    color: #047857;
     font-size: 0.85rem;
     margin-top: 0.75rem;
     padding: 0.6rem;
-    background: #ecfdf5;
+    background: var(--green-soft);
     border-radius: 6px;
-    border: 1px solid #d1fae5;
+    border: 1px solid var(--green-line);
 }
 
 .voltar {
     display: block;
     text-align: center;
     margin-top: 1.25rem;
-    font-size: 0.85rem;
-    color: #64748b;
+    font-size: 0.88rem;
+    color: var(--muted);
     text-decoration: none;
     cursor: pointer;
 }
 
 .voltar:hover {
-    color: #3b82f6;
+    color: var(--blue-mid);
+    text-decoration: underline;
 }
 
 .codigoWrapper {
@@ -125,17 +131,24 @@
 
 .codigoWrapper input {
     flex: 1;
-    padding: 0.65rem 1rem;
-    border: 1px solid #e2e8f0;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
     border-radius: 8px;
+    font-family: var(--font);
     font-size: 0.95rem;
-    color: #0f172a;
+    color: var(--ink);
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
     box-sizing: border-box;
 }
 
 .codigoWrapper input:focus {
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    border-color: var(--blue-mid);
+    box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 1.75rem 1.4rem;
+    }
 }
